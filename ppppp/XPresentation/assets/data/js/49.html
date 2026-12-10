@@ -1,0 +1,89 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Map</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">Map</span>は、キーと値の組み合わせでデータを管理するための組み込みオブジェクトです。
+                <br>
+                Objectと似ていますが、キーに文字列だけでなく数値やオブジェクト、関数など任意の値を使用できます。
+                <br>
+                また、追加した順番が保持されるため、順序を維持したままデータを管理したい場合にも利用されます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l Mapを作成 */
+const map = new Map();
+
+/*l データを追加 */
+map.set("name", "山田");
+map.set("age", 20);
+
+/*l データを取得 */
+console.log(map.get("name")); /*o 山田 */
+
+/*l データの存在確認 */
+console.log(map.has("age")); /*o true */
+
+/*l データ数を取得 */
+console.log(map.size); /*o 2 */
+
+/*l キー一覧を取得 */
+console.log([...map.keys()]);
+/*o ["name", "age"] */
+
+/*l 値一覧を取得 */
+console.log([...map.values()]);
+/*o ["山田", 20] */
+
+/*l キーと値を取得 */
+console.log([...map.entries()]);
+/*o [ ["name", "山田"], ["age", 20] ] */
+
+/*l 繰り返し処理 */
+map.forEach((value, key) => {
+    console.log(key, value);
+}); /*o name 山田 */ /*o age 20 */
+
+/*l データを削除 */
+map.delete("age");
+
+/*l すべて削除 */
+map.clear();
+
+
+/*l オブジェクトをキーにすることも可能 */
+const user = {
+    id: 1
+};
+
+const map2 = new Map();
+
+/*e オブジェクトをキーに設定 */
+map2.set(user, "山田");
+console.log(map2.get(user)); /*o 山田 */</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

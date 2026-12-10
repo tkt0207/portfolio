@@ -1,0 +1,285 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">イベントオブジェクトのプロパティ</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">インターフェース</button></th>
+                            <th><button popovertarget="fl2"></button></th>
+                            <th>プロパティ</th>
+                            <th>説明</th>     
+                            <th>注意</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>Event </td><td class="center"></td><td>bubbles</td><td>イベントが親要素へ伝播（バブリング）するか</td><td></td></tr>
+<tr><td>Event </td><td class="center"></td><td>cancelable</td><td>preventDefault() で既定動作をキャンセル可能か</td><td></td></tr>
+<tr><td>Event </td><td class="center"></td><td>composed</td><td>Shadow DOM 境界を越えて伝播するか</td><td></td></tr>
+<tr><td>Event </td><td class="center">★</td><td>currentTarget</td><td>現在イベントを処理中のオブジェクト</td><td></td></tr>
+<tr><td>Event </td><td class="center"></td><td>defaultPrevented</td><td>preventDefault() が呼ばれたか</td><td></td></tr>
+<tr><td>Event </td><td class="center"></td><td>eventPhase</td><td>イベント伝播フェーズ（CAPTURING_PHASE / AT_TARGET / BUBBLING_PHASE）</td><td></td></tr>
+<tr><td>Event </td><td class="center"></td><td>isTrusted</td><td>ユーザー操作による発火か</td><td></td></tr>
+<tr><td>Event </td><td class="center">★</td><td>target</td><td>イベント発生元のオブジェクト</td><td></td></tr>
+<tr><td>Event </td><td class="center"></td><td>timeStamp</td><td>イベント生成時刻</td><td></td></tr>
+<tr><td>Event </td><td class="center"></td><td>type</td><td>イベント名</td><td></td></tr>
+<tr><td>UIEvent</td><td class="center"></td><td>detail</td><td>イベント固有の補足情報</td><td></td></tr>
+<tr><td>UIEvent</td><td class="center"></td><td>view</td><td>発生元の Window オブジェクト</td><td></td></tr>
+<tr><td>FocusEvent</td><td class="center"></td><td>relatedTarget</td><td>フォーカス移動元または移動先の要素</td><td></td></tr>
+<tr><td>KeyboardEvent</td><td class="center">★</td><td>altKey</td><td>Altキーが押されていたか</td><td></td></tr>
+<tr><td>KeyboardEvent</td><td class="center"></td><td>code</td><td>物理キー識別子</td><td>※スマホ非対応</td></tr>
+<tr><td>KeyboardEvent</td><td class="center">★</td><td>ctrlKey</td><td>Ctrlキーが押されていたか</td><td></td></tr>
+<tr><td>KeyboardEvent</td><td class="center"></td><td>isComposing</td><td>IME入力中か</td><td>※Safari非対応</td></tr>
+<tr><td>KeyboardEvent</td><td class="center">★</td><td>key</td><td>入力されたキー値</td><td></td></tr>
+<tr><td>KeyboardEvent</td><td class="center"></td><td>location</td><td>キーの位置（左Ctrl、右Ctrl等）</td><td></td></tr>
+<tr><td>KeyboardEvent</td><td class="center"></td><td>metaKey</td><td>Metaキー（Windowsキー、Commandキー）が押されていたか</td><td></td></tr>
+<tr><td>KeyboardEvent</td><td class="center"></td><td>repeat</td><td>キー長押しによる連続入力か</td><td></td></tr>
+<tr><td>KeyboardEvent</td><td class="center">★</td><td>shiftKey</td><td>Shiftキーが押されていたか</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>altKey</td><td>Altキーが押されていたか</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center"></td><td>button</td><td>押されたマウスボタン</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center"></td><td>buttons</td><td>押下中のボタン状態ビットマスク</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>clientX</td><td>ビューポート基準X座標</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>clientY</td><td>ビューポート基準Y座標</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>ctrlKey</td><td>Ctrlキーが押されていたか</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center"></td><td>metaKey</td><td>Metaキー（Windowsキー、Commandキー）が押されていたか</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center"></td><td>movementX</td><td>前回イベントからのX移動量</td><td>※ブラウザにより単位が異なる</td></tr>
+<tr><td>MouseEvent</td><td class="center"></td><td>movementY</td><td>前回イベントからのY移動量</td><td>※ブラウザにより単位が異なる</td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>offsetX</td><td>対象要素基準のX座標</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>offsetY</td><td>対象要素基準のY座標</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>pageX</td><td>ページ全体基準のX座標</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>pageY</td><td>ページ全体基準のY座標</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center"></td><td>relatedTarget</td><td>マウス移動前後の関連要素</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>screenX</td><td>画面基準X座標</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>screenY</td><td>画面基準Y座標</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center">★</td><td>shiftKey</td><td>Shiftキーが押されていたか</td><td></td></tr>
+<tr><td>WheelEvent</td><td class="center"></td><td>deltaMode</td><td>スクロール量の単位</td><td></td></tr>
+<tr><td>WheelEvent</td><td class="center"></td><td>deltaX</td><td>横スクロール量</td><td></td></tr>
+<tr><td>WheelEvent</td><td class="center"></td><td>deltaY</td><td>縦スクロール量</td><td></td></tr>
+<tr><td>WheelEvent</td><td class="center"></td><td>deltaZ</td><td>Z軸スクロール量</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>altitudeAngle</td><td>ペンの傾き角度（垂直方向）</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>azimuthAngle</td><td>ペンの方位角</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>height</td><td>接触領域の高さ</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>isPrimary</td><td>主ポインタか</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>persistentDeviceId</td><td>デバイス固有ID</td><td>※Safari非対応</td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>pointerId</td><td>ポインタ識別ID</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>pointerType</td><td>マウス・ペン・タッチの種別</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>pressure</td><td>筆圧（0〜1）</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>tangentialPressure</td><td>接線方向圧力</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>tiltX</td><td>X軸方向の傾き</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>tiltY</td><td>Y軸方向の傾き</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>twist</td><td>ペンの回転角度</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>width</td><td>接触領域の幅</td><td></td></tr>
+<tr><td>DragEvent</td><td class="center"></td><td>dataTransfer</td><td>ドラッグ中のデータを管理する DataTransfer オブジェクト</td><td></td></tr>
+<tr><td>InputEvent</td><td class="center"></td><td>data</td><td>入力・挿入された文字列</td><td></td></tr>
+<tr><td>InputEvent</td><td class="center"></td><td>dataTransfer</td><td>ドロップ・貼り付け時の転送データ</td><td></td></tr>
+<tr><td>InputEvent</td><td class="center"></td><td>inputType</td><td>入力の種類（insertText, deleteContentBackward など）</td><td></td></tr>
+<tr><td>InputEvent</td><td class="center"></td><td>isComposing</td><td>IME変換中か</td><td>※Safari部分対応</td></tr>
+<tr><td>CompositionEvent</td><td class="center"></td><td>data</td><td>IME入力中の変換文字列</td><td></td></tr>
+<tr><td>ClipboardEvent</td><td class="center"></td><td>clipboardData</td><td>クリップボードデータ</td><td></td></tr>
+<tr><td>SubmitEvent</td><td class="center"></td><td>submitter</td><td>submit を発生させたボタン要素</td><td></td></tr>
+<tr><td>ToggleEvent</td><td class="center"></td><td>newState</td><td>切り替え後の状態</td><td></td></tr>
+<tr><td>ToggleEvent</td><td class="center"></td><td>oldState</td><td>切り替え前の状態</td><td></td></tr>
+<tr><td>ToggleEvent</td><td class="center"></td><td>source</td><td>状態変更元オブジェクト</td><td></td></tr>
+<tr><td>ProgressEvent</td><td class="center"></td><td>lengthComputable</td><td>総サイズ算出可能か</td><td></td></tr>
+<tr><td>ProgressEvent</td><td class="center"></td><td>loaded</td><td>読み込み済みバイト数</td><td></td></tr>
+<tr><td>ProgressEvent</td><td class="center"></td><td>total</td><td>総バイト数</td><td></td></tr>
+<tr><td>AnimationEvent</td><td class="center"></td><td>animation</td><td>イベントに関連付けられた CSSAnimation オブジェクト</td><td></td></tr>
+<tr><td>AnimationEvent</td><td class="center"></td><td>animationName</td><td>影響を受けたアニメーション名</td><td></td></tr>
+<tr><td>AnimationEvent</td><td class="center"></td><td>elapsedTime</td><td>開始からの経過時間(秒)</td><td></td></tr>
+<tr><td>AnimationEvent</td><td class="center"></td><td>pseudoElement</td><td>対象擬似要素</td><td></td></tr>
+<tr><td>TransitionEvent</td><td class="center"></td><td>animation</td><td>イベントに関連付けられた CSSAnimation オブジェクト</td><td></td></tr>
+<tr><td>TransitionEvent</td><td class="center"></td><td>propertyName</td><td>変化したCSSプロパティ名</td><td></td></tr>
+<tr><td>TransitionEvent</td><td class="center"></td><td>elapsedTime</td><td>トランジション継続時間</td><td></td></tr>
+<tr><td>TransitionEvent</td><td class="center"></td><td>pseudoElement</td><td>対象擬似要素</td><td></td></tr>
+<tr><td>StorageEvent</td><td class="center"></td><td>key</td><td>変更されたキー名</td><td></td></tr>
+<tr><td>StorageEvent</td><td class="center"></td><td>newValue</td><td>変更後の値</td><td></td></tr>
+<tr><td>StorageEvent</td><td class="center"></td><td>oldValue</td><td>変更前の値</td><td></td></tr>
+<tr><td>StorageEvent</td><td class="center"></td><td>storageArea</td><td>変更対象の Storage</td><td></td></tr>
+<tr><td>StorageEvent</td><td class="center"></td><td>url</td><td>変更を発生させたURL</td><td></td></tr>
+<tr><td>HashChangeEvent</td><td class="center"></td><td>newURL</td><td>変更後URL</td><td></td></tr>
+<tr><td>HashChangeEvent</td><td class="center"></td><td>oldURL</td><td>変更前URL</td><td></td></tr>
+<tr><td>PopStateEvent</td><td class="center"></td><td>hasUAVisualTransition</td><td>ブラウザの視覚遷移を使用したか</td><td></td></tr>
+<tr><td>PopStateEvent</td><td class="center"></td><td>state</td><td>history.pushState() の state</td><td></td></tr>
+<tr><td>PageTransitionEvent</td><td class="center"></td><td>persisted</td><td>キャッシュ復元されたページか</td><td></td></tr>
+<tr><td>PromiseRejectionEvent</td><td class="center"></td><td>promise</td><td>rejectされたPromise</td><td></td></tr>
+<tr><td>PromiseRejectionEvent</td><td class="center"></td><td>reason</td><td>reject理由</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>blockedURI</td><td>CSP違反対象URI</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>columnNumber</td><td>違反箇所の列番号</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>disposition</td><td>適用モード（enforce/report）</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>documentURI</td><td>ドキュメントURI</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>effectiveDirective</td><td>実際に適用されたディレクティブ</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>lineNumber</td><td>行番号</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>originalPolicy</td><td>CSPポリシー全文</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>referrer</td><td>リファラー</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>sample</td><td>違反コード断片</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>sourceFile</td><td>発生元ファイル</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>statusCode</td><td>HTTPステータスコード</td><td></td></tr>
+<tr><td>SecurityPolicyViolationEvent</td><td class="center"></td><td>violatedDirective</td><td>違反したディレクティブ</td><td></td></tr>
+<tr><td>DeviceMotionEvent</td><td class="center"></td><td>acceleration</td><td>重力除外加速度</td><td></td></tr>
+<tr><td>DeviceMotionEvent</td><td class="center"></td><td>accelerationIncludingGravity</td><td>重力込み加速度</td><td></td></tr>
+<tr><td>DeviceMotionEvent</td><td class="center"></td><td>interval</td><td>測定間隔(ms)</td><td></td></tr>
+<tr><td>DeviceMotionEvent</td><td class="center"></td><td>rotationRate</td><td>回転速度</td><td></td></tr>
+<tr><td>DeviceOrientationEvent</td><td class="center"></td><td>absolute</td><td>絶対座標基準か</td><td>※IOS非対応</td></tr>
+<tr><td>DeviceOrientationEvent</td><td class="center"></td><td>alpha</td><td>Z軸回転角</td><td></td></tr>
+<tr><td>DeviceOrientationEvent</td><td class="center"></td><td>beta</td><td>X軸回転角</td><td></td></tr>
+<tr><td>DeviceOrientationEvent</td><td class="center"></td><td>gamma</td><td>Y軸回転角</td><td></td></tr>
+<tr><td>GamepadEvent</td><td class="center"></td><td>gamepad</td><td>接続されたゲームパッド</td><td></td></tr>
+<tr><td>MessageEvent</td><td class="center"></td><td>data</td><td>受信データ</td><td></td></tr>
+<tr><td>MessageEvent</td><td class="center"></td><td>lastEventId</td><td>最後のイベントID</td><td></td></tr>
+<tr><td>MessageEvent</td><td class="center"></td><td>origin</td><td>送信元オリジン</td><td></td></tr>
+<tr><td>MessageEvent</td><td class="center"></td><td>ports</td><td>MessagePort の配列</td><td></td></tr>
+<tr><td>MessageEvent</td><td class="center"></td><td>source</td><td>メッセージ送信元</td><td></td></tr>
+<tr><td>ErrorEvent </td><td class="center"></td><td>colno</td><td>列番号</td><td></td></tr>
+<tr><td>ErrorEvent </td><td class="center"></td><td>error</td><td>Errorオブジェクト</td><td></td></tr>
+<tr><td>ErrorEvent </td><td class="center"></td><td>filename</td><td>発生元ファイル</td><td></td></tr>
+<tr><td>ErrorEvent </td><td class="center"></td><td>lineno</td><td>行番号</td><td></td></tr>
+<tr><td>ErrorEvent </td><td class="center"></td><td>message</td><td>エラーメッセージ</td><td></td></tr>
+<tr><td>CloseEvent</td><td class="center"></td><td>code</td><td>WebSocket切断コード</td><td></td></tr>
+<tr><td>CloseEvent</td><td class="center"></td><td>reason</td><td>切断理由</td><td></td></tr>
+<tr><td>CloseEvent</td><td class="center"></td><td>wasClean</td><td>正常切断か</td><td></td></tr>
+<tr><td>OfflineAudioCompletionEvent</td><td class="center"></td><td>renderedBuffer</td><td>レンダリング済みAudioBuffer</td><td></td></tr>
+<tr><td>TrackEvent</td><td class="center"></td><td>track</td><td>対象トラック</td><td></td></tr>
+<tr><td>SpeechSynthesisEvent</td><td class="center"></td><td>charIndex</td><td>読み上げ文字位置</td><td></td></tr>
+<tr><td>SpeechSynthesisEvent</td><td class="center"></td><td>charLength</td><td>対象文字数</td><td></td></tr>
+<tr><td>SpeechSynthesisEvent</td><td class="center"></td><td>elapsedTime</td><td>読み上げ経過時間</td><td></td></tr>
+<tr><td>SpeechSynthesisEvent</td><td class="center"></td><td>name</td><td>マーカー名</td><td></td></tr>
+<tr><td>SpeechSynthesisEvent</td><td class="center"></td><td>utterance</td><td>SpeechSynthesisUtterance</td><td></td></tr>
+<tr><td>SpeechSynthesisErrorEvent</td><td class="center"></td><td>error</td><td>音声合成エラー</td><td></td></tr>
+<tr><td>RTCTrackEvent</td><td class="center"></td><td>receiver</td><td>RTPレシーバー</td><td></td></tr>
+<tr><td>RTCTrackEvent</td><td class="center"></td><td>streams</td><td>関連MediaStream群</td><td></td></tr>
+<tr><td>RTCTrackEvent</td><td class="center"></td><td>track</td><td>MediaStreamTrack</td><td></td></tr>
+<tr><td>RTCTrackEvent</td><td class="center"></td><td>transceiver</td><td>RTCRtpTransceiver</td><td></td></tr>
+<tr><td>RTCDataChannelEvent</td><td class="center"></td><td>channel</td><td>RTCDataChannel</td><td></td></tr>
+<tr><td>RTCPeerConnectionIceEvent</td><td class="center"></td><td>candidate</td><td>ICE Candidate</td><td></td></tr>
+<tr><td>CustomEvent</td><td class="center"></td><td>detail</td><td>カスタムデータ</td><td></td></tr>
+<tr><td>AnimationPlaybackEvent</td><td class="center"></td><td>currentTime</td><td>現在のアニメーション時刻</td><td></td></tr>
+<tr><td>AnimationPlaybackEvent</td><td class="center"></td><td>timelineTime</td><td>タイムライン時刻</td><td></td></tr>
+<tr><td>BlobEvent</td><td class="center"></td><td>data</td><td>Blobデータ</td><td></td></tr>
+<tr><td>BlobEvent</td><td class="center"></td><td>timecode</td><td>メディアタイムコード</td><td>※Firefox非対応</td></tr>
+<tr><td>CommandEvent</td><td class="center"></td><td>command</td><td>実行されたコマンド</td><td></td></tr>
+<tr><td>CommandEvent</td><td class="center"></td><td>source</td><td>コマンド発生元</td><td></td></tr>
+<tr><td>ContentVisibilityAutoStateChangeEvent</td><td class="center"></td><td>skipped</td><td>スキップ状態か</td><td></td></tr>
+<tr><td>CookieChangeEvent</td><td class="center"></td><td>changed</td><td>変更されたCookie一覧</td><td></td></tr>
+<tr><td>CookieChangeEvent</td><td class="center"></td><td>deleted</td><td>削除されたCookie一覧</td><td></td></tr>
+<tr><td>ExtendableMessageEvent</td><td class="center"></td><td>data</td><td>受信データ</td><td></td></tr>
+<tr><td>ExtendableMessageEvent</td><td class="center"></td><td>lastEventId</td><td>イベントID</td><td></td></tr>
+<tr><td>ExtendableMessageEvent</td><td class="center"></td><td>origin</td><td>送信元オリジン</td><td></td></tr>
+<tr><td>ExtendableMessageEvent</td><td class="center"></td><td>ports</td><td>MessagePort群</td><td></td></tr>
+<tr><td>ExtendableMessageEvent</td><td class="center"></td><td>source</td><td>メッセージ送信元</td><td></td></tr>
+<tr><td>FetchEvent</td><td class="center"></td><td>clientId</td><td>リクエスト元クライアントID</td><td></td></tr>
+<tr><td>FetchEvent</td><td class="center"></td><td>handled</td><td>応答処理Promise</td><td></td></tr>
+<tr><td>FetchEvent</td><td class="center"></td><td>preloadResponse</td><td>プリロード応答</td><td></td></tr>
+<tr><td>FetchEvent</td><td class="center"></td><td>request</td><td>Requestオブジェクト</td><td></td></tr>
+<tr><td>FetchEvent</td><td class="center"></td><td>resultingClientId</td><td>結果クライアントID</td><td></td></tr>
+<tr><td>NotificationEvent</td><td class="center"></td><td>action</td><td>通知アクション識別子</td><td>※Safari、Opera非対応</td></tr>
+<tr><td>NotificationEvent</td><td class="center"></td><td>notification</td><td>Notificationオブジェクト</td><td>※Safari非対応</td></tr>
+<tr><td>PushEvent</td><td class="center"></td><td>data</td><td>Push通知データ</td><td></td></tr>
+<tr><td>FormDataEvent</td><td class="center"></td><td>formData</td><td>FormDataオブジェクト</td><td></td></tr>
+<tr><td>IDBVersionChangeEvent</td><td class="center"></td><td>newVersion</td><td>新しいDBバージョン</td><td></td></tr>
+<tr><td>IDBVersionChangeEvent</td><td class="center"></td><td>oldVersion</td><td>以前のDBバージョン</td><td></td></tr>
+<tr><td>MediaQueryListEvent</td><td class="center"></td><td>matches</td><td>メディアクエリ一致状態</td><td></td></tr>
+<tr><td>MediaQueryListEvent</td><td class="center"></td><td>media</td><td>メディアクエリ文字列</td><td></td></tr>
+<tr><td>TouchEvent</td><td class="center"></td><td>altKey</td><td>Altキー押下状態</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>TouchEvent</td><td class="center"></td><td>changedTouches</td><td>変化したタッチ一覧</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>TouchEvent</td><td class="center"></td><td>ctrlKey</td><td>Ctrlキー押下状態</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>TouchEvent</td><td class="center"></td><td>metaKey</td><td>Metaキー押下状態</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>TouchEvent</td><td class="center"></td><td>shiftKey</td><td>Shiftキー押下状態</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>TouchEvent</td><td class="center"></td><td>targetTouches</td><td>対象要素上のタッチ一覧</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>TouchEvent</td><td class="center"></td><td>touches</td><td>全タッチ一覧</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>PictureInPictureEvent</td><td class="center"></td><td>pictureInPictureWindow</td><td>PiPウィンドウ</td><td>※Android非対応</td></tr>
+<tr><td>MediaEncryptedEvent</td><td class="center"></td><td>initData</td><td>DRM初期化データ</td><td></td></tr>
+<tr><td>MediaEncryptedEvent</td><td class="center"></td><td>initDataType</td><td>DRMデータ形式</td><td></td></tr>
+<tr><td>WebGLContextEvent</td><td class="center"></td><td>statusMessage</td><td>WebGLコンテキストの状態メッセージ</td><td></td></tr>
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+function set_filter_items(fl, table, col_no){
+    if(!fl) return;
+    if(!table) return;
+
+    const tbody = table.querySelector("tbody");
+    const trs = tbody.querySelectorAll("tr");
+    const set = new Set();
+
+    trs.forEach(tr => {
+        const tds = tr.querySelectorAll("td");
+        set.add(tds[col_no].textContent);
+    })
+
+    const flist = fl.querySelector(".f_list");
+
+    for (const val of set) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = val;
+        const span = document.createElement("span");
+        span.innerHTML = val;   
+        
+        label.appendChild(input);
+        label.appendChild(span);
+        flist.appendChild(label);
+    }
+}
+
+const fl1 = document.querySelector("#fl1");
+
+const table = document.querySelector(".table_block")?.querySelector("table");
+
+set_filter_items(fl1, table, 0);
+
+</script>
+</body>
+</html>

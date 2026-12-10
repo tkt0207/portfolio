@@ -1,0 +1,391 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 340px;
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 300px;
+                        text-align: right;
+                    }
+                }
+            }
+        }
+        .box{
+            width: 300px;
+            height: 300px;
+            overflow: hidden;
+            overflow: auto;
+            resize: both;
+            /* border: 2px solid var(--color-js); */
+            border-radius: 10px;
+            padding: 10px;
+            border: 20px solid transparent;
+            padding: 20px;
+            color: transparent;
+            font-weight: bold;
+            font-size: 2rem;
+            text-align: center;
+            align-content: center;
+            scrollbar-color: white transparent;
+            background-color: var(--color-js);
+            div{
+                width: 220px;
+                height: 220px;
+                align-content: center;
+                text-align: center;
+            }
+        }
+        #pop_help_view{
+            .e_item{
+                display: flex;
+                /* padding-right: 8px; */
+                flex-direction: column;
+                border-radius: 6px;
+                /* align-items: center; */
+                justify-content: start;
+                outline: 1.5px solid var(--color-css);
+                outline-offset: -1px;
+                overflow: hidden;
+                gap: 4px;
+                margin: 2px;
+                margin-bottom: 8px;
+                div{
+                    padding-inline: 8px;
+                    color: white;
+                    background-color: var(--color-css);
+                    text-align: left;
+                    width: 100%;
+                    /* width: 200px; */
+                    /* font-weight: bold; */
+                }
+                span{
+                    padding-inline: 8px;
+                    padding-bottom: 4px;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="pop_help_view" popover>
+        <div class="t">
+            clip-pathの設定値について
+            <button popovertarget="pop_help_view">×</button>
+        </div>
+        <div class="i">
+            <div class="it">矩形</div>
+            <div class="ic">
+                <p><span class="key">inset()</span>を利用することで、矩形に切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">isnet(10px 20% 20px 30px round 10px)</div>
+                    <div class="icee">
+                        引数に<span class="key">上・右・下・左からの位置</span>を設定することで、要素を矩形に切り抜けます。
+                        <br>
+                        ※round以降は省略可(角丸サイズ)
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">xywh()</span>を利用することで、矩形に切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">xywh(20px 10px 50% 40% round 10px)</div>
+                    <div class="icee">
+                        引数に<span class="key">x軸方向の位置・y軸方向の位置・横幅・高さ</span>を設定することで、要素を矩形に切り抜けます。
+                        <br>
+                        ※round以降は省略可(角丸サイズ)
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">rect()</span>を利用することで、矩形に切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">rect(10px 100px 50px 20px round 10px)</div>
+                    <div class="icee">
+                        引数に<span class="key">左上からの、上・右・下・左の位置</span>を設定することで、要素を矩形に切り抜けます。
+                        <br>
+                        ※round以降は省略可(角丸サイズ)
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="i">
+            <div class="it">円形</div>
+            <div class="ic">
+                <p><span class="key">circle()</span>を利用することで、円形に切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">circle(30% at 20% 30%);</div>
+                    <div class="icee">
+                        引数に<span class="key">半径 at x軸方向の位置 y軸方向の位置</span>を設定することで、要素を円形に切り抜けます。
+                        <br>
+                        ※at以降は省略可
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">楕円形</div>
+            <div class="ic">
+                <p><span class="key">ellipse()</span>を利用することで、楕円形に切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">ellipse(30% 50% at 60% 10%)</div>
+                    <div class="icee">
+                        引数に<span class="key">x軸の半径 y軸の半径 at x軸方向の位置 y軸方向の位置</span>を設定することで、要素を楕円形に切り抜けます。
+                        <br>
+                        ※at以降は省略可
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">多角形</div>
+            <div class="ic">
+                <p><span class="key">polygon()</span>を利用することで、多角形に切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">polygon(0% 0%, 100% 50%, 0% 100%)</div>
+                    <div class="icee">
+                        引数に<span class="key">x軸の位置 y軸の位置</span>のセットを複数設定することで、各点を結んだ多角形を生成し、その形状で要素を切り抜けます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">SVGパス</div>
+            <div class="ic">
+                <p><span class="key">path()</span>を利用することで、SVGのパスを利用して切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">path("M0,0 L100,0 L50,100 Z")</div>
+                    <div class="icee">
+                        引数に<span class="key">SVGのパス</span>設定することで、パスの形状で要素を切り抜けます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">シェイプコマンド</div>
+            <div class="ic">
+                <p><span class="key">shape()</span>を利用することで、シェイプコマンドを利用して切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">shape(from 0 0, line to 100% 0, line to 100% 100%, line to 0 100%, close)</div>
+                    <div class="icee">
+                        引数に<span class="key">シェイプコマンド</span>設定することで、指定した形状で要素を切り抜けます。
+                        <br>
+                        シェイプコマンドには下記の種類があります。
+                        <br>
+                        ※[]は値。【】内はどちらかを設定。{}内は省略可
+                        <br>
+                        ※to：絶対配置　by：絶対配置
+                        <span class="e_item"><div>from [x] [y]</div><span>開始位置の設定</span></span>
+                        <span class="e_item"><div>move 【to / by】 [x] [y]</div><span>起点を指定する</span></span>
+                        <span class="e_item"><div>line 【to / by】 [x] [y]</div><span>直線を引く</span></span>
+                        <span class="e_item"><div>hline 【to / by】 [x]</div><span>水平方向の直線を引く</span></span>
+                        <span class="e_item"><div>vline 【to / by】 [y]</div><span>垂直方向の直線を引く</span></span>
+                        <span class="e_item"><div>curve 【to / by】 [x] [y] with [cx1] [cy1] {/ [cx2] [cy2]}</div><span>ベジェ曲線を引く ※制御点(c)を1つで2次ベジェ、2つ設定すると3次ベジェになる</span></span>
+                        <span class="e_item"><div>smooth 【to / by】 [x] [y] {with [cx] [cy]}</div><span>ベジェ曲線を引く ※制御点(c)を0つで2次ベジェ、1つ設定すると3次ベジェになる</span></span>
+                        <span class="e_item"><div>arc 【to / by】[x] [y] of [rx] [ry] {【ccw / cw】 【small / large】 [angle]}</div><span>円弧を引く
+                            <br>ccw：反時計回り
+                            <br>cw ：時計回り
+                            <br>small：円弧の小さい方
+                            <br>large：円弧の大きい方
+                        </span></span>
+                        <span class="e_item"><div>close</div><span>現在の位置から開始位置まで直線を引く</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">SVG</div>
+            <div class="ic">
+                <p><span class="key">url()</span>を利用することで、SVGの&lt;clipPath&gt;を利用して切り抜けます。</p>
+                <div class="ice">
+                    <div class="icev">url(#clip_id)</div>
+                    <div class="icee">
+                        引数に<span class="key">SVGの&lt;clipPath&gt;のid</span>設定することで、SVGの形状で要素を切り抜けます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">クリップ</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">clip-path</span>は、円形や多角形などの図形を利用して要素の表示範囲を切り抜けます。
+                <br>
+                <span class="key">mask</span>は、画像やグラデーションなどを利用して要素の表示範囲を制御できます。
+                <br>
+                clip-pathとは異なり、表示・非表示だけでなく半透明な表現も可能です。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="box">
+                        <div>content</div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                        <button popovertarget="pop_help_view" class="ht" data-ht="clip-pathの設定値について">?</button>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素の切り抜き">clip-path:</div>
+                        <div class="i">
+                            <input type="text" data-p="clip-path" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="マスク画像 ※値はbackground-imageと同じ">mask-image:</div>
+                        <div class="i">
+                            <input type="text" data-p="mask-image" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="マスク画像のサイズ  【 横幅 高さ 】or【contain】or【cover】">mask-size:</div>
+                        <div class="i">
+                            <input type="text" data-p="mask-size" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="マスク画像の位置  【 x軸方向の位置 y軸方向の位置 】">mask-position:</div>
+                        <div class="i">
+                            <input type="text" data-p="mask-position" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="マスク画像の繰り返し方法">mask-repeat:</div>
+                        <div class="i">
+                            <select data-p="mask-repeat">
+                                <option value="repeat" selected>repeat</option>
+                                <option value="repeat-x">repeat-x</option>
+                                <option value="repeat-y">repeat-y</option>
+                                <option value="no-repeat">no-repeat</option>
+                                <option value="space">space</option>
+                                <option value="round">round</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="マスク画像の配置基準">mask-origin:</div>
+                        <div class="i">
+                            <select data-p="mask-origin">
+                                <option value="border-box" selected>border-box</option>
+                                <option value="padding-box">padding-box</option>
+                                <option value="content-box">content-box</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="マスク画像のクリップ">mask-clip:</div>
+                        <div class="i">
+                            <select data-p="mask-clip">
+                                <option value="border-box" selected>border-box</option>
+                                <option value="padding-box">padding-box</option>
+                                <option value="content-box">content-box</option>
+                                <option value="text">text</option>
+                                <option value="fill-box">fill-box</option>
+                                <option value="stroke-box">stroke-box</option>
+                                <option value="view-box">view-box</option>
+                                <option value="no-clip">no-clip</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="マスクの方法">mask-mode:</div>
+                        <div class="i">
+                            <select data-p="mask-mode">
+                                <option value="match-source" selected>match-source</option>
+                                <option value="alpha">alpha</option>
+                                <option value="luminance">luminance</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="マスクの方法(SVG用)">mask-type:</div>
+                        <div class="i">
+                            <select data-p="mask-mode">
+                                <option value="alpha" selected>alpha</option>
+                                <option value="luminance">luminance</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="複数のマスクの合成方法">mask-composite:</div>
+                        <div class="i">
+                            <select data-p="mask-composite">
+                                <option value="add" selected>add</option>
+                                <option value="subtract">subtract</option>
+                                <option value="intersect">intersect</option>
+                                <option value="exclude">exclude</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "text"){
+                box.innerHTML = v;
+                return;
+            }
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            box.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+    
+</script>
+</body>
+</html>

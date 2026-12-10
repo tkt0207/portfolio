@@ -1,0 +1,93 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+<style>
+.list{
+    --head-width: 200px;
+    --body-width: 500px;
+    /* align-items: start; */
+}
+.list_item{
+    --in-color: #1e1e1e;
+}
+
+</style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">HTMLの基本構造</div>
+        <div class="view">
+            <div class="container">
+                <div class="ex_pre pre_html">
+                    <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+  &lt;head&gt;
+    &lt;!-- メタ情報（画面に表示されない） --&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- 画面に表示される内容 --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;!DOCTYPE html&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        この文書が HTML5 で書かれていることをブラウザに伝える
+                        <br>
+                        書かないと「互換モード」になり、レイアウトが崩れやすくなる
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;html lang="ja"&gt;&lt;/html&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        HTML文書全体を囲む
+                        <br>
+                        lang="ja" はページの言語をブラウザや検索エンジンに伝える
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;head&gt;&lt;/head&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        画面に表示されない情報を書く場所
+                        <br>
+                        文字コード、タイトル、CSS読み込み、SEO情報など
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;body&gt;&lt;/body&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        ユーザーに見える部分
+                        <br>
+                        テキスト、画像、ボタン、フォームなどすべてここに入る
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

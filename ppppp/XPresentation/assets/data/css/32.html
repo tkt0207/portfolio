@@ -1,0 +1,85 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">疑似要素</div>
+        <div class="view">
+            <div class="card">
+                疑似要素は選択された<span class="key">要素の特定の部分にスタイル付けできるようにする</span>仕組みです。
+                <br>
+                特に::before(要素の前に追加)と::after(要素の後に追加)は、拡張性が高くかなり便利です。
+                <br>
+                セレクタの後ろに「::」で始まる疑似要素を指定します。    
+                <br>
+                :hover::before のように疑似クラスの後に疑似要素を書くことも可能です。(逆は出来ません) 
+            </div>
+
+            <div class="table_block scroll_table_block">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1"></button></th>
+                            <th>疑似要素</th>
+                            <th>説明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td class="center">★</td><td>::before</td><td>最初の子要素として疑似要素を生成</td></tr>
+<tr><td class="center">★</td><td>::after</td><td>最後の子要素として疑似要素を生成</td></tr>
+<tr><td class="center">★</td><td>::placeholder</td><td>入力フィールドのプレースホルダー</td></tr>
+<tr><td class="center"></td><td>::marker</td><td>リストアイテムのマーカー</td></tr>
+<tr><td class="center"></td><td>::selection</td><td>文書の選択された部分</td></tr>
+<tr><td class="center"></td><td>::first-letter</td><td>最初の文字</td></tr>
+<tr><td class="center"></td><td>::first-line</td><td>最初の行</td></tr>
+<tr><td class="center">★</td><td>::backdrop</td><td>何らかの要素が全画面モードで表示された際の直下のボックス</td></tr>
+<tr><td class="center"></td><td>::cue</td><td>選択された要素内の WebVTT キュー(動画の字幕など)</td></tr>
+<tr><td class="center"></td><td>::details-content</td><td>&lt;details&gt;要素の展開・折りたたみ可能なコンテンツ</td></tr>
+<tr><td class="center"></td><td>::file-selector-button</td><td>&lt;input type="file"&gt;要素のボタン</td></tr>
+<tr><td class="center"></td><td>::highlight()</td><td>JavaScriptで指定した文字列範囲に対してハイライトを当てる</td></tr>
+<tr><td class="center"></td><td>::part()</td><td>シャドウDOM内の任意の要素</td></tr>
+<tr><td class="center"></td><td>::slotted</td><td>シャドウDOM内で<slot>要素内に配置された任意の要素</td></tr>
+<tr><td class="center"></td><td>::target-text</td><td>テキストフラグメントによって対象となったテキスト</td></tr>
+<tr><td class="center"></td><td>::view-transition</td><td>画面遷移全体</td></tr>
+<tr><td class="center"></td><td>::view-transition-group()</td><td>画面遷移の要素ごとのグループ</td></tr>
+<tr><td class="center"></td><td>::view-transition-image-pair()</td><td>遷移前と遷移後のスナップショット</td></tr>
+<tr><td class="center"></td><td>::view-transition-new()</td><td>画面遷移後のスナップショット</td></tr>
+<tr><td class="center"></td><td>::view-transition-old()</td><td>画面遷移前のスナップショット</td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

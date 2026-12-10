@@ -1,0 +1,130 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+<style>
+
+</style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="コンテナ">
+                <span>コンテナ</span>
+            </label>
+            <label>
+                <input type="checkbox" value="空">
+                <span>空</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="ブロック">
+                <span>ブロック</span>
+            </label>
+            <label>
+                <input type="checkbox" value="インライン">
+                <span>インライン</span>
+            </label>
+            <label>
+                <input type="checkbox" value="-">
+                <span>-</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">よく使うタグ</div>
+        <div class="view">
+            <div class="list">
+                <div class="table_block scroll_table_block">
+                    <table data-span="0">
+                        <thead>
+                            <tr>
+                                <th>役割</th>
+                                <th>タグ</th>
+                                <th>概要</th>
+                                <th><button popovertarget="fl1">コンテナ/空</button></th>
+                                <th><button popovertarget="fl2">ブロック/インライン</button></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+<tr><td>文書構造</td><td>header</td><td>ページの先頭</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>文書構造</td><td>main</td><td>ページの主要コンテンツ</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>文書構造</td><td>footer</td><td>ページの末尾</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>文書構造</td><td>section</td><td>意味的な区切りを持つセクション</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>文書構造</td><td>article</td><td>独立した記事</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>文書構造</td><td>nav</td><td>ナビゲーション領域</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>文書構造</td><td>h1-h6</td><td>見出し</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>テキスト</td><td>p</td><td>段落</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>テキスト</td><td>strong</td><td>重要性の強調</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>テキスト</td><td>em</td><td>文章上の強調</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>テキスト</td><td>br</td><td>改行</td><td>空</td><td>インライン</td></tr>
+<tr><td>テキスト</td><td>pre</td><td>改行や空白をそのまま表示するブロック</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>フォーム</td><td>form</td><td>入力送信のためのフォーム領域</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>フォーム</td><td>input</td><td>入力要素</td><td>空</td><td>インライン</td></tr>
+<tr><td>フォーム</td><td>textarea</td><td>複数行のテキスト入力</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>フォーム</td><td>select</td><td>ドロップダウン選択</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>フォーム</td><td>option</td><td>select内の選択肢</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>フォーム</td><td>button</td><td>ボタン</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>フォーム</td><td>label</td><td>入力要素の説明</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>メディア</td><td>img</td><td>画像</td><td>空</td><td>インライン</td></tr>
+<tr><td>メディア</td><td>video</td><td>動画</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>メディア</td><td>audio</td><td>音声</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>メディア</td><td>canvas</td><td>JSで描画するための領域</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>メディア</td><td>svg</td><td>ベクター画像</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>メディア</td><td>symbol</td><td>SVG内で再利用する図形やアイコンの定義</td><td>コンテナ</td><td>-</td></tr>
+<tr><td>メディア</td><td>g</td><td>SVG要素のグループ化</td><td>コンテナ</td><td>-</td></tr>
+<tr><td>メディア</td><td>use</td><td>symbolや他のSVG要素を参照して再利用</td><td>空</td><td>-</td></tr>
+<tr><td>メディア</td><td>path</td><td>SVG内での自由な図形の描画</td><td>空</td><td>-</td></tr>
+<tr><td>汎用</td><td>div</td><td>汎用ブロックコンテナ</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>汎用</td><td>span</td><td>汎用インラインコンテナ</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>リスト</td><td>ul</td><td>順不同リスト</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>リスト</td><td>ol</td><td>順序付きリスト</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>リスト</td><td>li</td><td>リスト項目</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>定義リスト</td><td>dl</td><td>用語の説明のリスト</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>定義リスト</td><td>dt</td><td>用語</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>定義リスト</td><td>dd</td><td>説明</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>表</td><td>table</td><td>表全体</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>表</td><td>thead</td><td>表ヘッダー行のグループ</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>表</td><td>tbody</td><td>表の本体行のグループ</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>表</td><td>tr</td><td>表の行</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>表</td><td>th</td><td>見出しセル</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>表</td><td>td</td><td>データセル</td><td>コンテナ</td><td>ブロック</td></tr>
+<tr><td>埋め込み</td><td>iframe</td><td>別のHTMLページの埋め込み</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>リンク</td><td>a</td><td>ハイパーリンク</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>メタ</td><td>meta</td><td>ページのメタ情報</td><td>空</td><td>インライン</td></tr>
+<tr><td>メタ</td><td>link</td><td>外部リソースの参照</td><td>空</td><td>インライン</td></tr>
+<tr><td>メタ</td><td>style</td><td>CSSの記述</td><td>コンテナ</td><td>インライン</td></tr>
+<tr><td>メタ</td><td>script</td><td>JavaScriptの読み込み、記述</td><td>コンテナ</td><td>インライン</td></tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

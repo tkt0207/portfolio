@@ -1,0 +1,85 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+.list{
+    --head-width: 260px;
+    --body-width: 440px;
+}
+.list_item{
+    --in-color: #1e1e1e;
+    &:nth-of-type(1){
+        --in-color: var(--color-js);
+    }
+    &:nth-of-type(2){
+        --in-color: var(--color-html);
+    }
+    &:nth-of-type(3){
+        --in-color: var(--color-main);
+    }
+    &:nth-of-type(4){
+        --in-color: var(--color-css);
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】セレクターの優先度</div>
+        <div class="view">
+            <div class="card">
+                セレクターには<span class="key">詳細度</span>という優先順位があります。
+                <br>
+                詳細度は、下記の4つのカテゴリに分けて強度を計算し、より<span class="key">上位のカテゴリで大きな値を持つ方</span>が優先されます。
+                <br>
+                値は重ね掛けするほど大きくなってきます。
+                <br>
+                詳細度が同じの場合は、後ろに書かれたほうが優先されます。
+                <br>
+                ※<span class="key">!important</span>がついている場合は詳細度とは別枠で最優先で設定されます。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        【最強】<br>style属性
+                    </div>
+                    <div class="item_body">
+                        htmlのタグ内に記載するstyle属性。JavaScriptでstyleを設定する際も同様。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        【強】<br>ID
+                    </div>
+                    <div class="item_body">
+                        #main, #head など。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        【中】<br>class / 属性 / 疑似クラス
+                    </div>
+                    <div class="item_body">
+                        .item, [type="text"], :hover など。
+                        <br>
+                        ※<span class="key">:not()</span><span class="key">:is()</span><span class="key">:has()</span><span class="key">:where()</span>は例外
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        【弱】<br>要素 / 疑似要素
+                    </div>
+                    <div class="item_body">
+                        div, a, ::beforeなど。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

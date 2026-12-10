@@ -1,0 +1,94 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">【補足】サイズ/位置の値</div>
+        <div class="view">
+            <div class="card">
+                CSSでサイズ/位置を指定する際には、さまざまな単位を使用できます。
+                <br>
+                主な単位は下記のとおりです。        
+            </div>
+
+            <div class="table_block scroll_table_block">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1"></button></th>
+                            <th>単位</th>
+                            <th>説明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td class="center">★</td><td>px</td><td>指定したpxに設定される</td></tr>
+<tr><td class="center"></td><td>cm</td><td>1cm = 96px/2.54</td></tr>
+<tr><td class="center">★</td><td>mm</td><td>1mm = 1/10cm</td></tr>
+<tr><td class="center"></td><td>Q</td><td>1Q = 1/40cm</td></tr>
+<tr><td class="center"></td><td>in</td><td>1in = 96px</td></tr>
+<tr><td class="center"></td><td>pc</td><td>1pc = 1/6in</td></tr>
+<tr><td class="center"></td><td>pt</td><td>1pt = 1/72in</td></tr>
+<tr><td class="center">★</td><td>em</td><td>親要素のfont-sizeを基準に何倍かで指定する</td></tr>
+<tr><td class="center">★</td><td>rem</td><td>ルート要素(htmlセレクタ)のfont-sizeを基準に何倍かで指定する。標準だと1rem = 16px</td></tr>
+<tr><td class="center"></td><td>vh</td><td>画面の縦幅に対して何%かで指定する</td></tr>
+<tr><td class="center">★</td><td>vw</td><td>画面の横幅に対して何%かで指定する</td></tr>
+<tr><td class="center"></td><td>vmin</td><td>縦幅と横幅の小さいほうに対して何%かで指定する</td></tr>
+<tr><td class="center"></td><td>vmax</td><td>縦幅と横幅の大きいほうに対して何%かで指定する</td></tr>
+<tr><td class="center"></td><td>svh</td><td>スマホ等で動的バーを考慮したvh</td></tr>
+<tr><td class="center"></td><td>lvh</td><td>スマホ等で動的バーが格納されている状態を考慮したvh</td></tr>
+<tr><td class="center">★</td><td>dvh</td><td>動的バーが展開されているときはsvh、展開されてるときはlvh</td></tr>
+<tr><td class="center"></td><td>svw</td><td>スマホ等で動的バーを考慮したvw</td></tr>
+<tr><td class="center"></td><td>lvw</td><td>スマホ等で動的バーが格納されている状態を考慮したvw</td></tr>
+<tr><td class="center"></td><td>dvw</td><td>動的バーが展開されているときはsvw、展開されてるときはlvw</td></tr>
+<tr><td class="center"></td><td>vi</td><td>ルート要素のインライン方向に対して何%かで指定する</td></tr>
+<tr><td class="center"></td><td>vb</td><td>ルート要素のブロック方向に対して何%かで指定する</td></tr>
+<tr><td class="center"></td><td>ch</td><td>半角文字"0"のサイズを1chとする</td></tr>
+<tr><td class="center"></td><td>rch</td><td>ルート要素(htmlセレクタ)の半角文字"0"のサイズを1chとする</td></tr>
+<tr><td class="center">★</td><td>%</td><td>基準の何%かで指定する</td></tr>
+<tr><td class="center"></td><td>cqw</td><td>親コンテナ幅の何%かで指定する</td></tr>
+<tr><td class="center"></td><td>cqh</td><td>親コンテナ高さの何%かで指定する</td></tr>
+<tr><td class="center"></td><td>cqi</td><td>親コンテナのinline-sizeの何%かで指定する</td></tr>
+<tr><td class="center"></td><td>cqb</td><td>親コンテナのblock-sizeの何%かで指定する</td></tr>
+<tr><td class="center"></td><td>cqmin</td><td>親コンテナの小さいほうの何%かで指定する</td></tr>
+<tr><td class="center"></td><td>cqmax</td><td>親コンテナの大きいほうの何%かで指定する</td></tr>
+<tr><td class="center">★</td><td>fr</td><td>Grid用のサイズ指定。余った空間を分配する比率を指定する</td></tr>
+<tr><td class="center"></td><td>cap</td><td>大文字の高さ基準で指定する</td></tr>
+<tr><td class="center"></td><td>rcap</td><td>ルート要素の大文字の高さ基準で指定する</td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

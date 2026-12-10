@@ -1,0 +1,75 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">ループ処理</div>
+        <div class="view">
+            <div class="card">
+                ループ処理は同じ処理を繰り返し実行するための構文です。
+                <br>
+                JavaScriptにおける代表的なループ処理は下記の5つです。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l for文 (回数が決まっている場合に使用) */
+for (let i = 0; i &lt; 5; i++) {
+    console.log(i);
+} /*o 0 */ /*o 1 */ /*o 2 */ /*o 3 */ /*o 4 */
+
+
+/*l while文 (条件がtrueの間、繰り返す) */
+let i = 0;
+
+while (i &lt; 5) {
+    console.log(i);
+    i++;
+} /*o 0 */ /*o 1 */ /*o 2 */ /*o 3 */ /*o 4 */
+
+
+/*l do...while文 (必ず1回は実行される) */
+let i = 10;
+
+do {
+    console.log(i);
+} while (i &lt; 5); /*o 10 */
+
+
+/*l for...of文 (配列の要素を順番に取り出す) */
+const fruits = ["apple", "orange", "banana"];
+
+for (const fruit of fruits) {
+    console.log(fruit);
+} /*o apple */ /*o orange */ /*o banana */
+
+
+/*l for...in文 (オブジェクトのプロパティ名を取得) */
+const user = {
+  name: "Taro",
+  age: 20
+};
+
+for (const key in user) {
+    console.log(key);
+} /*o name */ /*o age */ </pre>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .table_img{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 100%;
+            width: 600px;
+            --in-color: #909bff;
+            border: 2px solid var(--in-color);
+            padding-bottom: 1rem;
+            margin-inline: auto;
+            text-align: center;
+
+            > * {
+                flex-shrink: 0;
+            }
+
+            &:nth-of-type(1){
+                --in-color: var(--color-css);
+            }
+            &:nth-of-type(2){
+                --in-color: var(--color-js);
+            }
+            &:nth-of-type(3){
+                --in-color: var(--color-html);
+            }
+
+            /* タイトル */
+            .ti{
+                font-size: 1.2rem;
+                font-weight: bold;
+                color: white;
+                background-color: var(--in-color);
+                padding: 4px 8px;
+            }
+
+            /* テーブル */
+            .ta{
+                display: flex;
+                flex-wrap: wrap;
+                padding-inline: 1rem;
+                gap: 0.5rem;
+                justify-content: center;
+                
+                /* アイテム */
+                .i{
+                    flex-shrink: 0;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    outline: 2px solid var(--in-color);
+                    outline-offset: -1px;
+                    border-radius: 0.5rem;
+                    overflow: hidden;
+                    max-width: 100%;
+
+                    /* アイテムタイトル */
+                    .it{
+                        flex-shrink: 0;
+                        background-color: var(--in-color);
+                        color: white;
+                        padding: 4px 8px;
+                        width: 100%;
+                    }
+
+                    /* アイテム説明 */
+                    .ie{
+                        flex-shrink: 0;
+                        padding: 4px 16px;
+                        width: 100%;
+                        white-space: wrap;
+                    }
+                }
+                .s{
+                    border-radius: 6px;
+                }
+
+                .p{
+                    border-radius: 20px;
+                }
+                .c1{
+                    --in-color: #ffb414;
+                }
+                .c2{
+                    --in-color: #63daa2;
+                }
+                .c3{
+                    --in-color: #fc7676;
+                }
+                .c4{
+                    --in-color: #fd97ca;
+                }
+            }
+
+            /* 画像 */
+            .im{
+                width: 100%;
+                padding-inline: 1rem;
+                img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                }
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】位置とサイズの取得</div>
+        <div class="view">
+            <div class="table_img">
+                <div class="ti">window系</div>
+                <div class="ta">
+                    <div class="i c1 s">
+                        <div class="it">outerWidth / outerHeight</div>
+                        <div class="ie">ウィンドウのサイズ</div>
+                    </div>
+                    <div class="i c2 s">
+                        <div class="it">innerWidth / innerHeight</div>
+                        <div class="ie">ビューポートのサイズ</div>
+                    </div>
+                    <div class="i c3 p">
+                        <div class="it">screenLeft / screenTop</div>
+                        <div class="ie">画面からウィンドウまでの距離</div>
+                    </div>
+                </div>
+                <div class="im">
+                    <img src="../common/img/js1.png" alt="">
+                </div>
+            </div>
+
+            <div class="table_img">
+                <div class="ti">element系</div>
+                <div class="ta">
+                    <div class="i c2 s">
+                        <div class="it">scrollWidth / scrollHeight</div>
+                        <div class="ie">スクロール領域を含む全体のサイズ</div>
+                    </div>
+                    <div class="i c4 s">
+                        <div class="it">clientWidth / clientHeight</div>
+                        <div class="ie">paddingを含むサイズ</div>
+                    </div>
+                    <div class="i c3 s">
+                        <div class="it">offsetWidth / offsetHeight</div>
+                        <div class="ie">padding, border, スクロールバーを含むサイズ</div>
+                    </div>
+                    <div class="i c1 s">
+                        <div class="it">getBoundingClientRect().width / .height</div>
+                        <div class="ie">padding, border, スクロールバーを含むサイズ ※transform後</div>
+                    </div>
+                    <div class="i c2 p">
+                        <div class="it">scrollLeft / scrollTop</div>
+                        <div class="ie">スクロール量</div>
+                    </div>
+                    <div class="i c3 p">
+                        <div class="it">offsetLeft / offsetTop</div>
+                        <div class="ie">直近の位置基準を持つ祖先要素からの距離</div>
+                    </div>
+                    <div class="i c1 p">
+                        <div class="it">getBoundingClientRect().left / .top</div>
+                        <div class="ie">ビューポートからの距離 ※transform後</div>
+                    </div>
+                </div>
+                <div class="im">
+                    <img src="../common/img/js2.png" alt="">
+                </div>
+            </div>
+
+            <div class="table_img">
+                <div class="ti">event系</div>
+                <div class="ta">
+                    <div class="i c4 p">
+                        <div class="it">offsetX / offsetY</div>
+                        <div class="ie">イベント発生要素からの距離</div>
+                    </div>
+                    <div class="i c3 p">
+                        <div class="it">clientX / clientY</div>
+                        <div class="ie">ビューポートからの距離</div>
+                    </div>
+                    <div class="i c2 p">
+                        <div class="it">pageX / pageX</div>
+                        <div class="ie">ドキュメント(ページ)からの距離</div>
+                    </div>
+                    <div class="i c1 p">
+                        <div class="it">screenX / screenY</div>
+                        <div class="ie">画面からの距離</div>
+                    </div>
+                </div>
+                <div class="im">
+                    <img src="../common/img/js3.png" alt="">
+                </div>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">クラス</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">class</span>は、同じ構造や機能を持つオブジェクト(インスタンス)を生成するための構文です。
+                <br>
+                データ(フィールド)や処理(メソッド)をまとめて定義できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l クラスの宣言 */
+class User {
+    /*l フィールド */
+    /*e 通常のフィールド (外部から参照可能) */
+    name = "";
+
+    /*e プライベートフィールド (外部から参照不可) */
+    #password = "";
+
+    /*e staticフィールド (クラス全体で共有) */
+    static count = 0;
+
+
+    /*l ゲッターとセッター */
+    /*e ゲッター (プライベートフィールドの値を取得する) */
+    get password() {
+        return this.#password;
+    }
+
+    /*e セッター (プライベートフィールドの値を更新する) */
+    set password(val) {
+        this.#password = val;
+    }
+
+
+    /*l コンストラクタ */
+    /*e インスタンス生成時に実行 */
+    constructor(name) {
+        /*a インスタンスのフィールドやメソッドを参照する際には this を使用します */
+        this.name = name;
+
+        /*a staticフィールドやstaticメソッドはクラスに属するため、通常はクラス名から参照します */
+        User.count++;
+    }
+
+    /*l メソッド */
+    /*e 通常のメソッド (インスタンスから呼び出す) */
+    greet() {
+        console.log(`こんにちは、${this.name}です`);
+    }
+
+    /*e プライベートメソッド (クラス内からのみ呼び出し可能) */
+    #updateName(val) {
+        this.name = val;
+    }
+
+    /*e staticメソッド (インスタンスではなくクラスから呼び出す) */
+    static calc(a, b){
+        return a + b;
+    }
+}
+
+/*l インスタンスの生成 */
+const u = new User("taro");
+
+/*l 使用例 */
+/*e メソッドの呼び出し */
+u.greet(); /*o こんにちは、taroです */
+
+/*e セッター */
+u.password = "1234";
+
+/*e ゲッター */
+console.log(u.password); /*o 1234 */
+
+/*e staticメソッドの呼び出し */
+console.log(User.calc(10, 20)); /*o 30 */
+
+/*e staticフィールドの呼び出し */
+console.log(User.count); /*o 1 */</pre>
+            </div>
+        </div>
+
+
+
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+.list{
+    --head-width: 260px;
+    --body-width: 440px;
+}
+.list_item{
+    --in-color: #1e1e1e;
+}
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">セレクター</div>
+        <div class="view">
+            <div class="card">
+                セレクターは、<span class="key">どの要素にスタイルを適用するか</span>を指定する仕組み。
+                <br>
+                構造・状態・属性・関係性などに応じて、下記のように指定できる。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>div { color: blue; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        指定した<span class="key">要素</span>全てにスタイルを適用
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>.class_name { padding: 8px; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        指定した<span class="key">クラス</span>全てにスタイルを適用
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>#id_name { width: 100%; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        指定した<span class="key">ID</span>にスタイルを適用
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>input[type="text"] { color: red; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        指定した<span class="key">属性</span>全てにスタイルを適用
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>* { padding: 0; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        <span class="key">「*」</span>を指定することで<span class="key">全ての要素</span>にスタイルを適用
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>div, span { height: 50%; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        間に<span class="key">「,」</span>を入れることで<span class="key">複数の要素</span>を指定
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>table tr { color: red; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        間に<span class="key">「 」(空白)</span>を入れることで<span class="key">子孫</span>を指定
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>ul > li { margin: 4px; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        間に<span class="key">「>」</span>を入れることで<span class="key">子供のみ</span>指定
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>h2 + p { margin-top: 0; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        間に<span class="key">「+」</span>を入れることで<span class="key">直後の弟のみ</span>指定
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>h2 ~ p { margin-top: 0; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        間に<span class="key">「~」</span>を入れることで<span class="key">全ての弟</span>を指定
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>button:hover { color: green; }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        <span class="key">疑似クラス</span>。特定の条件の時のみスタイルを適用する。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_css">
+                            <pre>div::before { content: "￥" }</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        <span class="key">疑似要素</span>。特定の箇所にスタイルを適用する。
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

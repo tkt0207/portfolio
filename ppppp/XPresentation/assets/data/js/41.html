@@ -1,0 +1,78 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">タイマー処理</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptでは、時間や描画タイミングを基準に処理を実行できます。
+                <br>
+                <span class="key">setTimeout()</span>は指定時間後に一度だけ処理を実行し、<span class="key">setInterval()</span>は指定時間ごとに処理を繰り返します。
+                <br>
+                <span class="key">requestAnimationFrame()</span>はブラウザーの描画タイミングに合わせて処理を実行するため、アニメーションの実装に適しています。
+                <br>
+                また、それぞれ<span class="key">clearTimeout()</span>、<span class="key">clearInterval()</span>、<span class="key">cancelAnimationFrame()</span>を使用することで処理を停止できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l setTimeout(処理, 時間(ミリ秒)) */
+/*e 1秒後に処理を実行 */
+const timeout_id = setTimeout(() => {
+    console.log("実行");
+}, 1000);
+
+/*e 実行前にキャンセル */
+clearTimeout(timeout_id);
+
+
+/*l setInterval(処理, 時間(ミリ秒)) */
+/*e 1秒ごとに処理を実行 */
+const interval_id = setInterval(() => {
+    console.log("実行");
+}, 1000);
+
+/*e 繰り返し処理を停止 */
+clearInterval(interval_id);
+
+
+/*l requestAnimationFrame(処理) */
+let animation_id;
+
+/*e 実行する関数の定義 */
+/*a requestAnimationFrameの引数には、自動でタイムスタンプ(ミリ秒)が渡されます */
+function animation(timestamp) {
+    console.log(timestamp);
+
+    /*e 次回描画時に再度実行 */
+    animation_id = requestAnimationFrame(animation);
+}
+
+/*e 開始 */
+animation_id = requestAnimationFrame(animation);
+
+/*e 停止 */
+cancelAnimationFrame(animation_id);</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

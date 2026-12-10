@@ -1,0 +1,71 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .list{
+            --head-width: 120px;
+            --body-width: 520px;
+            /* align-items: start; */
+        }
+        .list_item{
+            --in-color: var(--color-css);
+            --no: sibling-index();
+            --num: sibling-count();
+            filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+
+            .item_body{
+                color: #444444;   
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】要素の非表示</div>
+        <div class="view">
+            <div class="card">
+                要素を非表示にしたい場合は、用途に応じて適切な方法を選びます。
+                <br>
+                <span class="key">レイアウト領域が残るか</span>、<span class="key">ユーザー操作が可能か</span>どうかを基準に、主に下記の4つを使い分けます。
+                <br>
+                状況に応じて position, width, height, pointer-events, overflow などを併用することもあります。
+            </div>
+
+            <div class="compare_table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>display: none;</th>
+                            <th>visibility: hidden;</th>
+                            <th>opacity: 0;</th>
+                            <th>hidden属性</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>レイアウト領域</th>
+                            <td>消える</td>
+                            <td>残る</td>
+                            <td>残る</td>
+                            <td>消える</td>
+                        </tr>
+                        <tr>
+                            <th>ユーザー操作</th>
+                            <td>不可</td>
+                            <td>不可</td>
+                            <td>可能</td>
+                            <td>不可</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl3" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">イベントの種類</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">インターフェース</button></th>
+                            <th><button popovertarget="fl2"></button></th>
+                            <th>イベント種別</th>
+                            <th>説明</th>     
+                            <th><button popovertarget="fl3">イベントオブジェクト</button></th>
+                            <th>注意</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>Window</td><td class="center"></td><td>afterprint</td><td>印刷ダイアログを閉じた後</td><td>Event </td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>beforeprint</td><td>印刷ダイアログを開く直前</td><td>Event </td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>beforeunload</td><td>ページ離脱直前</td><td>BeforeUnloadEvent</td><td>※IOS非対応</td></tr>
+<tr><td>Window</td><td class="center">★</td><td>blur</td><td>Windowがフォーカスを失った時</td><td>FocusEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>devicemotion</td><td>デバイスの加速度センサー情報が更新された時</td><td>DeviceMotionEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>deviceorientation</td><td>デバイスの向きが変化した時</td><td>DeviceOrientationEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>error</td><td>JavaScriptエラーやリソース読み込みエラー発生時</td><td>ErrorEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>focus</td><td>Windowがフォーカスを取得した時</td><td>FocusEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>gamepadconnected</td><td>ゲームパッドが接続された時</td><td>GamepadEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>gamepaddisconnected</td><td>ゲームパッドが切断された時</td><td>GamepadEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>hashchange</td><td>URLのハッシュ（#以降）が変更された時</td><td>HashChangeEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>languagechange</td><td>ブラウザの言語設定が変更された時</td><td>Event </td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>load</td><td>ページやリソースの読み込み完了時</td><td>Event </td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>message</td><td>他ウィンドウやWorkerなどからメッセージを受信した時</td><td>MessageEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>messageerror</td><td>メッセージの受信・解析に失敗した時</td><td>MessageEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>offline</td><td>オフライン状態になった時</td><td>Event </td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>online</td><td>オンライン状態になった時</td><td>Event </td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>pagehide</td><td>ページが非表示になる時</td><td>PageTransitionEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>pageshow</td><td>ページが表示された時</td><td>PageTransitionEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>popstate</td><td>ブラウザ履歴の戻る・進むで履歴が切り替わった時</td><td>PopStateEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>rejectionhandled</td><td>未処理だった Promise の reject が後から処理された時</td><td>PromiseRejectionEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>resize</td><td>ウィンドウサイズが変更された時</td><td>Event </td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>storage</td><td>別タブで localStorage や sessionStorage が変更された時</td><td>StorageEvent</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>unhandledrejection</td><td>Promise の reject が未処理のまま発生した時</td><td>PromiseRejectionEvent</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>selectstart</td><td>ユーザーがテキストや要素の選択を開始した時</td><td>Event </td><td>※IOS非対応</td></tr>
+<tr><td>Document</td><td class="center">★</td><td>DOMContentLoaded</td><td>HTMLの解析が完了した時（画像やCSSの読み込み完了は待たない）</td><td>Event </td><td></td></tr>
+<tr><td>Document</td><td class="center"></td><td>fullscreenchange</td><td>要素の全画面表示開始・終了時</td><td>Event </td><td>※IOS非対応</td></tr>
+<tr><td>Document</td><td class="center"></td><td>fullscreenerror</td><td>全画面表示への切り替えに失敗した時</td><td>Event </td><td>※IOS非対応</td></tr>
+<tr><td>Document</td><td class="center"></td><td>pointerlockchange</td><td>Pointer Lock の開始・終了時</td><td>Event </td><td>※IOS非対応</td></tr>
+<tr><td>Document</td><td class="center"></td><td>pointerlockerror</td><td>Pointer Lock に失敗した時</td><td>Event </td><td>※IOS非対応</td></tr>
+<tr><td>Document</td><td class="center"></td><td>readystatechange</td><td>document.readyState の状態が変化した時</td><td>Event </td><td></td></tr>
+<tr><td>Document</td><td class="center">★</td><td>scroll</td><td>スクロール位置が変化した時</td><td>Event </td><td></td></tr>
+<tr><td>Document</td><td class="center">★</td><td>scrollend</td><td>スクロール操作が終了した時</td><td>Event </td><td></td></tr>
+<tr><td>Document</td><td class="center"></td><td>securitypolicyviolation</td><td>Content Security Policy(CSP)違反が発生した時</td><td>SecurityPolicyViolationEvent</td><td></td></tr>
+<tr><td>Document</td><td class="center"></td><td>selectionchange</td><td>テキスト選択範囲が変更された時</td><td>Event </td><td></td></tr>
+<tr><td>Document</td><td class="center"></td><td>visibilitychange</td><td>タブの表示状態が変化した時</td><td>Event </td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>animationcancel</td><td>CSSアニメーションが途中で中断された時</td><td>AnimationEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>animationend</td><td>CSSアニメーションが終了した時</td><td>AnimationEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>animationiteration</td><td>CSSアニメーションが1ループ完了した時</td><td>AnimationEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>animationstart</td><td>CSSアニメーションが開始した時</td><td>AnimationEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>auxclick</td><td>ホイールクリックや右クリックなど主ボタン以外でクリックした時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>beforeinput</td><td>入力内容が変更される直前</td><td>InputEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>beforematch</td><td>hidden要素が検索結果などで表示される直前</td><td>Event </td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>blur</td><td>要素がフォーカスを失った時</td><td>FocusEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>click</td><td>要素がクリックされた時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>compositionend</td><td>IME日本語変換が確定した時</td><td>CompositionEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>compositionstart</td><td>IME日本語変換が開始した時</td><td>CompositionEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>compositionupdate</td><td>IME日本語変換中</td><td>CompositionEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>contextmenu</td><td>コンテキストメニュー(右クリックメニュー)表示時</td><td>PointerEvent</td><td>※IOS非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>copy</td><td>コピー時</td><td>ClipboardEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>cut</td><td>切り取り時</td><td>ClipboardEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>dblclick</td><td>ダブルクリック時</td><td>MouseEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>focus</td><td>要素がフォーカスを取得した時</td><td>FocusEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>focusin</td><td>要素または子要素がフォーカスを取得した時(バブリングあり)</td><td>FocusEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>focusout</td><td>要素または子要素がフォーカスを失った時(バブリングあり)</td><td>FocusEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>gotpointercapture</td><td>Pointer Captureを取得した時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>input</td><td>入力内容が変更された時</td><td>InputEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>keydown</td><td>キーを押した時</td><td>KeyboardEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>keyup</td><td>キーを離した時</td><td>KeyboardEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>lostpointercapture</td><td>Pointer Captureを解除した時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>mousedown</td><td>マウスボタンを押した時</td><td>MouseEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>mouseenter</td><td>ポインタが要素へ入った時(バブリングなし)</td><td>MouseEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>mouseleave</td><td>ポインタが要素から出た時(バブリングなし)</td><td>MouseEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>mousemove</td><td>マウス移動中</td><td>MouseEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>mouseout</td><td>ポインタが要素または子要素から出た時</td><td>MouseEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>mouseover</td><td>ポインタが要素または子要素へ入った時</td><td>MouseEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>mouseup</td><td>マウスボタンを離した時</td><td>MouseEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>paste</td><td>貼り付け時</td><td>ClipboardEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>pointercancel</td><td>ポインタ操作がキャンセルされた時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>pointerdown</td><td>ポインタを押した時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>pointerenter</td><td>ポインタが要素へ入った時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>pointerleave</td><td>ポインタが要素から出た時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>pointermove</td><td>ポインタ移動中</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>pointerout</td><td>ポインタが要素または子要素から出た時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>pointerover</td><td>ポインタが要素または子要素へ入った時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>pointerup</td><td>ポインタを離した時</td><td>PointerEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scroll</td><td>スクロール中</td><td>Event </td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scrollend</td><td>スクロール終了時</td><td>Event </td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>securitypolicyviolation</td><td>CSP(Content Security Policy)違反時</td><td>SecurityPolicyViolationEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>touchcancel</td><td>タッチ操作がキャンセルされた時</td><td>TouchEvent</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>touchend</td><td>タッチ終了時</td><td>TouchEvent</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>touchmove</td><td>タッチ移動中</td><td>TouchEvent</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>touchstart</td><td>タッチ開始時</td><td>TouchEvent</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>transitioncancel</td><td>CSSトランジションが途中で中断された時</td><td>TransitionEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>transitionend</td><td>CSSトランジションが終了した時</td><td>TransitionEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>transitionrun</td><td>CSSトランジション開始準備時</td><td>TransitionEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>transitionstart</td><td>CSSトランジション開始時</td><td>TransitionEvent</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>wheel</td><td>マウスホイール操作時</td><td>WheelEvent</td><td>※IOS非対応</td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>beforetoggle</td><td>popover や dialog などの開閉状態が変更される直前</td><td>ToggleEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>change</td><td>フォーム要素の値が変更され確定した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>command</td><td>command 属性に関連付けられたコマンドが実行された時</td><td>CommandEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>drag</td><td>ドラッグ中</td><td>DragEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>dragend</td><td>ドラッグ終了時</td><td>DragEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>dragenter</td><td>ドラッグ中の要素がドロップ領域へ入った時</td><td>DragEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>dragleave</td><td>ドラッグ中の要素がドロップ領域から出た時</td><td>DragEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>dragover</td><td>ドラッグ中の要素がドロップ領域上にある時</td><td>DragEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>dragstart</td><td>ドラッグ開始時</td><td>DragEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>drop</td><td>ドロップ時</td><td>DragEvent</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>error</td><td>リソースの読み込みや処理に失敗した時</td><td>Event(UIEvent)</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>load</td><td>リソースの読み込み完了時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>toggle</td><td>details・dialog・popover などの開閉状態が変更された時</td><td>ToggleEvent</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>formdata</td><td>FormData オブジェクトが生成された時</td><td>FormDataEvent</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>reset</td><td>フォームがリセットされた時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center">★</td><td>submit</td><td>フォームが送信された時</td><td>SubmitEvent</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>cancel</td><td>dialog の Esc キー押下などによりキャンセル操作が行われた時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>invalid</td><td>フォーム要素のバリデーションに失敗した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>select</td><td>input や textarea 内の文字列が選択された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>selectionchange</td><td>ドキュメント内の選択範囲が変更された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>select</td><td>input や textarea 内の文字列が選択された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>selectionchange</td><td>ドキュメント内の選択範囲が変更された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>abort</td><td>メディアの読み込みが中断された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>canplay</td><td>メディアの再生を開始できる状態になった時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>canplaythrough</td><td>中断せず最後まで再生できると判断された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>durationchange</td><td>メディアの再生時間が変更された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>emptied</td><td>メディアデータが空になった時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>encrypted</td><td>暗号化されたメディアデータを検出した時</td><td>MediaEncryptedEvent</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>ended</td><td>メディアの再生が終了した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>error</td><td>メディアの読み込み・再生でエラーが発生した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>loadeddata</td><td>現在フレームのデータ読み込みが完了した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>loadedmetadata</td><td>メディアのメタデータ読み込みが完了した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>loadstart</td><td>メディアの読み込みが開始された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>pause</td><td>再生が一時停止された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>play</td><td>再生開始が要求された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>playing</td><td>実際に再生が開始された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>progress</td><td>メディアのダウンロードが進行中の時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>ratechange</td><td>再生速度が変更された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>seeked</td><td>シーク（再生位置移動）が完了した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>seeking</td><td>シーク中の時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>stalled</td><td>データ取得が一時停止した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>suspend</td><td>ブラウザがメディア取得を一時停止した時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>timeupdate</td><td>現在の再生位置が更新された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>volumechange</td><td>音量またはミュート状態が変更された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>waiting</td><td>データ不足で再生待機状態になった時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>waitingforkey</td><td>暗号化メディアの復号キー待ち状態になった時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>enterpictureinpicture</td><td>動画がPicture-in-Pictureモードに入った時</td><td>PictureInPictureEvent</td><td>※Android非対応</td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>leavepictureinpicture</td><td>動画がPicture-in-Pictureモードを終了した時</td><td>PictureInPictureEvent</td><td></td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>resize</td><td>Picture-in-Pictureウィンドウのサイズが変更された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>cancel</td><td>dialog が ESC キーなどのキャンセル操作によって閉じられようとした時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>close</td><td>dialog が閉じられた後</td><td>Event </td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center"></td><td>webglcontextcreationerror</td><td>WebGL コンテキストの作成に失敗した時</td><td>WebGLContextEvent</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center"></td><td>webglcontextlost</td><td>WebGL コンテキストが失われた時</td><td>WebGLContextEvent</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center"></td><td>webglcontextrestored</td><td>失われた WebGL コンテキストが復元された時</td><td>WebGLContextEvent</td><td></td></tr>
+<tr><td>HTMLTrackElement</td><td class="center"></td><td>cuechange</td><td>track 要素のアクティブなキュー(字幕・キャプションなど)が変更された時</td><td>Event </td><td></td></tr>
+<tr><td>HTMLSlotElement</td><td class="center"></td><td>slotchange</td><td>slot 要素に割り当てられたコンテンツが変更された時</td><td>Event </td><td></td></tr>
+<tr><td>AbortSignal</td><td class="center"></td><td>abort</td><td>AbortController による中断要求が発生した時</td><td>Event </td><td></td></tr>
+<tr><td>MediaQueryList</td><td class="center"></td><td>change</td><td>メディアクエリの一致状態が変化した時</td><td>MediaQueryListEvent</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>abort</td><td>ファイル読み込みが中断された時</td><td>ProgressEvent</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>error</td><td>ファイル読み込み中にエラーが発生した時</td><td>ProgressEvent</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>load</td><td>ファイルの読み込みが正常に完了した時</td><td>ProgressEvent</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>loadend</td><td>読み込みの成功・失敗・中断に関係なく処理が終了した時</td><td>ProgressEvent</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>loadstart</td><td>ファイルの読み込みを開始した時</td><td>ProgressEvent</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>progress</td><td>ファイルの読み込み進捗が更新された時</td><td>ProgressEvent</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>close</td><td>WebSocket 接続が閉じられた時</td><td>CloseEvent</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>error</td><td>WebSocket 通信でエラーが発生した時</td><td>Event </td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>message</td><td>WebSocket でメッセージを受信した時</td><td>MessageEvent</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>open</td><td>WebSocket 接続が確立された時</td><td>Event </td><td></td></tr>
+<tr><td>EventSource</td><td class="center"></td><td>error</td><td>Server-Sent Events(SSE) の接続エラーが発生した時</td><td>Event </td><td></td></tr>
+<tr><td>EventSource</td><td class="center"></td><td>message</td><td>SSE メッセージを受信した時</td><td>MessageEvent</td><td></td></tr>
+<tr><td>EventSource</td><td class="center"></td><td>open</td><td>SSE サーバーとの接続が確立された時</td><td>Event </td><td></td></tr>
+<tr><td>Worker</td><td class="center"></td><td>error</td><td>Worker 内でエラーが発生した時</td><td>Event </td><td></td></tr>
+<tr><td>Worker</td><td class="center"></td><td>message</td><td>Worker からメッセージを受信した時</td><td>MessageEvent</td><td></td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+function set_filter_items(fl, table, col_no){
+    if(!fl) return;
+    if(!table) return;
+
+    const tbody = table.querySelector("tbody");
+    const trs = tbody.querySelectorAll("tr");
+    const set = new Set();
+
+    trs.forEach(tr => {
+        const tds = tr.querySelectorAll("td");
+        set.add(tds[col_no].textContent);
+    })
+
+    const flist = fl.querySelector(".f_list");
+
+    for (const val of set) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = val;
+        const span = document.createElement("span");
+        span.innerHTML = val;   
+        
+        label.appendChild(input);
+        label.appendChild(span);
+        flist.appendChild(label);
+    }
+}
+
+const fl1 = document.querySelector("#fl1");
+const fl3 = document.querySelector("#fl3");
+
+const table = document.querySelector(".table_block")?.querySelector("table");
+
+set_filter_items(fl1, table, 0);
+set_filter_items(fl3, table, 4);
+
+</script>
+</body>
+</html>

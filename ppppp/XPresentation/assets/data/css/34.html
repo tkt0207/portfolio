@@ -1,0 +1,73 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .inline-scroll{
+            .in_item{
+                .in_list{
+                    > div{
+                        height: 100%;
+                        min-height: 32px;
+                    }
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">カスタム変数</div>
+        <div class="view">
+            <div class="card">
+                CSSの<span class="key">カスタム変数(カスタムプロパティ)</span>は、独自の変数を定義し、値を再利用できる仕組みです。
+                <br>
+                一度定義した値を複数箇所で利用できるため、スタイルの管理や変更を容易にできます。
+                <br>
+                変数名は 「--」から始めて定義し、値を参照する際は var() 関数を使用します。
+            </div>
+
+
+            <div class="ex_pre pre_css">
+<pre>
+/* :root内に定義することにより、document全体で参照できます。 */
+:root{
+    --color-back: #f0f0f0;
+    --color-font: #444444;
+}
+
+.box{
+    /* カスタム変数を参照するときは、var([変数名]) です。 */
+    background-color: var(--color-back);
+
+    /* .boxの中で定義した場合、.box自身かその子孫要素でのみ参照できます。 */
+    --item-width: 200px;
+
+    /* 再宣言することも出来ますが、変更後の値が反映されるのは自身と子孫要素のみです。 */
+    --color-font: red;
+}
+
+.item{
+    /* .itemが.boxの子孫要素の場合、200px が設定されます。 */
+    width: var(--item-width);
+
+    /* .itemが.boxの子孫要素の場合、red が設定されます。子孫要素でない場合は #444444 が設定されます。 */
+    color: var(--color-font);
+}</pre>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

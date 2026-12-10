@@ -1,0 +1,89 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">&lt;svg&gt;</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">&lt;svg&gt;</span>は、SVG形式のベクター画像を描画するための要素です。
+                <br>
+                図形やアイコンを作成でき、拡大・縮小しても画質が劣化しません。
+                <br>
+                <span class="key">&lt;symbol&gt;</span>と<span class="key">&lt;use&gt;</span>を利用することで図形を再利用できます。
+            </div>
+
+            
+            <div class="ex_pre pre_html">
+<pre>
+&lt;!-- 再利用するアイコンを定義 --&gt;
+&lt;svg style="display: none;"&gt;
+    &lt;symbol id="star" viewBox="0 0 100 100"&gt;
+        &lt;path
+            d="M50 5 L61 39 L98 39 L68 61 L79 95 L50 75 L21 95 L32 61 L2 39 L39 39 Z"
+        /&gt;
+    &lt;/symbol&gt;
+&lt;/svg&gt;
+
+&lt;!-- アイコンを表示 --&gt;
+&lt;svg width="50" height="50"&gt;
+    &lt;use href="#star"/&gt;
+&lt;/svg&gt;</pre>
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const audio = document.querySelector("audio");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(input.type == "checkbox"){
+                const f = input.checked;
+                audio[p] = f;
+                return;
+            }
+
+            if(!v){
+                audio[p] = "";
+                return;
+            }
+            audio[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            audio.setAttribute(p, v);
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+</script>
+</body>
+</html>

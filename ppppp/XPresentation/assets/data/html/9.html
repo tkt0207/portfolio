@@ -1,0 +1,505 @@
+<html>
+<head>
+    <!-- <link rel="stylesheet" href="../common/style.css"> -->
+<style>
+/*==========================================================*/
+/* 共通変数設定 */
+/*==========================================================*/
+:root {
+    /* 色 */
+    --color-back: white;
+    --color-font: #042b5e;
+    --color-main: #0d9fd0;
+    --color-table: #378a9f;
+    --color-sub: #ffd101;
+    --color-icon: white;
+    --color-shadow: #88888888;
+    --color-html: #ce558a;     /* HTML */
+    --color-css: #68bbba;      /* CSS */
+    --color-js: #8381c6;       /* JavaScript */
+}
+
+body {
+    width: 100vw;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-back);
+    color: var(--color-font);
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+div{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.hidden{
+    display: none !important;
+}
+
+.html{
+    --in-color: var(--color-html) !important;
+}
+
+.css{
+    --in-color: var(--color-css) !important;
+}
+
+.js{
+    --in-color: var(--color-js) !important;
+}
+
+/*==========================================================*/
+/* レイアウト */
+/*==========================================================*/
+.page_title_view{
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-rows: 60px 1fr;
+}
+
+.page_view_only{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/*==========================================================*/
+/* 要素 */
+/*==========================================================*/
+.title{
+    width: 100%;
+    height: 60px;
+    background-color: var(--color-main);
+    color: var(--color-icon);
+    font-weight: bold;
+    font-size: 1.5rem;
+    align-content: center;
+    padding-inline: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.view{
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    > * {
+        flex-shrink: 0;
+    }
+}
+
+/*==========================================================*/
+/* グリッドリスト */
+/*==========================================================*/
+.grid_list{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    align-content: start;
+    gap: 20px;
+
+    .list_item{
+        color: #444444;
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+
+        &::after{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            box-sizing: border-box;
+            pointer-events: none;
+            border: 2px solid var(--color-css);
+            filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+        }
+
+        .item_head{
+            flex-shrink: 0;
+            text-align: center;
+            background-color: var(--color-css);
+            filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+            color: white;
+            font-weight: bold;
+            padding: 4px 8px;
+        }
+
+        .item_body{
+            flex-shrink: 0;
+            padding: 4px 8px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+
+            .text{
+                flex-shrink: 0;
+                font-size: 0.75rem;
+                flex-grow: 1;
+            }
+            .content{
+                flex-shrink: 0;
+                margin-block: 4px;
+                align-content: center;
+                text-align: center;
+            }
+        }
+    }
+
+    .list_item.no_input{
+        border-radius: 0;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">inputの種類 & フォーム要素</div>
+        <div class="view">
+            <div class="grid_list">
+
+                <div class="list_item" style="--no:1; --num:26;">
+                    <div class="item_head">
+                        button
+                    </div>
+                    <div class="item_body">
+                        <div class="text">ボタン。規定の動作はない。</div>
+                        <div class="content">
+                            <input type="button" value="ボタン">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:2; --num:26;">
+                    <div class="item_head">
+                        reset
+                    </div>
+                    <div class="item_body">
+                        <div class="text">リセットボタン。同フォーム内の値をリセットする。</div>
+                        <div class="content">
+                            <input type="reset">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:3; --num:26;">
+                    <div class="item_head">
+                        submit
+                    </div>
+                    <div class="item_body">
+                        <div class="text">送信ボタン。同フォーム内の値をサーバーに送信する。</div>
+                        <div class="content">
+                            <input type="submit">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:4; --num:26;">
+                    <div class="item_head">
+                        image
+                    </div>
+                    <div class="item_body">
+                        <div class="text">送信ボタン(画像)。動作はsubmitと同様。</div>
+                        <div class="content">
+                            <input type="image">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:5; --num:26;">
+                    <div class="item_head">
+                        checkbox
+                    </div>
+                    <div class="item_body">
+                        <div class="text">チェックボックス。ON/OFFを切り替える。</div>
+                        <div class="content">
+                            <input type="checkbox">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:6; --num:26;">
+                    <div class="item_head">
+                        radio
+                    </div>
+                    <div class="item_body">
+                        <div class="text">ラジオボタン。同じ[name]を持つ複数の選択肢から一つの値を選択する。</div>
+                        <div class="content">
+                            <input type="radio" name="it">
+                            <input type="radio" name="it">
+                            <input type="radio" name="it">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:7; --num:26;">
+                    <div class="item_head">
+                        date
+                    </div>
+                    <div class="item_body">
+                        <div class="text">日付ピッカー。年・月・日を選択する。</div>
+                        <div class="content">
+                            <input type="date">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:8; --num:26;">
+                    <div class="item_head">
+                        datetime-local
+                    </div>
+                    <div class="item_body">
+                        <div class="text">日付時刻ピッカー。年・月・日・時・分を選択する。</div>
+                        <div class="content">
+                            <input type="datetime-local">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:9; --num:26;">
+                    <div class="item_head">
+                        month
+                    </div>
+                    <div class="item_body">
+                        <div class="text">年月ピッカー。年・月を選択する。</div>
+                        <div class="content">
+                            <input type="month">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:10; --num:26;">
+                    <div class="item_head">
+                        week
+                    </div>
+                    <div class="item_body">
+                        <div class="text">週ピッカー。年・週番号を選択する。</div>
+                        <div class="content">
+                            <input type="week">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:11; --num:26;">
+                    <div class="item_head">
+                        time
+                    </div>
+                    <div class="item_body">
+                        <div class="text">時刻ピッカー。時・分を設定する。</div>
+                        <div class="content">
+                            <input type="time">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:12; --num:26;">
+                    <div class="item_head">
+                        text
+                    </div>
+                    <div class="item_body">
+                        <div class="text">文字の入力欄。改行は自動的に入力値から取り除かれる。</div>
+                        <div class="content">
+                            <input type="text">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:13; --num:26;">
+                    <div class="item_head">
+                        email
+                    </div>
+                    <div class="item_body">
+                        <div class="text">メールアドレスの入力欄。ほとんどtextと一緒だが、ブラウザにより挙動が異なる。</div>
+                        <div class="content">
+                            <input type="email">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:14; --num:26;">
+                    <div class="item_head">
+                        tel
+                    </div>
+                    <div class="item_body">
+                        <div class="text">電話番号の入力欄。ほとんどtextと一緒だが、ブラウザにより挙動が異なる。</div>
+                        <div class="content">
+                            <input type="tel">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:15; --num:26;">
+                    <div class="item_head">
+                        url
+                    </div>
+                    <div class="item_body">
+                        <div class="text">URLの入力欄。ほとんどtextと一緒だが、ブラウザにより挙動が異なる。</div>
+                        <div class="content">
+                            <input type="url">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:16; --num:26;">
+                    <div class="item_head">
+                        search
+                    </div>
+                    <div class="item_body">
+                        <div class="text">検索欄。ほとんどtextと一緒だが、ブラウザにより挙動が異なる。</div>
+                        <div class="content">
+                            <input type="search">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:17; --num:26;">
+                    <div class="item_head">
+                        password
+                    </div>
+                    <div class="item_body">
+                        <div class="text">パスワードの入力欄。入力値を隠す。</div>
+                        <div class="content">
+                            <input type="password">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:18; --num:26;">
+                    <div class="item_head">
+                        number
+                    </div>
+                    <div class="item_body">
+                        <div class="text">数値の入力欄。数値のみが入力可能(+-eE.等は除く)</div>
+                        <div class="content">
+                            <input type="number">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:19; --num:26;">
+                    <div class="item_head">
+                        range
+                    </div>
+                    <div class="item_body">
+                        <div class="text">スライダー。一定範囲内の数値を選択できる。</div>
+                        <div class="content">
+                            <input type="range">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:20; --num:26;">
+                    <div class="item_head">
+                        file
+                    </div>
+                    <div class="item_body">
+                        <div class="text">ファイル選択欄。ローカルのファイルを選択できる。</div>
+                        <div class="content">
+                            <input type="file">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:21; --num:26;">
+                    <div class="item_head">
+                        color
+                    </div>
+                    <div class="item_body">
+                        <div class="text">カラーピッカー。色を選択する。</div>
+                        <div class="content">
+                            <input type="color">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:22; --num:26;">
+                    <div class="item_head">
+                        hidden
+                    </div>
+                    <div class="item_body">
+                        <div class="text">表示されない。ただし値はサーバーに送信される。</div>
+                        <div class="content">
+                            <input type="hidden">
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item no_input" style="--no:23; --num:26;">
+                    <div class="item_head">
+                        &lt;select&gt;
+                    </div>
+                    <div class="item_body">
+                        <div class="text">選択リスト。multiple属性を設定で複数選択も可能。</div>
+                        <div class="content">
+                            <select>
+                                <option value="1">option1</option>
+                                <option value="2">option2</option>
+                                <option value="3">option3</option>
+                                <option value="4">option4</option>
+                                <option value="5">option5</option>
+                            </select>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item no_input" style="--no:24; --num:26;">
+                    <div class="item_head">
+                        &lt;textarea&gt;
+                    </div>
+                    <div class="item_body">
+                        <div class="text">複数行のテキスト入力欄。</div>
+                        <div class="content">
+                            <textarea></textarea>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item no_input" style="--no:25; --num:26;">
+                    <div class="item_head">
+                        &lt;progress&gt;
+                    </div>
+                    <div class="item_body">
+                        <div class="text">進捗バー。ほとんど使わない</div>
+                        <div class="content">
+                            <progress value="50" max="100"></progress>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item no_input" style="--no:26; --num:26;">
+                    <div class="item_head">
+                        &lt;meter&gt;
+                    </div>
+                    <div class="item_body">
+                        <div class="text">現在値を表すゲージ。ほとんど使わない</div>
+                        <div class="content">
+                            <meter value="50" min="0" max="100"></meter>
+                        </div>
+                    </div>    
+                </div>
+                
+            </div>
+        </div>
+    </div>
+<!-- <script src="../common/common.js" type="module"></script> -->
+</body>
+</html>

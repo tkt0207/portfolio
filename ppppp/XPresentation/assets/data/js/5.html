@@ -1,0 +1,145 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+            overflow-y: auto;
+            height: calc(100% - 32px);
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+
+            pre{
+                padding: 20px;
+                padding-top: 10px;
+            }
+        }
+
+        .inline-scroll{
+                        
+            .in_item{
+                outline: none;
+                filter: none;
+
+                &:nth-of-type(1){
+                    .head{
+                        background-color: var(--color-css);
+                    }
+                }
+                &:nth-of-type(2){
+                    .head{
+                        background-color: var(--color-html);
+                    }
+                }
+                &:nth-of-type(3){
+                    .head{
+                        background-color: var(--color-js);
+                    }
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">型変換（キャスト）</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptでは<span class="key">Number()</span>, <span class="key">String()</span>, <span class="key">Boolean()</span> などを使用して値を別のデータ型へ明示的に変換できます
+            </div>
+
+            <div class="inline-scroll">
+                <div class="in_item">
+                    <div class="head">数値への変換</div>
+                    <div class="ex_pre pre_js">
+<pre>
+/*l 文字列 → 数値 */
+Number("123");        /*o 123 */
+Number("");           /*o 0 */
+Number("abc");        /*o NaN */
+parseInt("123");      /*o 123 */
+parseInt("123.45");   /*o 123 */
+parseFloat("123.45"); /*o 123.45 */
+
+/*l 真偽値 → 数値 */
+Number(true);  /*o 1 */
+Number(false); /*o 0 */
+
+/*l 配列、オブジェクト → 数値 */
+Number([]);       /*o 0 */
+Number([123]);    /*o 123 */
+Number(["123"]);  /*o 123 */
+Number([1, 2]);   /*o NaN */
+Number({});       /*o NaN */
+Number({val: 1}); /*o NaN */
+
+/*l null・undefined → 数値 */
+Number(null);      /*o 0 */
+Number(undefined); /*o NaN */</pre>
+                    </div>
+                </div>
+
+                <div class="in_item">
+                    <div class="head">文字列への変換</div>
+                    <div class="ex_pre pre_js">
+<pre>
+/*l 数値 → 文字列 */
+String(123);      /*o "123" */
+(123).toString(); /*o "123" */
+
+/*l 真偽値 → 文字列 */
+String(true);       /*o "true" */
+(false).toString(); /*o "false" */
+
+/*l 配列、オブジェクト → 文字列 */
+String([]);          /*o "" */
+String([123]);       /*o "123" */
+String([1, 2]);      /*o "1,2" */
+String({});          /*o "[object Object]" */
+String({ val: 1 });  /*o "[object Object]" */
+
+/*l null・undefined → 文字列 */
+String(null);      /*o "null" */
+String(undefined); /*o "undefined" */</pre>
+                    </div>
+                </div>
+
+                <div class="in_item">
+                    <div class="head">真偽値への変換</div>
+                    <div class="ex_pre pre_js">
+<pre>
+/*l 数値 → 真偽値 */
+Boolean(1);   /*o true */
+Boolean(-1);  /*o true */
+Boolean(0);   /*o false */
+Boolean(NaN); /*o false */
+
+/*l 文字列 → 真偽値 */
+Boolean("hello"); /*o true */
+Boolean("0");     /*o true */
+Boolean(" ");     /*o true */
+Boolean("");      /*o false */
+
+/*l 配列、オブジェクト → 真偽値 */
+Boolean([]); /*o true */
+Boolean({}); /*o true */
+
+/*l null・undefined → 真偽値 */
+Boolean(null);      /*o false */
+Boolean(undefined); /*o false */</pre>
+                    </div>
+                </div>
+            </div>
+
+                
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

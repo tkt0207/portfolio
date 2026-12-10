@@ -1,0 +1,368 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .code_view{
+            width: 100%;
+
+            > .ex_pre{
+                resize: horizontal;
+                height: 100%;
+                align-content: start;
+                background: linear-gradient(rgb(40, 40, 40), rgb(20, 20, 20));
+                pre{
+                    height: 100%;
+                    background: none;
+                }
+            }
+            .v{
+                flex-grow: 1;
+                min-width: 0;
+                min-height: 0;
+                width: 0;
+                height: 100%;
+                padding: 0;
+                display: block;
+                border-left: var(--color-back) 2px solid;
+            }
+        }
+
+        .tag_view{
+            width: 100%;
+            height: 100%;
+
+            .h{
+                width: 100%;
+                display: flex;
+                height: 40px;
+                background-color: rgb(40, 40, 40);
+                overflow-y: hidden;
+                overflow-x: auto;
+                scrollbar-width: thin;
+                scrollbar-color: lightgray transparent;
+
+                > * {
+                    flex-shrink: 0;
+                }
+
+                label{
+                    position: relative;
+                    cursor: pointer;
+                    color: white;
+                    height: 30px;
+                    flex-grow: 1;
+                    --in-color: var(--color-css);
+                    user-select: none;
+                    border-right: 1px solid white;
+                    border-left: 1px solid white;
+                    font-weight: bold;
+                    --no: sibling-index();
+                    --num: sibling-count();
+                    filter: saturate(0.4) opacity(0.6) hue-rotate(calc((var(--no) - 1) / var(--num) * 360deg));
+
+                    &:has(input:checked){
+                        filter: hue-rotate(calc((var(--no) - 1) / var(--num) * 360deg));
+                    }
+
+                    &:hover{
+                        text-decoration: underline 2px;
+                    }
+
+                    .icon{
+                        width: 100%;
+                        height: 100%;
+                        padding-inline: 8px;
+                        text-align: center;
+                        align-content: center;
+                        background-color: var(--in-color);
+                    }
+
+                    input{
+                        width: 0;
+                        height: 0;
+                        position: absolute;
+                        opacity: 0;
+                        pointer-events: none;
+                    }
+                }
+            }
+
+            .b{
+                width: 100%;
+                height: calc(100% - 40px);
+                overflow: hidden;
+
+                .ex_pre{
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(rgb(40, 40, 40), rgb(20, 20, 20));
+                    border-radius: 0;
+                    pre{
+                        height: 100%;
+                        width: 100%;
+                        background: none;
+                    }
+                }
+            }
+
+            &:not(:has(#t1:checked)){
+                #b1{
+                    display: none;
+                }
+            }
+            &:not(:has(#t2:checked)){
+                #b2{
+                    display: none;
+                }
+            }
+            &:not(:has(#t3:checked)){
+                #b3{
+                    display: none;
+                }
+            }
+            &:not(:has(#t4:checked)){
+                #b4{
+                    display: none;
+                }
+            }
+            &:not(:has(#t5:checked)){
+                #b5{
+                    display: none;
+                }
+            }
+        }
+
+        .pre_html{
+            &::before{
+                content: "HTML";
+                height: fit-content;
+                background-color: var(--color-html);
+                color: white;
+                padding: 2px 6px;
+                display: inline-block;
+                height: 30px;
+                align-content: center;
+                font-weight: bold;
+            }
+            pre{
+                padding: 10px;
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">DOM操作</div>
+        <div class="view">
+            <div class="card">
+                DOM操作とは、JavaScriptを使用してHTML要素を取得・変更・追加・削除する機能です。
+                <br>
+                ユーザーの操作やプログラムの処理結果に応じて、Webページの内容を動的に更新できます。
+            </div>
+
+
+            <div class="code_view">
+                <div class="ex_pre pre_html">
+<pre>
+&lt;div id="app"&gt;
+  &lt;ul class="todo-list"&gt;
+    &lt;li class="todo-item active" data-id="101" data-user="test"&gt;
+      &lt;span class="title"&gt;JavaScript&lt;/span&gt;
+      &lt;button class="btn" type="button" disabled&gt;完了&lt;/button&gt;
+    &lt;/li&gt;
+
+    &lt;li class="todo-item" data-id="102" data-user="copilot"&gt;
+      &lt;span class="title"&gt;TypeScript&lt;/span&gt;
+      &lt;button class="btn" type="button"&gt;完了&lt;/button&gt;
+    &lt;/li&gt;
+
+    &lt;li class="other-item"&gt;
+      &lt;span class="title"&gt;その他&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre>
+                </div>
+                <div class="v">
+                    <div class="tag_view">
+                        <div class="h">
+                            <label>
+                                <div class="icon">DOMの取得・探索</div>
+                                <input type="radio" name="t" id="t1" checked>
+                            </label>
+                            <label>
+                                <div class="icon">DOMの操作(表示内容)</div>
+                                <input type="radio" name="t" id="t2">
+                            </label>
+                            <label>
+                                <div class="icon">DOMの操作(情報)</div>
+                                <input type="radio" name="t" id="t3">
+                            </label>
+                            <label>
+                                <div class="icon">DOMの追加・削除</div>
+                                <input type="radio" name="t" id="t4">
+                            </label>
+                        </div>
+                        <div class="b">
+                            <div class="ex_pre pre_js" id="b1">
+<pre>
+/*l DOMの取得 */
+/*e idを指定して取得 */
+const app = document.getElementById("app");
+console.log(app); /*o &lt;div id="app"&gt; */
+
+/*e classを指定して取得 */
+const items = document.getElementsByClassName("todo-item");
+console.log(items);
+/*o HTMLCollection(2) */
+/*o 0: &lt;li class="todo-item active"&gt; */
+/*o 1: &lt;li class="todo-item"&gt; */
+
+/*e CSSセレクタを指定して取得 */
+const item = document.querySelector(".todo-item");
+console.log(item);
+/*o &lt;li class="todo-item active"&gt; */
+
+/*e CSSセレクタを指定して、一致する要素をすべて取得 */
+const items2 = document.querySelectorAll(".todo-item");
+console.log(items2);
+/*o NodeList(2) */
+/*o 0: &lt;li class="todo-item active"&gt; */
+/*o 1: &lt;li class="todo-item"&gt; */
+
+
+/*l DOMの探索 */
+/*e 親要素の取得 */
+const parent = item.parentElement;
+console.log(parent); /*o &lt;ul class="todo-list"&gt; */
+
+/*e 子要素の一覧を取得 */
+const children = item.children;
+console.log(children);
+/*o HTMLCollection(2) */
+/*o 0: &lt;span class="title"&gt; */
+/*o 1: &lt;button class="btn"&gt; */
+
+/*e CSSセレクタに一致する最も近い親要素を取得(自身も含む) */
+const clo = item.closest("div");
+console.log(clo); /*o &lt;div id="app"&gt; */</pre>
+                            </div>
+
+                            <div class="ex_pre pre_js" id="b2">
+<pre>
+/*l 内容の取得 */
+const item = document.querySelector(".other-item");
+
+/*e テキストの取得 */
+console.log(item.textContent); /*o その他 */
+
+/*e HTMLの取得 */
+console.log(item.innerHTML);
+/*o &lt;span class="title"&gt;その他&lt;/span&gt; */
+
+
+/*l 内容の変更 */
+const text = "&lt;span>変更&lt;/span>";
+
+/*e テキストの設定 */
+/*a textContentではタグは文字列として扱われる */
+item.textContent = text;
+console.log(item.innerHTML);
+/*o ＆lt;span＆gt;変更＆lt;/span＆gt; */
+
+/*e HTMLの設定 */
+/*a innerHTMLではタグはHTMLとして扱われる */
+item.innerHTML = text;
+console.log(item.innerHTML);
+/*o &lt;span&gt;変更&lt;/span&gt; */</pre>
+                            </div>
+
+
+                            <div class="ex_pre pre_js" id="b3">
+<pre>
+/*l 属性の操作 */
+const button = document.querySelector(".btn");
+
+/*e 属性値の取得 */
+console.log(button.getAttribute("type")); /*o button */
+
+/*e 属性値の設定 */
+button.setAttribute("title", "タイトル");
+console.log(button);
+/*o &lt;button class="btn" type="button" disabled title="タイトル"&gt; */
+
+
+/*l data属性の操作 */
+const item2 = document.querySelector(".todo-item");
+
+/*e data属性の取得 */
+console.log(item2.dataset.id); /*o 101 */
+
+/*e data属性の設定 */
+/*a 設定値は文字列として保存される */
+item2.dataset.id = 200;
+console.log(item2.dataset.id); /*o 200 */
+
+
+/*l classの操作 */
+const app = document.getElementById("app");
+
+/*e classの追加 */
+app.classList.add("test");
+console.log(app); /*o &lt;div id="app" class="test"&gt; */
+
+/*e classの削除 */
+app.classList.remove("test");
+console.log(app); /*o &lt;div id="app"&gt; */
+
+
+/*l styleの操作 */
+/*e styleの設定 */
+/*a 「-」は使えないため「-」の次の文字を大文字で記載する */
+app.style.backgroundColor = "red";</pre>
+                            </div>
+
+
+                            <div class="ex_pre pre_js" id="b4">
+<pre>
+/*l 要素の作成 */
+const div = document.createElement("div");
+
+/*l 要素のコピー */
+const app = document.getElementById("app");
+const clone = app.cloneNode(true);
+
+/*l 要素の追加 */
+/*e 末尾に追加 */
+app.append(div);
+
+/*e 先頭に追加 */
+app.prepend(div);
+
+/*e 自身の前へ挿入 */
+app.before(div);
+
+/*e 自身の後へ挿入 */
+app.after(div);
+
+
+/*l 要素の削除 */
+div.remove();</pre>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

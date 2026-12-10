@@ -1,0 +1,77 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】borderとoutlineの違い</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">border</span>と<span class="key">outline</span>は共に、枠線のプロパティですが、使い方が違います。
+                <br>
+                例えば、borderは上下左右ごとに指定できるのに対し、outlineは指定できません(常に全方向です)。
+                <br>
+                一番の違いは<span class="key">サイズに影響を与えるか</span>であり、borderはサイズに影響が有り、outlineはサイズに影響ありません。
+                <br>
+                なので、単純なデザインとして枠線をつけたい場合はoutlineがオススメです。
+                <br>
+                borederとoutlineを両方つけるとoutlineはborderの外側につきます(オフセットがない場合)
+                <br>
+                ※outlineにオフセットをつけるには<span class="key">outline-offset</span>プロパティを設定します。
+            </div>
+
+            <div class="compare_table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>border</th>
+                            <th>outline</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>サイズへの影響</th>
+                            <td>有り</td>
+                            <td>無し</td>
+                        </tr>
+                        <tr>
+                            <th>色の指定</th>
+                            <td>○</td>
+                            <td>○</td>
+                        </tr>
+                        <tr>
+                            <th>幅の指定</th>
+                            <td>○</td>
+                            <td>○</td>
+                        </tr>
+                        <tr>
+                            <th>線の種類の指定</th>
+                            <td>○</td>
+                            <td>○</td>
+                        </tr>
+                        <tr>
+                            <th>上下左右ごとの指定</th>
+                            <td>○</td>
+                            <td>×</td>
+                        </tr>
+                        <tr>
+                            <th>オフセット</th>
+                            <td>×</td>
+                            <td>○</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            
+            
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

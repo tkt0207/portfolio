@@ -1,0 +1,118 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">イベントオブジェクトのメソッド</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">インターフェース</button></th>
+                            <th><button popovertarget="fl2"></button></th>
+                            <th>メソッド</th>
+                            <th>説明</th>     
+                            <th>注意</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>Event </td><td class="center"></td><td>composedPath()</td><td>イベントが伝播した経路（EventTargetの配列）を取得する</td><td></td></tr>
+<tr><td>Event </td><td class="center">★</td><td>preventDefault()</td><td>イベントの既定動作（リンク遷移、フォーム送信など）をキャンセルする</td><td></td></tr>
+<tr><td>Event </td><td class="center">★</td><td>stopImmediatePropagation()</td><td>以降のリスナー実行とイベント伝播を停止する</td><td></td></tr>
+<tr><td>Event </td><td class="center">★</td><td>stopPropagation()</td><td>親要素へのイベント伝播を停止する</td><td></td></tr>
+<tr><td>KeyboardEvent</td><td class="center"></td><td>getModifierState()</td><td>指定した修飾キー（Shift、CapsLockなど）の状態を取得する</td><td></td></tr>
+<tr><td>MouseEvent</td><td class="center"></td><td>getModifierState()</td><td>マウスイベント発生時の修飾キー状態を取得する</td><td></td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>getCoalescedEvents()</td><td>ブラウザによって統合された元の PointerEvent 群を取得する</td><td>※Firefox部分対応</td></tr>
+<tr><td>PointerEvent</td><td class="center"></td><td>getPredictedEvents()</td><td>将来発生すると予測された PointerEvent 群を取得する</td><td></td></tr>
+<tr><td>InputEvent</td><td class="center"></td><td>getTargetRanges()</td><td>編集対象範囲（StaticRange配列）を取得する</td><td></td></tr>
+<tr><td>ExtendableEvent</td><td class="center"></td><td>waitUntil()</td><td>Service Worker の処理完了までイベント寿命を延長する</td><td></td></tr>
+<tr><td>FetchEvent</td><td class="center"></td><td>respondWith()</td><td>Fetch リクエストに対するレスポンスを Service Worker 側から指定する</td><td></td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+function set_filter_items(fl, table, col_no){
+    if(!fl) return;
+    if(!table) return;
+
+    const tbody = table.querySelector("tbody");
+    const trs = tbody.querySelectorAll("tr");
+    const set = new Set();
+
+    trs.forEach(tr => {
+        const tds = tr.querySelectorAll("td");
+        set.add(tds[col_no].textContent);
+    })
+
+    const flist = fl.querySelector(".f_list");
+
+    for (const val of set) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = val;
+        const span = document.createElement("span");
+        span.innerHTML = val;   
+        
+        label.appendChild(input);
+        label.appendChild(span);
+        flist.appendChild(label);
+    }
+}
+
+const fl1 = document.querySelector("#fl1");
+
+const table = document.querySelector(".table_block")?.querySelector("table");
+
+set_filter_items(fl1, table, 0);
+
+</script>
+</body>
+</html>

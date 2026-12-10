@@ -1,0 +1,59 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .inline-scroll{
+            .in_item{
+                .in_list{
+                    > div{
+                        height: 100%;
+                        min-height: 32px;
+                    }
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">@starting-style</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">@starting-style</span>は要素が表示された直後や状態が変化した直後の開始スタイルを定義するためのアットルールです。
+                <br>
+                通常は<span class="key">transition</span>と組み合わせて使用し、これまでアニメーションできなかった<span class="key">要素の出現時のアニメーション</span>を実現できます
+            </div>
+
+
+            <div class="ex_pre pre_css">
+<pre>
+.box{
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+/* 開始時のスタイルとして透明度0を設定 */
+@starting-style {
+    .box {
+        opacity: 0;
+    }
+}</pre>
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

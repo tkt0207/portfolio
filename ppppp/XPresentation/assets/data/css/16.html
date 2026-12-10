@@ -1,0 +1,336 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 500px;
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 240px;
+                        text-align: right;
+                    }
+                }
+            }
+        }
+        .parent{
+            display: grid;
+            width: 300px;
+            height: 300px;
+            overflow: hidden;
+            resize: both;
+            /* border: 2px solid var(--color-js); */
+            background-color: var(--color-js);
+            border-radius: 10px;
+            padding: 10px;
+
+            > div{
+                /* width: 40px; */
+                /* height: 40px; */
+                min-width: 40px;
+                min-height: 40px;
+                border-radius: 10px;
+                border: 1px solid white;
+                background-color: #ffffff80;
+                align-content: center;
+                text-align: center;
+                color: white;
+                font-weight: bold;
+                /* --no: sibling-index(); */
+                /* order: calc(var(--no) - 2); */
+            }
+
+            .box{
+                background-color: color-mix(in srgb, var(--color-html) 50%, #ffffff80);
+            }
+        }
+
+        #pop_help_view{
+            .grid-area-e{
+                width: 120px;
+                height: 80px;
+                display: grid;
+                grid-template-columns: repeat(3, 40px);
+                grid-template-rows: repeat(2, 40px);
+                grid-template-areas: "head menu menu" "head b1 b2";
+
+                > div{
+                    border: 2px solid white;
+                    color: white;
+                    align-content: center;
+                    text-align: center;
+                }
+                > div:nth-of-type(1){
+                    grid-area: head;
+                    background-color: var(--color-html);
+                    writing-mode:sideways-lr;
+                }
+                > div:nth-of-type(2){
+                    grid-area: menu;
+                    background-color: var(--color-css);
+                }
+                > div:nth-of-type(3){
+                    grid-area: b1;
+                    background-color: var(--color-js);
+                }
+                > div:nth-of-type(4){
+                    grid-area: b2;
+                    background-color: var(--color-main);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="pop_help_view" popover>
+        <div class="t">
+            grid-template-*の設定値について
+            <button popovertarget="pop_help_view">×</button>
+        </div>
+        <div class="i">
+            <div class="it">grid-template-columns, grid-template-rows</div>
+            <div class="ic">
+                <p>空白区切りで各列(行)のサイズを指定できます。</p>
+                <div class="ice">
+                    <div class="icev">20px 30% auto 1fr</div>
+                    <div class="icee">1列(行)目が20px, 続いて30%, auto, 1frとなります</div>
+                </div>
+                <br>
+                <p><span class="key">repeat()</span>を利用することで、より柔軟に設定可能です。</p>
+                <div class="ice">
+                    <div class="icev">repeat(4, 1fr)</div>
+                    <div class="icee">
+                        第1引数には<span class="key">繰り返し回数</span>を、第2引数には<span class="key">繰り返す値(複数可)</span>を設定します。
+                        <br>上記の場合は 1fr 1fr 1fr 1fr となります。
+                    </div>
+                </div>
+                <br>
+                <div class="ice">
+                    <div class="icev">repeat(auto-fill, minmax(200px, 1fr))</div>
+                    <div class="icee">
+                        第1引数には繰り返し回数以外に<span class="key">auto-fill</span>と<span class="key">auto-fit</span>が使えます。
+                        <br><span class="key">auto-fill</span>はスペースに収まるだけトラックを生成。
+                        <br><span class="key">auto-fit</span>はスペースに収まるだけトラックを生成し、未使用のトラックは折りたたまれます。
+                        <br><span class="key">minmax()</span>は、第1引数に最小値、第2引数に最大値を設定し、設定した範囲内のサイズでトラックを生成できます。
+                        <br>上記の場合は、利用可能なスペースに対して200px以上を確保できる数だけトラックを生成し、余ったスペースは各トラックに均等に分配されます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">grid-template-areas</div>
+            <div class="ic">
+                <p>各行をダブルクォーテーション (") で囲み、セルごとに空白区切りでエリア名を指定します。</p>
+                <div class="ice">
+                    <div class="icev">"head menu menu" "head b1 b2"</div>
+                    <div class="icee">
+                        上記の場合は、3列2行のレイアウトに対してこのようなエリア名称がつけられることになります
+                        <div class="grid-area-e">
+                            <div>head</div>
+                            <div>menu</div>
+                            <div>b1</div>
+                            <div>b2</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">grid</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">display:grid</span>は要素を列×行で制御するためのレイアウト方式です。
+                <br>
+                要素の位置(1列目の2行目など)を設定したり、列結合や行結合なども可能です。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="parent">
+                        <div class="box">1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div>9</div>
+                        <div>10</div>
+                        <div>11</div>
+                        <div>12</div>
+                        <div>13</div>
+                        <div>14</div>
+                        <div>15</div>
+                        <div>16</div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">コンテナ設定<button popovertarget="pop_help_view" class="ht" data-ht="grid-template-*の設定値について">?</button></div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="自動配置方向">grid-auto-flow:</div>
+                        <div class="i">
+                            <select data-p="grid-auto-flow">
+                                <option value="row" selected>row</option>
+                                <option value="column">column</option>
+                                <option value="row dense">row dense</option>
+                                <option value="column dense">column dense</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="列設定">grid-template-columns:</div>
+                        <div class="i">
+                            <input type="text" data-p="grid-template-columns" value="repeat(4, 1fr)" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="行設定">grid-template-rows:</div>
+                        <div class="i">
+                            <input type="text" data-p="grid-template-rows" value="repeat(4, 1fr)" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="エリア設定">grid-template-areas:</div>
+                        <div class="i">
+                            <input type="text" data-p="grid-template-areas" value='"a b c d" "e f g h" "i j k l" "m n o p"' placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="コンテナ全体の横方向の並び方">justify-content:</div>
+                        <div class="i">
+                            <select data-p="justify-content">
+                                <option value="center">center</option>
+                                <option value="start" selected>start</option>
+                                <option value="end">end</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-evenly">space-evenly</option>
+                                <option value="stretch">stretch</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素の横方向の並び方">justify-items:</div>
+                        <div class="i">
+                            <select data-p="justify-items">
+                                <option value="center">center</option>
+                                <option value="start">start</option>
+                                <option value="end">end</option>
+                                <option value="stretch" selected>stretch</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="コンテナ全体の縦方向の並び方">align-content:</div>
+                        <div class="i">
+                            <select data-p="align-content">
+                                <option value="center">center</option>
+                                <option value="start"selected>start</option>
+                                <option value="end">end</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-evenly">space-evenly</option>
+                                <option value="stretch">stretch</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素の縦方向の並び方">align-items:</div>
+                        <div class="i">
+                            <select data-p="align-items">
+                                <option value="center">center</option>
+                                <option value="start">start</option>
+                                <option value="end">end</option>
+                                <option value="stretch" selected>stretch</option>
+                                <option value="baseline">baseline</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素間の余白">gap:</div>
+                        <div class="i">
+                            <input type="number" data-p="gap" value="10" min="0" max="40">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+
+                    <div class="o_label">要素設定</div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="列位置  【1(開始位置) / span 2(結合数)】or【1(開始位置) / span 2(終了位置)】">grid-column:</div>
+                        <div class="i">
+                            <input type="text" data-p="grid-column" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="行位置  【1(開始位置) / span 2(結合数)】or【1(開始位置) / span 2(終了位置)】">grid-row:</div>
+                        <div class="i">
+                            <input type="text" data-p="grid-row" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    
+                    <div class="o_item">
+                        <div class="t ht" data-ht="配置エリア  【エリア名】">grid-area:</div>
+                        <div class="i">
+                            <input type="text" data-p="grid-area" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const parent = document.querySelector(".parent");
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "gap" || p.includes("grid-template")){
+                parent.style[p] = `${v}${unit}`;
+                return;    
+            }
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            parent.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+    
+</script>
+</body>
+</html>

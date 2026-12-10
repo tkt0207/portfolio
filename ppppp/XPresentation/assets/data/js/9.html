@@ -1,0 +1,72 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">クラスの継承</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">継承</span>は、既存のクラスのフィールドやメソッドを引き継いで新しいクラスを作成する仕組みです。
+                <br>
+                <span class="key">extends</span>を使用してクラスを継承し、<span class="key">super</span>を用いて親クラスのコンストラクタやメソッドを呼び出します。
+                <br>
+                親クラスから継承したメソッドを子クラスで再定義することもできます。<span class="key">オーバーライド</span>といいます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 親クラス */
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+
+    greet() {
+        console.log(`私は「${this.name}」です`);
+    }
+}
+
+/*l 子クラス */
+class Dog extends Animal {
+
+    constructor(name) {
+        /*e 親クラスのコンストラクタを呼び出す */
+        super(name);
+    }
+
+    /*e メソッドをオーバーライド */
+    greet() {
+        /*e 親クラスのメソッドを呼び出す */
+        super.greet();
+
+        console.log("犬です");
+    }
+}
+
+/*l インスタンス生成 */
+const dog = new Dog("ポチ");
+
+/*l メソッドの呼び出し */
+dog.greet(); /*o 私は「ポチ」です */ /*o 犬です */</pre>
+            </div>
+        </div>
+
+
+
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

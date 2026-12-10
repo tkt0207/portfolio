@@ -1,0 +1,1244 @@
+/*==========================================================*/
+/* 共通変数設定 */
+/*==========================================================*/
+:root {
+    /* 色 */
+    --color-back: #3b3b3b;
+    --color-font: #042b5e;
+    --color-foot: #0d9fd0;
+    --color-sub: #ffd101;
+    --color-icon: white;
+    --color-view: white;
+}
+
+/*==========================================================*/
+/* 共通設定 */
+/*==========================================================*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: inherit;
+}
+
+*:focus-visible{
+    outline: none;
+}
+
+body {
+    width: 100vw;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-back);
+}
+
+.hidden{
+    display: none !important;
+}
+
+
+/*==========================================================*/
+/* ボタン共通スタイル */
+/*==========================================================*/
+.btn_icon{
+    width: 40px;
+    height: 40px;
+    border-radius: 16px;
+    cursor: pointer;
+
+    /* ホバー&フォーカス時 */
+    &:hover,
+    &:focus-visible,
+    &:has(input:focus-visible){
+        .icon{
+            &::after{
+                background-color: var(--color-sub);
+            }
+        }
+    }
+
+    /* アイコン */
+    .icon{
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background-color: var(--color-icon);
+        position: relative;
+
+        /* 画像 */
+        &::after{
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: var(--color-font);
+            mask-image: url(./assets/img/Return.png);
+            mask-position: center;
+            mask-repeat: no-repeat;
+            mask-size: contain;
+            scale: 0.8;
+        }
+    }
+}
+
+
+/*==========================================================*/
+/* 画面共通スタイル */
+/*==========================================================*/
+.view{
+    background-color: var(--color-view);
+    border-radius: 20px;
+    /* filter: drop-shadow(0px 0px 2px var(--color-font)); */
+    box-shadow: 0px 0px 0px 2px var(--color-font);
+    position: relative;
+    overflow: visible;
+    top: unset;
+    bottom: 74px;
+    left: 10px;
+    position: fixed;
+
+    /* 吹き出し */
+    &::after,
+    &::before{
+        content: "";
+        position: absolute;
+        background-color: var(--color-view);
+        width: 30px;
+        height: 20px;
+        top: 100%;
+        left: 40px;
+        clip-path: polygon(5% 0%, 0% 100%, 100% 0%);
+    }
+    &::before{
+        width: 34px;
+        height: 22px;
+        background-color: var(--color-font);
+        translate: -2px 0px;
+    }
+}
+
+
+/*==========================================================*/
+/* メイン */
+/*==========================================================*/
+#main{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-rows: 1fr 60px;
+}
+
+
+/*==========================================================*/
+/* ボディ */
+/*==========================================================*/
+#body{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    /* background-color: white; */
+
+    > iframe{
+        display: block;
+        margin: auto;
+        max-height: 100%;
+        max-width: 100%;
+    }
+}
+
+
+/*==========================================================*/
+/* 怪物 */
+/*==========================================================*/
+#monster{
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0%;
+    width: 50%;
+    max-height: 50%;
+    aspect-ratio: 1/1;
+    border-radius: 9999px 9999px 0px 0px;
+    background-color: var(--color-foot);
+    cursor: pointer;
+    transform-origin: bottom;
+    animation: motion 10s ease infinite, tate 11s ease infinite;
+
+    &::after{
+        content: "";
+        width: 100%;
+        aspect-ratio: 2/1;
+        background-color: var(--color-foot);
+        position: absolute;
+        top: 100%;
+        left: 0;
+    }
+
+    /* 顔 */
+    .face_block{
+        position: absolute;
+        width: 50%;
+        top: 5%;
+        left: 50%;
+        translate: -50% -50%;
+        display: flex;
+
+        /* 目 */
+        .eye{
+            width: 50%;
+            aspect-ratio: 1/1;
+            border-radius: 999px;
+            background-color: white;
+            box-shadow: -4px -4px 20px #80808080 inset;
+            position: relative;
+            --top: 50%;
+            --left: 50%;
+
+            /* 黒目 */
+            &::before,
+            &::after{
+                content: "";
+                position: absolute;
+                top: var(--top);
+                left: var(--left);
+                translate: -50% -50%;
+                width: 40%;
+                aspect-ratio: 1/1;
+                border-radius: 999px;
+                background-color: black;
+            }
+
+            /* 白目 */
+            &::after{
+                width: 15%;
+                background-color: white;
+            }
+        }
+
+        /* 鼻 */
+        .nouse{
+            position: absolute;
+            width: 30%;
+            aspect-ratio: 2/2;
+            background-color: black;
+            top: 100%;
+            left: 50%;
+            translate: -50% 0%;
+            /* border-radius: 60% 60% 90% 90%; */
+            border-radius: 999px;
+            
+            /* 目の下の毛 */
+            &::before{
+                /* content: ""; */
+                position: absolute;
+                width: 300%;
+                aspect-ratio: 10/1;
+                bottom: 100%;
+                left: 50%;
+                translate: -50% 0%;
+                
+                background-color: var(--color-foot);
+                clip-path: polygon(0% 100%, 0% 50%, 50% 0%, 100% 50%, 100% 100%);
+            }
+        }
+
+        /* 口 */
+        .mouse{
+            position: absolute;
+            width: 140%;
+            aspect-ratio: 20/8;
+            top: 160%;
+            left: 50%;
+            translate: -50% -50%;
+            
+            &:hover{
+                > div{
+                    height: 50%;
+                }
+            }
+
+            > div{
+                position: absolute;
+                background-color: black;
+                width: 50%;
+                height: 0%;
+                border-radius: 0px 0px 999px 999px;
+                top: 50%;
+                left: 50%;
+                translate: -50% 0%;
+                transition: height 0.1s ease;
+            }
+
+            &::before,
+            &::after{
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 0;
+                translate: 0% -50%;
+                border-bottom-right-radius: 100%;
+                border-bottom-left-radius: 100%;
+                width: 50%;
+                height: 10%;
+                background-color: black;
+            }
+
+            &::after{
+                left: unset;
+                right: 0;
+            }
+            
+        }
+    }    
+}
+
+@keyframes motion{
+    0%, 100%{
+        rotate: -5deg;
+        transform: translateX(-5%);
+    }
+    50%{
+        rotate: 5deg;
+        transform: translateX(5%);
+    }
+}
+@keyframes tate{
+    0%,100%{
+        translate: -50% 5%;
+    }
+    50%{
+        translate: -50% -5%;
+    }
+}
+
+#attention{
+    position: fixed;
+    border-radius: 10px;
+    z-index: 6;
+    animation: fade-out 5s ease forwards;
+    pointer-events: none;
+
+    &::before{
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        outline: var(--color-sub) 4px solid;
+        outline-offset: 4px;
+    }
+
+    &::after{
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        outline: var(--color-sub) 4px solid;
+        outline-offset: 4px;
+        filter: blur(2px);
+        -webkit-filter: blur(2px);
+        animation: emphasis_outline 1.2s ease-in-out infinite;
+    }
+}
+
+#caption{
+    padding: 10px 16px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    color: var(--color-font);
+    max-width: 400px;
+    min-width: 200px;
+    position: fixed;
+    inset: unset;
+    top: 20%;
+    left: 50%;
+    translate: -50% 0%;
+    margin-inline: auto;
+    animation: fade-out 5s ease forwards;
+
+    /* 吹き出し */
+    &::after,
+    &::before{
+        top: 100%;
+        left: 50%;
+        translate: -50% -1px;
+        clip-path: polygon(0% 0%, 50% 100%, 100% 0%);
+    }
+    &::before{
+        translate: -50% 0px;
+    }
+}
+
+/* @starting-style{
+    #caption{
+        opacity: 1;
+    }        
+} */
+
+@keyframes fade-out{
+    0%{
+        opacity: 1;
+    }
+    90%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+        display: none;
+    }
+}
+
+/* アウトラインが広がるアニメーション */
+@keyframes emphasis_outline {
+    0%{
+        scale: 1;
+        opacity: 0;
+    }
+    30%{
+        scale: 1;
+        opacity: 1;
+    }
+    80%, 100%{
+        scale: 1.3;
+        opacity: 0;
+    }
+}
+
+/*==========================================================*/
+/* フッター */
+/*==========================================================*/
+#foot{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: var(--color-foot);
+    /* display: flex; */
+    align-items: center;
+    /* justify-content: space-between; */
+    padding-inline: 20px;
+    gap: 10px;
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    z-index: 5;
+
+    /* ファイル画面オープン時 */
+    &:has(#file_view:popover-open){
+        /* ファイル画面表示ボタン */
+        #btn_open_file_view{
+            .icon{
+                &::after{
+                    mask-image: url(./assets/img/Folder_open.png);
+                    scale: 0.65;
+                }
+            }
+        }
+    }
+
+    /* ページ画面オープン時 */
+    &:has(#page_view:popover-open){
+        /* ページ選択ボタン */
+        #btn_select_page{
+            /* border-radius: 10px 10px 26px 26px; */
+            border-radius: 0px 0px 26px 26px;
+            border: 2px solid var(--color-font);
+            border-top: none;
+            .icon{
+                padding-top: 0px;
+                background-color: white;
+                color: var(--color-font);
+            }
+        }
+    }
+}
+
+
+/*==========================================================*/
+/* ファイル画面 */
+/*==========================================================*/
+#file_view{
+    width: 340px;
+    padding: 10px;
+    
+    /* 吹き出し */
+    &::after,
+    &::before{
+        top: 100%;
+        left: 32px;
+        clip-path: polygon(5% 0%, 0% 100%, 100% 0%);
+    }
+}
+
+/*------------------------------*/
+/* 検索エリア */
+/*------------------------------*/
+#search_area{
+    width: 100%;
+    height: 36px;
+    position: relative;
+}
+
+/*------------------------------*/
+/* 検索欄 */
+/*------------------------------*/
+#label_text_search{
+    display: flex;
+    width: calc(100%);
+    height: 100%;
+    border-radius: 10px;
+    outline: 2px solid var(--color-font);
+    position: relative;
+
+
+    /* ホバー&フォーカス時 */
+    &:hover,
+    &:has(input:focus-visible){
+        outline-color: var(--color-sub);
+        .icon::after{
+            background-color: var(--color-sub);
+        }
+    }
+    
+    /* アイコン */
+    .icon{
+        width: 36px;
+        height: 36px;
+        position: relative;
+
+        &::after{
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            mask-image: url(./assets/img/search.png);
+            mask-position: center;
+            mask-repeat: no-repeat;
+            mask-size: contain;
+            background-color: var(--color-font);
+            scale: 0.5;
+        }
+    }
+
+    /* インプット */
+    input{
+        width: calc(100% - 36px);
+        height: 100%;
+        padding-right: 8px;
+        color: var(--color-font);
+        font-weight: bold;
+    }
+}
+
+/*------------------------------*/
+/* 検索フラグ */
+/*------------------------------*/
+#label_chk_flg{
+    display: flex;
+    height: 100%;
+    aspect-ratio: 1/1;
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    --flg-color: var(--color-font);
+
+    /* ホバー&フォーカス時 */
+    &:hover,
+    &:has(input:focus-visible){
+        .icon{
+            --flg-color: var(--color-sub);
+            scale: 1.2;
+        }
+    }
+
+    /* チェック時 */
+    &:has(input:checked){
+        .icon{
+            filter: unset;
+            &::after{
+                /* background-color: var(--ft-color); */
+                background-color: var(--flg-color);
+            }
+        }
+    }
+
+    /* アイコン */
+    .icon{
+        width: 100%;
+        height: 40px;
+        position: relative;
+        transition: scale 0.2s ease;
+        filter: drop-shadow(0px 0px 1px var(--flg-color));
+
+        &::after{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            mask-image: url(./assets/img/Flag.png);
+            mask-position: center;
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            background-color: var(--color-icon);
+            scale: 0.5;
+        }
+    }
+
+    /* インプット */
+    input{
+        width: 0;
+        height: 0;
+        opacity: 0;
+        position: absolute;
+        pointer-events: none;
+    }
+}
+
+/*------------------------------*/
+/* ファイルリスト */
+/*------------------------------*/
+#file_list{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: fit-content;
+    max-height: 400px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-color: var(--color-font) transparent;
+    margin-bottom: 10px;
+    > * {
+        flex-shrink: 0;
+    }
+}
+
+/*------------------------------*/
+/* ファイルアイテム */
+/*------------------------------*/
+.file_item{
+    display: flex;
+    height: 80px;
+    width: 100%;
+    cursor: pointer;
+    align-items: center;
+    border-radius: 10px;
+    --bg-color: var(--color-icon);
+    --ft-color: var(--color-font);
+    background-color: var(--bg-color);
+    position: relative;
+
+    &::after{
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        background-color: var(--color-font);
+        left: 0px;
+        bottom: 0px;
+    }
+
+    &:has(label:not(:hover)){
+        &:hover,
+        &:focus-visible{
+            /* --bg-color: var(--color-font); */
+            /* --ft-color: var(--color-icon); */
+            --ft-color: var(--color-sub);
+        }
+    }
+    
+    
+    /* アイコン */
+    > .icon{
+        height: 100%;
+        aspect-ratio: 4/3;
+        position: relative;
+        padding: 8px;
+
+        > iframe{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            width: calc(500% - 80px);
+            height: calc(500% - 80px);
+            overflow: hidden;
+            scale: 0.2;
+            border-radius: 50px;
+            outline: 5px solid var(--ft-color);
+            pointer-events: none;
+        }
+    }
+
+    /* テキスト */
+    > .text{
+        width: 200px;
+        height: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: wrap;
+        font-weight: bold;
+        align-content: center;
+        text-align: left;
+        padding: 8px 4px;
+        font-size: 1rem;
+        color: var(--ft-color);
+    }
+
+    /* ラベル */
+    > label{
+        width: 40px;
+        height: 100%;
+        position: relative;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        --flg-color: var(--color-font);
+        
+        /* ホバー&フォーカス時 */
+        &:hover,
+        &:has(input:focus-visible){
+            .icon{
+                --flg-color: var(--color-sub);
+                scale: 1.2;
+            }
+        }
+
+        /* チェック時 */
+        &:has(input:checked){
+            .icon{
+                filter: unset;
+                &::after{
+                    /* background-color: var(--ft-color); */
+                    background-color: var(--flg-color);
+                }
+            }
+        }
+
+        /* アイコン */
+        .icon{
+            width: 100%;
+            height: 40px;
+            position: relative;
+            transition: scale 0.2s ease;
+            filter: drop-shadow(0px 0px 1px var(--flg-color));
+
+            &::after{
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                mask-image: url(./assets/img/Flag.png);
+                mask-position: center;
+                mask-size: contain;
+                mask-repeat: no-repeat;
+                background-color: var(--color-icon);
+                scale: 0.6;
+            }
+            
+        }
+
+        /* インプット */
+        input{
+            width: 0;
+            height: 0;
+            pointer-events: none;
+            position: absolute;
+            opacity: 0;
+        }
+    }
+}
+
+
+/*==========================================================*/
+/* アスペクト比画面 */
+/*==========================================================*/
+#aspect_view{
+    height: 120px;
+    width: 60px;
+    left: 60px;
+    border-radius: 10px;
+    padding: 0;
+
+    /* 吹き出し */
+    &::after,
+    &::before{
+        top: 100%;
+        left: 15px;
+        clip-path: polygon(0% 0%, 50% 100%, 100% 0%);
+    }
+
+    /* ラベル */
+    label{
+        display: flex;
+        position: relative;
+        border-radius: 0;
+        width: 100%;
+
+        /* 選択時 */
+        &:has(input:checked){
+            .icon{
+                background-color: var(--color-font);
+                &::after{
+                    background-color: var(--color-icon);
+                }
+            }
+        }
+
+        /* インプット */
+        input{
+            position: absolute;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* 最初の要素 */
+        &:first-of-type{
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        /* 最後の要素 */
+        &:last-of-type{
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+    }
+
+    /* ラジオボタン個別設定 */
+    #label_radio_aspect_1{
+        .icon{
+            &::after{
+                mask-image: url(./assets/img/16-9.png);
+            }
+        }
+    }
+    #label_radio_aspect_2{
+        .icon{
+            &::after{
+                mask-image: url(./assets/img/4-3.png);
+            }
+        }
+    }
+    #label_radio_aspect_3{
+        .icon{
+            &::after{
+                mask-image: url(./assets/img/Max.png);
+            }
+        }
+    }
+}
+
+
+/*==========================================================*/
+/* ページ画面 */
+/*==========================================================*/
+#page_view{
+    width: 340px;
+    padding-block: 10px;
+    left: calc(50% - 170px);
+    bottom: 56px;
+    
+    /* 吹き出し */
+    &::after,
+    &::before{
+        content: unset;
+        /* top: 100%; */
+        /* left: 155px; */
+        /* clip-path: polygon(0% 0%, 50% 70%, 100% 0%); */
+    }
+    &::after{
+        content: "";
+        clip-path: none;
+        width: 56px;
+        height: 4px;
+        left: 50%;
+        translate: -50% 0%;
+    }
+}
+
+
+/*------------------------------*/
+/* ページリスト */
+/*------------------------------*/
+#page_list{
+    width: 100%;
+    height: fit-content;
+    max-height: 400px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-inline: 10px;
+    padding-block: 4px;
+    scrollbar-color: var(--color-font) transparent;
+
+    > button{
+        width: 100%;
+        aspect-ratio: 4/3;
+        position: relative;
+        cursor: pointer;
+        border-radius: 10px;
+        border-top-left-radius: 6px;
+        border: 2px solid var(--ft-color);
+        overflow: hidden;
+        --bg-color: var(--color-icon);
+        --ft-color: var(--color-font);
+        
+
+        &:hover,
+        &:focus-visible{
+            --ft-color: var(--color-sub);
+        }
+        
+        > iframe{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            width: calc(670%);
+            height: calc(670%);
+            overflow: hidden;
+            scale: 0.15;
+            pointer-events: none;
+        }
+
+        &::after{
+            content: attr(data-id);
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            height: 20px;
+            padding-inline: 6px;
+            align-content: center;
+            border-bottom-right-radius: 6px;
+            border-top-left-radius: 6px;
+            background-color: var(--ft-color);
+            color: var(--bg-color);
+            font-weight: bold;
+        }
+    }
+}
+
+
+/*==========================================================*/
+/* 制御ブロック */
+/*==========================================================*/
+#control_block{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: left;
+}
+
+/*------------------------------*/
+/* ファイル画面表示ボタン */
+/*------------------------------*/
+#btn_open_file_view{
+    .icon{
+        &::after{
+            mask-image: url(./assets/img/Folder.png);
+            scale: 0.5;
+        }
+    }
+}
+
+/*------------------------------*/
+/* アスペクト比画面表示ボタン */
+/*------------------------------*/
+#btn_open_aspect_view{
+    .icon{
+        &::after{
+            mask-image: url(./assets/img/Max.png);
+            scale: 0.8;
+        }
+    }
+}
+
+
+/*==========================================================*/
+/* ページブロック */
+/*==========================================================*/
+#page_block{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: center;
+}
+
+/*------------------------------*/
+/* ページ選択ボタン */
+/*------------------------------*/
+#btn_select_page{
+    height: 60px;
+    aspect-ratio: 1/1;
+    border-radius: 26px 26px 10px 10px;
+    transition: border-radius 0.2s ease;
+    /* border-radius: 10px 10px 26px 26px; */
+    /* border-radius: 99px; */
+    background-color: var(--color-icon);
+    padding: 6px;
+    /* padding-bottom: 1px; */
+    cursor: pointer;
+
+    /* ホバー&フォーカス時 */
+    &:hover,
+    &:focus-visible{
+        /* background-color: var(--color-sub); */
+        .icon{
+            color: var(--color-sub) !important;
+            background-color: white;
+        }
+    }
+
+    /* アイコン */
+    .icon{
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        /* border-radius: 20px 20px 4px 4px; */
+        background-color: var(--color-foot);
+        color: var(--color-icon);
+        /* background-color: var(--color-icon); */
+        /* color: var(--color-font); */
+        padding-top: 2px;
+        font-weight: bold;
+        font-size: 1.4rem;
+        text-align: center;
+        align-content: center;
+        transition: padding-top 0.2s ease;
+    }
+}
+
+
+/*------------------------------*/
+/* 前頁ボタン */
+/*------------------------------*/
+#btn_page_back{
+    .icon{
+        &::after{
+            mask-image: url(./assets/img/Return.png);
+            scale: 0.7;
+        }
+    }
+    &:disabled{
+        opacity: 0.5;
+        pointer-events: none;
+    }
+}
+
+
+/*------------------------------*/
+/* 次頁ボタン */
+/*------------------------------*/
+#btn_page_next{
+    .icon{
+        &::after{
+            mask-image: url(./assets/img/Return.png);
+            scale: 0.7;
+            rotate: 180deg;
+        }
+    }
+    &:disabled{
+        opacity: 0.5;
+        pointer-events: none;
+    }
+}
+
+
+/*==========================================================*/
+/* 自動再生ブロック */
+/*==========================================================*/
+#auto_play_block{
+    height: 40px;
+    width: fit-content;
+    border-radius: 16px;
+    background-color: var(--color-icon);
+    display: flex;
+    align-items: center;
+    justify-self: right;
+    > * {
+        flex-shrink: 0;
+    }
+}
+
+/*------------------------------*/
+/* 再生スイッチ */
+/*------------------------------*/
+#label_chk_auto{
+    height: 100%;
+    aspect-ratio: 1/1;
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+    position: relative;
+    cursor: pointer;
+
+    /* ホバー&フォーカス時 */
+    &:hover,
+    &:has(input:focus-visible){
+        .icon{
+            &::after{
+                background-color: var(--color-sub);
+            }
+        }
+    }
+
+    /* チェック時 */
+    &:has(input:checked){
+        .icon{
+            &::after{
+                mask-image: url(./assets/img/Stop.png);
+            }
+        }
+    }
+
+    /* アイコン */
+    .icon{
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        position: relative;
+        background-color: var(--color-icon);
+
+        /* 画像 */
+        &::after{
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            mask-image: url(./assets/img/Play.png);
+            mask-position: center;
+            mask-repeat: no-repeat;
+            mask-size: contain;
+            background-color: var(--color-font);
+            scale: 0.9;
+        }
+    }
+
+    /* インプット */
+    input{
+        width: 0;
+        height: 0;
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+    }
+}
+
+
+/*------------------------------*/
+/* 自動再生時間インプット */
+/*------------------------------*/
+#label_number_auto_time{
+    height: 100%;
+    width: 80px;
+    border-top-right-radius: inherit;
+    border-bottom-right-radius: inherit;
+    position: relative;
+    z-index: 1;
+
+    /* ホバー&フォーカス時 */
+    &:hover,
+    &:has(input:focus-visible){
+        &::after{
+            opacity: 1;
+            bottom: calc(100% + 6px);
+        }
+    }
+
+    /* 単位表示 */
+    &::after{
+        content: "sec";
+        position: absolute;
+        bottom: 0px;
+        left: 50%;
+        translate: -50% 0%;
+        background-color: var(--color-icon);
+        padding: 6px 10px;
+        box-shadow: 0px 0px 2px var(--color-font);
+        border-radius: 12px;
+        text-align: center;
+        align-content: center;
+        font-weight: bold;
+        color: var(--color-font);
+        pointer-events: none;
+        transition: opacity 0.2s ease,
+                    bottom 0.2s ease;
+        opacity: 0;
+        z-index: -1;
+    }
+
+    /* インプット */
+    input{
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--color-font);
+        background-color: var(--color-icon);
+    }
+}
+
+/*==========================================================*/
+/* アスペクト比設定 */
+/*==========================================================*/
+body{
+    /* 16:9 */
+    &:has(#i_radio_aspect_1:checked){
+        #body > iframe{
+            aspect-ratio: 16/9;
+        }
+        #btn_open_aspect_view > .icon::after{
+            mask-image: url(./assets/img/16-9.png);
+        }
+    }
+
+    /* 4:3 */
+    &:has(#i_radio_aspect_2:checked){
+        #body > iframe{
+            aspect-ratio: 4/3;
+        }
+        #btn_open_aspect_view > .icon::after{
+            mask-image: url(./assets/img/4-3.png);
+        }
+    }
+
+    /* MAX */
+    &:has(#i_radio_aspect_3:checked){
+        #body > iframe{
+            width: 100%;
+            height: 100%;
+        }
+        #btn_open_aspect_view > .icon::after{
+            mask-image: url(./assets/img/Max.png);
+        }
+    }
+}

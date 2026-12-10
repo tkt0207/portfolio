@@ -1,0 +1,62 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Math</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">Math</span>は、数値の計算を行うための組み込みオブジェクトです。
+                <br>
+                切り上げ・切り捨て・四捨五入・乱数生成・最大値や最小値の取得などを簡単に行うことができます。
+                <br>
+                Math.メソッド名() や Math.プロパティ名 の形式で利用します。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 切り上げ */
+console.log(Math.ceil(3.2)); /*o 4 */
+
+/*l 切り捨て */
+console.log(Math.floor(3.8)); /*o 3 */
+
+/*l 四捨五入 */
+console.log(Math.round(3.5)); /*o 4 */
+
+/*l 絶対値 */
+console.log(Math.abs(-10)); /*o 10 */
+
+/*l 最大値 */
+console.log(Math.max(10, 20, 30)); /*o 30 */
+
+/*l 最小値 */
+console.log(Math.min(10, 20, 30)); /*o 10 */
+
+/*l ランダムな値(1～10の範囲) */
+console.log(Math.floor(Math.random() * 10) + 1); /*o 例：5 */
+
+/*l 円周率 */
+console.log(Math.PI); /*o 3.141592653589793 */</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

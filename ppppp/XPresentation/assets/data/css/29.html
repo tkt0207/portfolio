@@ -1,0 +1,211 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 340px;
+
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 300px;
+                        text-align: right;
+                    }
+                }
+            }
+            .v{
+                overflow: hidden;
+            }
+        }
+        .box{
+            width: 300px;
+            height: 300px;
+            outline: 4px solid var(--color-js);
+            display: grid;
+            place-items: center;
+            padding: 10px;
+            position: relative;
+            resize: both;
+            overflow: hidden;
+
+            button{
+                padding: 4px 8px;
+                background-color: var(--color-js);
+                border-radius: 20px;
+                color: white;
+                font-weight: bold;
+                cursor: inherit;
+
+                &:hover{
+                    box-shadow: 0px 0px 10px var(--color-js);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">ユーザ操作</div>
+        <div class="view">
+            <div class="card">
+                CSSには、ユーザの操作に関連するプロパティがあります。
+                <br>
+                カーソルの形状や文字の選択可否、ポインターイベントの有効/無効、タッチ操作時の挙動などを設定できます。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="box">
+                        <button>ボタン</button>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="カーソルの形状 ※url()で画像指定も可能">cursor:</div>
+                        <div class="i">
+                            <select data-p="cursor">
+                                <option value="auto" selected>auto</option>
+                                <option value="default">default</option>
+                                <option value="none">none</option>
+
+                                <option value="context-menu">context-menu</option>
+                                <option value="help">help</option>
+                                <option value="pointer">pointer</option>
+                                <option value="progress">progress</option>
+                                <option value="wait">wait</option>
+
+                                <option value="cell">cell</option>
+                                <option value="crosshair">crosshair</option>
+                                <option value="text">text</option>
+                                <option value="vertical-text">vertical-text</option>
+
+                                <option value="alias">alias</option>
+                                <option value="copy">copy</option>
+                                <option value="move">move</option>
+
+                                <option value="no-drop">no-drop</option>
+                                <option value="not-allowed">not-allowed</option>
+
+                                <option value="grab">grab</option>
+                                <option value="grabbing">grabbing</option>
+
+                                <option value="all-scroll">all-scroll</option>
+                                <option value="col-resize">col-resize</option>
+                                <option value="row-resize">row-resize</option>
+
+                                <option value="n-resize">n-resize</option>
+                                <option value="e-resize">e-resize</option>
+                                <option value="s-resize">s-resize</option>
+                                <option value="w-resize">w-resize</option>
+
+                                <option value="ne-resize">ne-resize</option>
+                                <option value="nw-resize">nw-resize</option>
+                                <option value="se-resize">se-resize</option>
+                                <option value="sw-resize">sw-resize</option>
+
+                                <option value="ew-resize">ew-resize</option>
+                                <option value="ns-resize">ns-resize</option>
+
+                                <option value="nesw-resize">nesw-resize</option>
+                                <option value="nwse-resize">nwse-resize</option>
+
+                                <option value="zoom-in">zoom-in</option>
+                                <option value="zoom-out">zoom-out</option>
+                            </select>
+                        </div>
+                    </div>
+    
+                    <div class="o_item">
+                        <div class="t ht" data-ht="文字や要素の選択可否">user-select:</div>
+                        <div class="i">
+                            <select data-p="user-select">
+                                <option value="auto" selected>auto</option>
+                                <option value="none">none</option>
+                                <option value="text">text</option>
+                                <option value="all">all</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="ポインターイベントの可否">pointer-events:</div>
+                        <div class="i">
+                            <select data-p="pointer-events">
+                                <option value="auto" selected>auto</option>
+                                <option value="none">none</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="タッチ操作時の挙動">touch-action:</div>
+                        <div class="i">
+                            <select data-p="touch-action">
+                                <option value="auto" selected>auto</option>
+                                <option value="none">none</option>
+                                <option value="manipulation">manipulation</option>
+                                <option value="pan-x">pan-x</option>
+                                <option value="pan-y">pan-y</option>
+                                <option value="pan-left">pan-left</option>
+                                <option value="pan-right">pan-right</option>
+                                <option value="pan-up">pan-up</option>
+                                <option value="pan-down">pan-down</option>
+                                <option value="pinch-zoom">pinch-zoom</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+
+            box.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+
+    document.querySelector("button").addEventListener("click", () => {
+        alert("クリックしました");
+    })
+    
+</script>
+</body>
+</html>

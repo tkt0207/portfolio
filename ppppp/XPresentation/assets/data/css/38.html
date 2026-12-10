@@ -1,0 +1,116 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">@media</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">@media</span>は画面サイズや環境に応じてCSSを切り替える仕組みです。
+                <br>
+                画面幅が600px以下の時や、印刷時のみスタイルを当てたい際に重宝します。
+                <br>
+                任意の<span class="key">メディア種別</span>と任意の数の<span class="key">メディア特性</span>の式で構成します。
+                <br>
+                <span class="key">論理演算子</span>を使用して、複数のクエリーを様々な形で組み合わせることができます。
+            </div>
+
+
+            <div class="ex_pre pre_css">
+<pre>
+/* フォーマット */
+@media 【メディア種別】 【論理演算子】 (【メディア特性】)... {
+    /* 適用したいスタイル */
+}
+
+/* 例：ビューポートの幅が1000px以下 */
+@media screan and (max-width: 1000px) {
+    .box{
+        padding: 8px 2px;
+    }
+}</pre>
+            </div>
+
+            <div class="inline-scroll">
+                <!-- メディア種別 -->
+                <div class="in_item">
+                    <div class="head">メディア種別</div>
+                    <div class="in_list">
+                        <div>all</div>
+                        <div>すべての機器</div>
+                        <div>print</div>
+                        <div>印刷時</div>
+                        <div>screan</div>
+                        <div>画面</div>
+                    </div>
+                </div>
+
+                <!-- メディア特性 -->
+                <div class="in_item">
+                    <div class="head">メディア特性</div>
+                    <div class="in_list">
+                        <div>width</div>
+                        <div>ビューポートの幅</div>
+                        <div>height</div>
+                        <div>ビューポートの高さ</div>
+                        <div>aspect-ratio</div>
+                        <div>ビューポートのアスペクト比</div>
+                        <div>orientation</div>
+                        <div>ビューポートの向き</div>
+                        <div>prefers-color-scheme</div>
+                        <div>ライトモード/ダークモード</div>
+                        <div>display-mode</div>
+                        <div>表示モード。全画面やピクチャインピクチャ等</div>
+                        <div>hover</div>
+                        <div>ホバーの使用可否（主要な入力装置で）</div>
+                        <div>any-hover</div>
+                        <div>ホバーの使用可否（全ての入力装置で）</div>
+                        <div>pointer</div>
+                        <div>ポインティングデバイスの有無（主要な入力装置で）</div>
+                        <div>any-pointer</div>
+                        <div>ポインティングデバイスの有無（全ての入力装置で）</div>
+                        <div>color</div>
+                        <div>出力機器の色のビット数</div>
+                        <div>他色々</div>
+                        <div></div>
+                    </div>
+                </div>
+
+                <!-- 論理演算子 -->
+                <div class="in_item">
+                    <div class="head">論理演算子</div>
+                    <div class="in_list">
+                        <div>and</div>
+                        <div>結合したすべてのクエリーが true の場合に true</div>
+                        <div>or</div>
+                        <div>結合したクエリーのうち、1つでも true の場合に true</div>
+                        <div>,</div>
+                        <div>or と同じ</div>
+                        <div>not</div>
+                        <div>直後のクエリーの結果を反転する</div>
+                        <div>only</div>
+                        <div>クエリー全体が true の場合に true。現在はほとんど使用しない</div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

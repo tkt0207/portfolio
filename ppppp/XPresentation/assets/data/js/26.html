@@ -1,0 +1,229 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="DOM取得">
+                <span>DOM取得</span>
+            </label>
+            <label>
+                <input type="checkbox" value="DOM探索">
+                <span>DOM探索</span>
+            </label>
+            <label>
+                <input type="checkbox" value="Node取得">
+                <span>Node取得</span>
+            </label>
+            <label>
+                <input type="checkbox" value="内容変更">
+                <span>内容変更</span>
+            </label>
+            <label>
+                <input type="checkbox" value="属性操作">
+                <span>属性操作</span>
+            </label>
+            <label>
+                <input type="checkbox" value="data属性操作">
+                <span>data属性操作</span>
+            </label>
+            <label>
+                <input type="checkbox" value="class操作">
+                <span>class操作</span>
+            </label>
+            <label>
+                <input type="checkbox" value="style操作">
+                <span>style操作</span>
+            </label>
+            <label>
+                <input type="checkbox" value="要素作成">
+                <span>要素作成</span>
+            </label>
+            <label>
+                <input type="checkbox" value="要素挿入">
+                <span>要素挿入</span>
+            </label>
+            <label>
+                <input type="checkbox" value="要素置換">
+                <span>要素置換</span>
+            </label>
+            <label>
+                <input type="checkbox" value="要素削除">
+                <span>要素削除</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="Element">
+                <span>Element</span>
+            </label>
+            <label>
+                <input type="checkbox" value="HTMLCollection">
+                <span>HTMLCollection</span>
+            </label>
+            <label>
+                <input type="checkbox" value="NodeList">
+                <span>NodeList</span>
+            </label>
+            <label>
+                <input type="checkbox" value="string">
+                <span>string</span>
+            </label>
+            <label>
+                <input type="checkbox" value="boolean">
+                <span>boolean</span>
+            </label>
+            <label>
+                <input type="checkbox" value="null">
+                <span>null</span>
+            </label>
+            <label>
+                <input type="checkbox" value="undefined">
+                <span>undefined</span>
+            </label>
+            <label>
+                <input type="checkbox" value="-">
+                <span>-</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl3" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="固定">
+                <span>固定</span>
+            </label>
+            <label>
+                <input type="checkbox" value="自動更新(Live)">
+                <span>自動更新(Live)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="-">
+                <span>-</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">DOM操作(表)</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">種別</button></th>
+                            <th>メソッド / プロパティ</th>
+                            <th>説明</th>     
+                            <th><button popovertarget="fl2">戻り値</button></th>
+                            <th><button popovertarget="fl3">取得結果の更新</button></th>
+                            <th>構文</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>DOM取得</td><td>getElementById()</td><td>指定したidに一致する要素を取得</td><td>Element</td><td>固定</td><td>document.getElementById("id")</td></tr>
+<tr><td>DOM取得</td><td>getElementsByClassName()</td><td>指定したclassを持つ要素を取得</td><td>HTMLCollection</td><td>自動更新(Live)</td><td>document.getElementsByClassName("class")</td></tr>
+<tr><td>DOM取得</td><td>getElementsByTagName()</td><td>指定したタグ名の要素を取得</td><td>HTMLCollection</td><td>自動更新(Live)</td><td>document.getElementsByTagName("div")</td></tr>
+<tr><td>DOM取得</td><td>getElementsByName()</td><td>指定したname属性を持つ要素を取得</td><td>NodeList</td><td>自動更新(Live)</td><td>document.getElementsByName("name")</td></tr>
+<tr><td>DOM取得</td><td>querySelector()</td><td>CSSセレクタに一致する最初の要素を取得</td><td>Element</td><td>固定</td><td>document.querySelector("セレクタ")</td></tr>
+<tr><td>DOM取得</td><td>querySelectorAll()</td><td>CSSセレクタに一致するすべての要素を取得</td><td>NodeList</td><td>固定</td><td>document.querySelectorAll("セレクタ")</td></tr>
+<tr><td>DOM探索</td><td>parentElement</td><td>親要素</td><td>Element</td><td>固定</td><td>element.parentElement</td></tr>
+<tr><td>DOM探索</td><td>children</td><td>子要素一覧</td><td>HTMLCollection</td><td>自動更新(Live)</td><td>element.children</td></tr>
+<tr><td>DOM探索</td><td>firstElementChild</td><td>最初の子要素</td><td>Element</td><td>固定</td><td>element.firstElementChild</td></tr>
+<tr><td>DOM探索</td><td>lastElementChild</td><td>最後の子要素</td><td>Element</td><td>固定</td><td>element.lastElementChild</td></tr>
+<tr><td>DOM探索</td><td>nextElementSibling</td><td>次の兄弟要素</td><td>Element</td><td>固定</td><td>element.nextElementSibling</td></tr>
+<tr><td>DOM探索</td><td>previousElementSibling</td><td>前の兄弟要素</td><td>Element</td><td>固定</td><td>element.previousElementSibling</td></tr>
+<tr><td>DOM探索</td><td>closest()</td><td>セレクタに一致する最も近い親要素(自身含む)を取得</td><td>Element</td><td>固定</td><td>element.closest("セレクタ")</td></tr>
+<tr><td>Node取得</td><td>parentNode</td><td>親ノード</td><td>Node</td><td>固定</td><td>element.parentNode</td></tr>
+<tr><td>Node取得</td><td>childNodes</td><td>子ノード一覧(要素・テキスト・コメントを含む)</td><td>NodeList</td><td>自動更新(Live)</td><td>element.childNodes</td></tr>
+<tr><td>Node取得</td><td>firstChild</td><td>最初の子ノード</td><td>Node</td><td>固定</td><td>element.firstChild</td></tr>
+<tr><td>Node取得</td><td>lastChild</td><td>最後の子ノード</td><td>Node</td><td>固定</td><td>element.lastChild</td></tr>
+<tr><td>Node取得</td><td>nextSibling</td><td>次の兄弟ノード</td><td>Node</td><td>固定</td><td>element.nextSibling</td></tr>
+<tr><td>Node取得</td><td>previousSibling</td><td>前の兄弟ノード</td><td>Node</td><td>固定</td><td>element.previousSibling</td></tr>
+<tr><td>内容変更</td><td>textContent</td><td>テキストの取得・設定</td><td>string</td><td>-</td><td>element.textContent</td></tr>
+<tr><td>内容変更</td><td>innerText</td><td>表示テキストの取得・設定</td><td>string</td><td>-</td><td>element.innerText</td></tr>
+<tr><td>内容変更</td><td>innerHTML</td><td>HTMLの取得・設定</td><td>string</td><td>-</td><td>element.innerHTML</td></tr>
+<tr><td>内容変更</td><td>outerHTML</td><td>自身を含むHTMLの取得・設定</td><td>string</td><td>-</td><td>element.outerHTML</td></tr>
+<tr><td>属性操作</td><td>getAttribute()</td><td>属性値を取得</td><td>string | null</td><td>-</td><td>element.getAttribute("属性名")</td></tr>
+<tr><td>属性操作</td><td>setAttribute()</td><td>属性値を設定</td><td>-</td><td>-</td><td>element.setAttribute("属性名", "値")</td></tr>
+<tr><td>属性操作</td><td>getAttributeNS()</td><td>名前空間付き属性値を取得</td><td>string | null</td><td>-</td><td>element.getAttributeNS("名前空間", "属性名")</td></tr>
+<tr><td>属性操作</td><td>setAttributeNS()</td><td>名前空間付き属性値を設定</td><td>-</td><td>-</td><td>element.setAttributeNS("名前空間", "属性名", "値")</td></tr>
+<tr><td>属性操作</td><td>toggleAttribute()</td><td>属性を切替</td><td>boolean</td><td>-</td><td>element.toggleAttribute("属性名")</td></tr>
+<tr><td>属性操作</td><td>removeAttribute()</td><td>属性を削除</td><td>-</td><td>-</td><td>element.removeAttribute("属性名")</td></tr>
+<tr><td>属性操作</td><td>hasAttribute()</td><td>属性の有無を確認</td><td>boolean</td><td>-</td><td>element.hasAttribute("属性名")</td></tr>
+<tr><td>data属性操作</td><td>dataset.key</td><td>data属性の取得・設定</td><td>string | undefined</td><td>-</td><td>element.dataset.キー名</td></tr>
+<tr><td>data属性操作</td><td>dataset[key]</td><td>data属性の取得・設定</td><td>string | undefined</td><td>-</td><td>element.dataset["キー名"]</td></tr>
+<tr><td>data属性操作</td><td>delete dataset.key</td><td>data属性を削除</td><td>boolean</td><td>-</td><td>delete element.dataset.キー名</td></tr>
+<tr><td>class操作</td><td>classList.add()</td><td>classを追加</td><td>-</td><td>-</td><td>element.classList.add("クラス名")</td></tr>
+<tr><td>class操作</td><td>classList.remove()</td><td>classを削除</td><td>-</td><td>-</td><td>element.classList.remove("クラス名")</td></tr>
+<tr><td>class操作</td><td>classList.toggle()</td><td>classを切替</td><td>boolean</td><td>-</td><td>element.classList.toggle("クラス名")</td></tr>
+<tr><td>class操作</td><td>classList.contains()</td><td>classの有無を確認</td><td>boolean</td><td>-</td><td>element.classList.contains("クラス名")</td></tr>
+<tr><td>class操作</td><td>classList.replace()</td><td>classを置換</td><td>boolean</td><td>-</td><td>element.classList.replace("元のクラス名", "新しいクラス名")</td></tr>
+<tr><td>style操作</td><td>style.property</td><td>CSSの取得・設定</td><td>string</td><td>-</td><td>element.style.プロパティ名</td></tr>
+<tr><td>style操作</td><td>style[property]</td><td>CSSの取得・設定</td><td>string</td><td>-</td><td>element.style["プロパティ名"]</td></tr>
+<tr><td>style操作</td><td>style.removeProperty()</td><td>CSSを削除</td><td>string</td><td>-</td><td>element.style.removeProperty("プロパティ名")</td></tr>
+<tr><td>style操作</td><td>style.cssText</td><td>CSSの一括取得・設定</td><td>string</td><td>-</td><td>element.style.cssText</td></tr>
+<tr><td>要素作成</td><td>createElement()</td><td>要素を作成</td><td>Element</td><td>-</td><td>document.createElement("タグ名")</td></tr>
+<tr><td>要素作成</td><td>cloneNode()</td><td>要素をコピー</td><td>Element</td><td>-</td><td>element.cloneNode(true)</td></tr>
+<tr><td>要素追加</td><td>appendChild()</td><td>子要素を末尾へ追加</td><td>Element</td><td>-</td><td>parent.appendChild(追加する要素)</td></tr>
+<tr><td>要素追加</td><td>append()</td><td>要素・文字列を末尾へ追加(複数可)</td><td>-</td><td>-</td><td>parent.append(要素1, 要素2)</td></tr>
+<tr><td>要素追加</td><td>prepend()</td><td>要素・文字列を先頭へ追加(複数可)</td><td>-</td><td>-</td><td>parent.prepend(要素1, 要素2)</td></tr>
+<tr><td>要素挿入</td><td>insertBefore()</td><td>指定要素の前へ挿入</td><td>Element</td><td>-</td><td>parent.insertBefore(追加する要素, 基準要素)</td></tr>
+<tr><td>要素挿入</td><td>before()</td><td>自身の前へ挿入</td><td>-</td><td>-</td><td>element.before(追加する要素)</td></tr>
+<tr><td>要素挿入</td><td>after()</td><td>自身の後へ挿入</td><td>-</td><td>-</td><td>element.after(追加する要素)</td></tr>
+<tr><td>要素挿入</td><td>insertAdjacentElement()</td><td>指定位置へ要素を挿入</td><td>Element | null</td><td>-</td><td>element.insertAdjacentElement("位置", 追加する要素)</td></tr>
+<tr><td>要素挿入</td><td>insertAdjacentHTML()</td><td>指定位置へHTMLを挿入</td><td>-</td><td>-</td><td>element.insertAdjacentHTML("位置", "HTML文字列")</td></tr>
+<tr><td>要素挿入</td><td>insertAdjacentText()</td><td>指定位置へテキストを挿入</td><td>-</td><td>-</td><td>element.insertAdjacentText("位置", "テキスト")</td></tr>
+<tr><td>要素置換</td><td>replaceWith()</td><td>要素自身を置換</td><td>-</td><td>-</td><td>element.replaceWith(置換後の要素)</td></tr>
+<tr><td>要素置換</td><td>replaceChild()</td><td>子要素を置換</td><td>Element</td><td>-</td><td>parent.replaceChild(新しい要素, 古い要素)</td></tr>
+<tr><td>要素置換</td><td>replaceChildren()</td><td>全子要素を置換</td><td>-</td><td>-</td><td>element.replaceChildren(要素1, 要素2)</td></tr>
+<tr><td>要素削除</td><td>remove()</td><td>要素自身を削除</td><td>-</td><td>-</td><td>element.remove()</td></tr>
+<tr><td>要素削除</td><td>removeChild()</td><td>子要素を削除</td><td>Element</td><td>-</td><td>parent.removeChild(削除する要素)</td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

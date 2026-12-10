@@ -1,0 +1,360 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        /* グラスコーナー */
+        .glass-cornner{
+            position: relative;
+            --in-color: #ffffff;
+
+            &::before{
+                content: "";
+                pointer-events: none;
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0px;
+                left: 0px;
+                border: 1.5px solid var(--in-color);
+                transition: border-color 0.1s linear;
+                border-radius: inherit;
+                corner-shape: inherit;
+                mask-image: linear-gradient(to bottom left, #00000000, white, #00000000);
+                mask-position: center;
+                z-index: 10;
+            }
+        }
+
+        .view .explan_block{
+            grid-template-columns: 1fr 360px;
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 340px;
+                        text-align: right;
+                    }
+                }
+            }
+            .v{
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+
+                > * {
+                    flex-shrink: 0;
+                }
+            }
+        }
+        .chk_area{
+            width: 160px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            label{
+                flex-shrink: 0;
+                display: flex;
+                width: 100%;
+                position: relative;
+                height: 40px;
+                cursor: pointer;
+                user-select: none;
+                align-items: center;
+                font-weight: bold;
+
+                .min,
+                .max{
+                    height: 100%;
+                    aspect-ratio: 1/1;
+                    text-align: center;
+                    align-content: center;
+                }
+                .label{
+                    width: 0;
+                    flex-grow: 1;
+                    height: fit-content;
+                    align-content: center;
+                    text-align: center;
+                    border-left: 1px solid var(--color-shadow);
+                    border-right: 1px solid var(--color-shadow);
+                }
+                .cursor{
+                    height: 100%;
+                    aspect-ratio: 1/1;
+                    border-radius: 8px;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    --in-color: var(--color-main);
+                    background-color: color-mix(in srgb, var(--in-color) 20%, transparent);
+                    transition: left 0.2s ease;
+                }
+
+                &:hover{
+                    .label{
+                        color: var(--color-html);
+                    }
+                    .cursor{
+                        --in-color: var(--color-html);
+                    }
+                }
+
+                &:has(input:checked){
+                    .cursor{
+                        left: calc(100% - 40px);
+                    }
+                }
+
+                input{
+                    position: absolute;
+                    width: 0;
+                    height: 0;
+                    opacity: 0;
+                    pointer-events: none;
+                }
+            }
+            .two{
+                height: 80px;
+                .cursor{
+                    aspect-ratio: 1/2;
+                }
+                .min,
+                .max{
+                    aspect-ratio: 1/2;
+                    font-size: 0.8rem;
+                }
+            }
+        }
+        .parent{
+            width: 240px;
+            height: 300px;
+            resize: both;
+            /* border: 2px solid var(--color-main); */
+            box-shadow: 0px 0px 8px var(--color-shadow) inset;
+            color: transparent;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 2rem;
+            /* justify-items: center; */
+            align-content: center;
+            padding: 10px;
+
+            .box{
+                width: 50px;
+                height: 50px;
+                background-color: var(--color-js);
+                border-radius: 10%;
+                display: block;
+                position: relative;
+                opacity: 1;
+                left: 0;
+            }
+
+            @starting-style {
+                .box{
+                    opacity: 0;
+                }
+            }
+        }
+
+        .view .explan_block:has(#i_chk_width:checked){
+            .box{
+                width: 100px;
+            }
+        }
+        .view .explan_block:has(#i_chk_height:checked){
+            .box{
+                height: 100px;
+            }
+        }
+        .view .explan_block:has(#i_chk_opacity:checked){
+            .box{
+                opacity: 0;
+            }
+        }
+        .view .explan_block:has(#i_chk_left:checked){
+            .box{
+                left: calc(100% - 50px);
+            }
+        }
+        .view .explan_block:has(#i_chk_left:checked):has(#i_chk_width:checked){
+            .box{
+                left: calc(100% - 100px);
+            }
+        }
+        .view .explan_block:has(#i_chk_display:checked){
+            .box{
+                display: none;
+                opacity: 0;
+            }
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">トランジション</div>
+        <div class="view">
+            <div class="card">
+                CSSには、要素をアニメーションさせるためのプロパティがあります。
+                <br>
+                変形に要する時間やタイミングを設定するには<span class="key">transition</span>を使用します。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="chk_area">
+                        <label>
+                            <div class="min">50</div>
+                            <div class="label">width</div>
+                            <div class="max">100</div>
+                            <div class="cursor glass-cornner"></div>
+                            <input type="checkbox" id="i_chk_width">
+                        </label>
+                        <label>
+                            <div class="min">50</div>
+                            <div class="label">height</div>
+                            <div class="max">100</div>
+                            <div class="cursor glass-cornner"></div>
+                            <input type="checkbox" id="i_chk_height">
+                        </label>
+                        <label>
+                            <div class="min">1</div>
+                            <div class="label">opacity</div>
+                            <div class="max">0</div>
+                            <div class="cursor glass-cornner"></div>
+                            <input type="checkbox" id="i_chk_opacity">
+                        </label>
+                        <label>
+                            <div class="min">0</div>
+                            <div class="label">left</div>
+                            <div class="max">100</div>
+                            <div class="cursor glass-cornner"></div>
+                            <input type="checkbox" id="i_chk_left">
+                        </label>
+                        <label class="two">
+                            <div class="min">
+                                block
+                                <br>1
+                            </div>
+                            <div class="label">
+                                display
+                                <br>opacity
+                            </div>
+                            <div class="max">
+                                none
+                                <br>0
+                            </div>
+                            <div class="cursor glass-cornner"></div>
+                            <input type="checkbox" id="i_chk_display">
+                        </label>
+                    </div>
+                    <div class="parent">
+                        <div class="box"></div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="トランジション対象プロパティ 「,」区切りで複数設定可">transition-property:</div>
+                        <div class="i">
+                            <input type="text" data-p="transition-property" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="変形時間">transition-duration:</div>
+                        <div class="i">
+                            <input type="number" data-p="transition-duration" value="0" min="0" max="20" step="0.05" placeholder="unset">
+                        </div>
+                        <div class="u">s</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="変形のタイミング ※cubic-bezier()、steps()も利用可能">transition-timing-function:</div>
+                        <div class="i">
+                            <select data-p="transition-timing-function">
+                                <option value="linear" selected>linear</option>
+                                <option value="ease">ease</option>
+                                <option value="ease-in">ease-in</option>
+                                <option value="ease-out">ease-out</option>
+                                <option value="ease-in-out">ease-in-out</option>
+                                <option value="step-start">step-start</option>
+                                <option value="step-end">step-end</option>
+                            </select>
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="変形までの待機時間">transition-delay:</div>
+                        <div class="i">
+                            <input type="number" data-p="transition-delay" value="0" min="0" max="20" step="0.05" placeholder="unset">
+                        </div>
+                        <div class="u">s</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="離散値をトランジション対象にするか ※none→表示にする際は@starting-styleの設定推奨">transition-behavior:</div>
+                        <div class="i">
+                            <select data-p="transition-behavior">
+                                <option value="normal" selected>normal</option>
+                                <option value="allow-discrete">allow-discrete</option>
+                            </select>
+                        </div>
+                    </div>                    
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            if(!item) return;
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "transition-property"){
+                count = v.split(",").length;
+            }
+
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            box.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+
+    
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .code_view{
+            .v{
+                padding: 40px;
+
+                dd{
+                    padding-left: 1rem;
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">&lt;ul&gt; / &lt;ol&gt; / &lt;dl&gt;</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">&lt;ul&gt;</span>は順序のないのリストを、<span class="key">&lt;ol&gt;</span>は順序のあるリストを表す要素です。
+                <br>
+                どちらも<span class="key">&lt;li&gt;</span>要素を使用して、リスト項目を定義します。
+                <br>
+                <span class="key">&lt;dl&gt;</span>は用語とその説明の一覧を表す要素です。
+                <br>
+                <span class="key">&lt;dt&gt;</span>で用語を、<span class="key">&lt;dd&gt;</span>でその説明を設定します。
+            </div>
+
+            <div class="code_view">
+                <div class="ex_pre pre_html">
+<pre>
+&lt;!-- 【ul の基本構文】 --&gt;
+&lt;ul>
+    &lt;li&gt;項目1&lt;/li&gt;
+    &lt;li&gt;項目2&lt;/li&gt;
+    &lt;li&gt;項目3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- 【ol の基本構文】 --&gt;
+&lt;ol>
+    &lt;li&gt;項目1&lt;/li&gt;
+    &lt;li&gt;項目2&lt;/li&gt;
+    &lt;li&gt;項目3&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- 【dl の基本構文】 --&gt;
+&lt;dl&gt;
+  &lt;dt&gt;用語1&lt;/dt&gt;
+  &lt;dd&gt;説明1&lt;/dd&gt;
+
+  &lt;dt&gt;用語2&lt;/dt&gt;
+  &lt;dd&gt;説明2&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+                </div>
+
+                <div class="v">
+                    <!-- 【ul の基本構文】 -->
+                    <ul>
+                        <li>項目1</li>
+                        <li>項目2</li>
+                        <li>項目3</li>
+                    </ul>
+
+                    <br>
+                    <!-- 【ol の基本構文】 -->
+                    <ol>
+                        <li>項目1</li>
+                        <li>項目2</li>
+                        <li>項目3</li>
+                    </ol>
+
+                    <br>
+                    <!-- 【dl の基本構文】 -->
+                    <dl>
+                    <dt>用語1</dt>
+                    <dd>説明1</dd>
+
+                    <dt>用語2</dt>
+                    <dd>説明2</dd>
+                    </dl>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

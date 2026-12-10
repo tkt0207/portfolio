@@ -1,0 +1,134 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Date</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">Date</span>は、日付や時刻を扱うための組み込みオブジェクトです。
+                <br>
+                現在日時の取得や、指定した日時の作成、年・月・日・時刻の取得、日時の計算などを行うことができます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 取得系 */
+/*e 現在日時を取得 */
+const now = new Date();
+console.log(now); /*o <span class="dt"></span> */
+
+/*e 年を取得 */
+console.log(now.getFullYear()); /*o <span class="dt"></span> */
+
+/*e 月を取得(0～11のため+1することが多い) */
+console.log(now.getMonth() + 1); /*o <span class="dt"></span> */
+
+/*e 日を取得 */
+console.log(now.getDate()); /*o <span class="dt"></span> */
+
+/*e 曜日を取得(0[日]～6[土]) */
+console.log(now.getDay()); /*o <span class="dt"></span> */
+
+/*e 時を取得 */
+console.log(now.getHours()); /*o <span class="dt"></span> */
+
+/*e 分を取得 */
+console.log(now.getMinutes()); /*o <span class="dt"></span> */
+
+/*e 秒を取得 */
+console.log(now.getSeconds()); /*o <span class="dt"></span> */
+
+/*e ミリ秒を取得 */
+console.log(now.getMilliseconds()); /*o <span class="dt"></span> */
+
+/*e Unixタイムスタンプ(ミリ秒)を取得 */
+console.log(now.getTime()); /*o <span class="dt"></span> */
+
+/*e その月の日数を取得 */
+console.log(new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate());
+/*o <span class="dt"></span> */
+
+
+/*l 設定系 */
+/*e 指定した日時を作成 */
+const date = new Date("2026-12-25");
+
+/*e 年を設定 */
+date.setFullYear(date.getFullYear() + 1); // 1年後
+
+/*e 月を設定 */
+date.setMonth(date.getMonth() + 1); // 翌月
+
+/*e 日を設定 */
+date.setDate(date.getDate() + 1); // 翌日
+
+/*e 時を設定 */
+date.setHours(date.getHours() + 1); // 1時間後
+
+/*e 分を設定 */
+date.setMinutes(date.getMinutes() + 30); // 30分後
+
+/*e 秒を設定 */ 
+date.setSeconds(date.getSeconds() + 10); // 10秒後
+
+/*e ミリ秒を設定 */
+date.setMilliseconds(date.getMilliseconds() + 500); // 500ミリ秒後
+
+/*e Unixタイムスタンプ(ミリ秒)を設定 */
+date.setTime(date.getTime() + 60000); // 1分後</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+const dts = document.querySelectorAll(".dt");
+
+const now = new Date();
+dts[0].innerHTML = now;
+
+/* 年を取得 */
+dts[1].innerHTML = now.getFullYear();
+
+/* 月を取得(0～11) */
+dts[2].innerHTML = now.getMonth() + 1;
+
+/* 日を取得 */
+dts[3].innerHTML = now.getDate();
+
+/* 曜日を取得(0～6) */
+dts[4].innerHTML = now.getDay();
+
+/* 時を取得 */
+dts[5].innerHTML = now.getHours();
+
+/* 分を取得 */
+dts[6].innerHTML = now.getMinutes();
+
+/* 秒を取得 */
+dts[7].innerHTML = now.getSeconds();
+
+/* ミリ秒を取得 */
+dts[8].innerHTML = now.getMilliseconds();
+
+/* Unixタイムスタンプ(ミリ秒)を取得 */
+dts[9].innerHTML = now.getTime();
+
+/* その月の日数を取得 */
+dts[10].innerHTML = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+</script>
+</body>
+</html>

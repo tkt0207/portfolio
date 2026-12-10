@@ -1,0 +1,775 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">イベントターゲットのプロパティ</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">インターフェース</button></th>
+                            <th><button popovertarget="fl2"></button></th>
+                            <th>プロパティ</th>
+                            <th>説明</th>     
+                            <th>注意</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>Window</td><td class="center"></td><td>caches</td><td>Cache Storage API。キャッシュの登録・取得・削除を行う</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>closed</td><td>ウィンドウが閉じられているかを示す</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>cookieStore</td><td>Cookie Store API。Cookieを非同期操作する</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>crossOriginIsolated</td><td>Cross-Origin Isolation が有効か</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>crypto</td><td>Web Crypto API を提供する Crypto オブジェクト</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>customElements</td><td>カスタム要素を管理する CustomElementRegistry</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>devicePixelRatio</td><td>CSSピクセル1つに対する物理ピクセルの比率</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>document</td><td>現在表示中の Document オブジェクト</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>documentPictureInPicture</td><td>Document Picture-in-Picture API</td><td>※スマホ、Safari(PC)非対応</td></tr>
+<tr><td>Window</td><td class="center"></td><td>frameElement</td><td>現在のウィンドウを埋め込んでいる iframe 要素</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>frames</td><td>子フレームの Window オブジェクトを扱うコレクション</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>history</td><td>ブラウザ履歴を操作する History オブジェクト</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>indexedDB</td><td>IndexedDB API への入口</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>innerHeight</td><td>ビューポートの内部の高さ</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>innerWidth</td><td>ビューポートの内部の幅</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>isSecureContext</td><td>HTTPS等のセキュアコンテキストか</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>length</td><td>現在のウィンドウに含まれる子フレームの数</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>localStorage</td><td>永続保存用ストレージ</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>location</td><td>現在の URL 情報</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>locationbar</td><td>ロケーションバーの表示状態</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>menubar</td><td>メニューバーの表示状態</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>name</td><td>ウィンドウ名</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>navigation</td><td>Navigation API オブジェクト</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>navigator</td><td>ブラウザーの機能・環境情報を提供する Navigator</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>opener</td><td>このウィンドウを開いた Window</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>origin</td><td>現在ページの Origin</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>originAgentCluster</td><td>Origin Agent Cluster 利用状態</td><td>※Safari部分対応</td></tr>
+<tr><td>Window</td><td class="center">★</td><td>outerHeight</td><td>ブラウザーウィンドウの外側の高さ</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>outerWidth</td><td>ブラウザーウィンドウの外側の幅</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>parent</td><td>親 Window</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>performance</td><td>パフォーマンス計測 API</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>personalbar</td><td>パーソナルバーの表示状態</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>scheduler</td><td>Task Scheduling API</td><td>※Safari非対応</td></tr>
+<tr><td>Window</td><td class="center"></td><td>screen</td><td>画面情報を持つ Screen オブジェクト</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>screenLeft</td><td>スクリーン上におけるブラウザーウィンドウ左端のX座標</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>screenTop</td><td>スクリーン上におけるブラウザーウィンドウ上端のY座標</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>screenX</td><td>スクリーン上におけるブラウザーウィンドウ左端のX座標</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>screenY</td><td>スクリーン上におけるブラウザーウィンドウ上端のY座標</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>scrollbars</td><td>スクロールバーの表示状態</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>scrollX</td><td>水平方向スクロール量</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>scrollY</td><td>垂直方向スクロール量</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>self</td><td>現在の Window 自身</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>sessionStorage</td><td>セッション単位のストレージ</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>speechSynthesis</td><td>Speech Synthesis API</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>statusbar</td><td>ステータスバーの表示状態</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>toolbar</td><td>ツールバーの表示状態</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>top</td><td>最上位 Window</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>trustedTypes</td><td>Trusted Types API</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>viewport</td><td>Viewport API オブジェクト（実験的）</td><td>※Firefox、Safari非対応</td></tr>
+<tr><td>Window</td><td class="center"></td><td>visualViewport</td><td>表示領域情報を持つ VisualViewport</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>window</td><td>現在の Window 自身</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>baseURI</td><td>ノードが属する文書のベースURL</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>childNodes</td><td>すべての子ノードの NodeList</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>firstChild</td><td>最初の子ノード</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>isConnected</td><td>DOMツリーへ接続されているか</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>lastChild</td><td>最後の子ノード</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>nextSibling</td><td>次の兄弟ノード</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>nodeName</td><td>ノード名（DIV、#textなど）</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>nodeType</td><td>ノード種別を示す数値</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>nodeValue</td><td>ノードの値。ElementやDocumentでは通常 null</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>ownerDocument</td><td>所属する Document</td><td></td></tr>
+<tr><td>Node</td><td class="center">★</td><td>parentElement</td><td>親Element</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>parentNode</td><td>親Node</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>previousSibling</td><td>前の兄弟ノード</td><td></td></tr>
+<tr><td>Node</td><td class="center">★</td><td>textContent</td><td>子孫を含むテキスト内容。取得時はHTMLタグを含まない</td><td></td></tr>
+<tr><td>Attr</td><td class="center"></td><td>localName</td><td>属性名（名前空間除く）</td><td></td></tr>
+<tr><td>Attr</td><td class="center"></td><td>name</td><td>属性名</td><td></td></tr>
+<tr><td>Attr</td><td class="center"></td><td>namespaceURI</td><td>名前空間URI</td><td></td></tr>
+<tr><td>Attr</td><td class="center"></td><td>ownerElement</td><td>この属性を保持する要素</td><td></td></tr>
+<tr><td>Attr</td><td class="center"></td><td>prefix</td><td>名前空間プレフィックス</td><td></td></tr>
+<tr><td>Attr</td><td class="center"></td><td>value</td><td>属性値</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>data</td><td>保持している文字列</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>length</td><td>文字数</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>nextElementSibling</td><td>次の兄弟Element</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>previousElementSibling</td><td>前の兄弟Element</td><td></td></tr>
+<tr><td>Text </td><td class="center"></td><td>assignedSlot</td><td>配置先の slot 要素</td><td></td></tr>
+<tr><td>Text </td><td class="center"></td><td>wholeText</td><td>隣接するTextノードを結合した文字列</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>activeElement</td><td>現在フォーカスされている要素</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>activeViewTransition</td><td>実行中の View Transition</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>adoptedStyleSheets</td><td>適用するConstructable Stylesheetの配列</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>body</td><td>body 要素</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>characterSet</td><td>文書の文字コード</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>childElementCount</td><td>子Element数</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>children</td><td>子Elementコレクション</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>compatMode</td><td>標準モードか互換モードか</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>contentType</td><td>MIMEタイプ</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>cookie</td><td>Cookie文字列</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>currentScript</td><td>実行中の script 要素</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>customElementRegistry</td><td>CustomElementRegistry</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>defaultView</td><td>そのDocumentに対応するWindowオブジェクト</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>designMode</td><td>文書編集モード</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>dir</td><td>文書の文字方向</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>doctype</td><td>DocumentType</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>documentElement</td><td>html 要素</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>documentURI</td><td>文書URL</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>embeds</td><td>embed コレクション</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>firstElementChild</td><td>最初の子Element</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>fonts</td><td>FontFaceSet</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>forms</td><td>form コレクション</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>fragmentDirective</td><td>URL Fragment Directive</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>fullscreenElement</td><td>全画面表示要素</td><td>※IOS部分対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>fullscreenEnabled</td><td>Fullscreen API 利用可否</td><td>※IOS部分対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>head</td><td>head 要素</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>hidden</td><td>タブが非表示か</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>images</td><td>img コレクション</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>implementation</td><td>DOMImplementation</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>lastElementChild</td><td>最後の子Element</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>lastModified</td><td>最終更新日時</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>links</td><td>リンク要素コレクション</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>location</td><td>Locationオブジェクト</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>pictureInPictureElement</td><td>PiP表示中要素</td><td>※Android非対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>pictureInPictureEnabled</td><td>PiP利用可否</td><td>※Android非対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>plugins</td><td>プラグイン一覧</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>pointerLockElement</td><td>Pointer Lock 中の要素</td><td>※IOS部分対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>prerendering</td><td>Prerender中か</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>readyState</td><td>文書の読み込み状態（loading / interactive / complete）</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>referrer</td><td>遷移元URL</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>scripts</td><td>script コレクション</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>scrollingElement</td><td>スクロール対象要素</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>styleSheets</td><td>CSSStyleSheet一覧</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>timeline</td><td>DocumentTimeline</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>title</td><td>ページタイトル</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>URL</td><td>現在URL</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>visibilityState</td><td>ページの表示状態（visible / hidden）</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>childElementCount</td><td>子Element数</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>children</td><td>子Elementコレクション</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>firstElementChild</td><td>最初の子Element</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>lastElementChild</td><td>最後の子Element</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>activeElement</td><td>Shadow DOM内でフォーカス中の要素</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>adoptedStyleSheets</td><td>適用するConstructable Stylesheetの配列</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>clonable</td><td>シャドウツリーを clone 可能か</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>customElementRegistry</td><td>使用中の CustomElementRegistry</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>delegatesFocus</td><td>Shadow DOM内のフォーカスをホスト要素から内部要素へ委譲するか</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>fullscreenElement</td><td>Fullscreen中の要素</td><td>※IOS部分対応</td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>host</td><td>親ホスト要素</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>innerHTML</td><td>Shadow DOM内HTML</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>mode</td><td>Shadow DOMの公開状態（open / closed）</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>pictureInPictureElement</td><td>PiP中要素</td><td>※Firefox(Android)非対応</td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>pointerLockElement</td><td>Pointer Lock中要素</td><td>※IOS非対応</td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>serializable</td><td>シリアライズ可能か</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>slotAssignment</td><td>slot割当方式</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>styleSheets</td><td>適用中スタイルシート</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaActiveDescendantElement</td><td>現在アクティブな子要素</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaAtomic</td><td>更新時に領域全体を読み上げるか</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaAutoComplete</td><td>ブラウザーの入力補完の動作</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaBrailleLabel</td><td>点字用ラベル</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaBrailleRoleDescription</td><td>点字用ロール説明</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaBusy</td><td>更新中か</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaChecked</td><td>チェック状態</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaColCount</td><td>列数</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaColIndex</td><td>列番号</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaColIndexText</td><td>列番号テキスト</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaColSpan</td><td>列結合数</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaControlsElements</td><td>制御対象要素群</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaCurrent</td><td>現在位置を示す</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaDescribedByElements</td><td>説明要素群</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaDescription</td><td>補足説明</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaDetailsElements</td><td>詳細説明要素群</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaDisabled</td><td>無効状態</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaErrorMessageElements</td><td>エラー表示要素群</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaExpanded</td><td>展開状態</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaFlowToElements</td><td>読み上げ順の遷移先</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaHasPopup</td><td>ポップアップ有無</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaHidden</td><td>非表示扱いか</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaInvalid</td><td>入力が不正か</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaKeyShortcuts</td><td>ショートカットキー</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaLabel</td><td>ラベル</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaLabelledByElements</td><td>ラベル元要素群</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaLevel</td><td>階層レベル</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaLive</td><td>ライブリージョン設定</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaModal</td><td>モーダルか</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaMultiLine</td><td>複数行入力か</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaMultiSelectable</td><td>複数選択可能か</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaOrientation</td><td>縦横方向</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaPlaceholder</td><td>プレースホルダー</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaPosInSet</td><td>集合内位置</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaPressed</td><td>押下状態</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaReadOnly</td><td>読み取り専用</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaRequired</td><td>必須入力か</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaRoleDescription</td><td>ロール説明</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaRowCount</td><td>行数</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaRowIndex</td><td>行番号</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaRowIndexText</td><td>行番号テキスト</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaRowSpan</td><td>行結合数</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaSelected</td><td>選択状態</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaSetSize</td><td>集合サイズ</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaSort</td><td>ソート状態</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaValueMax</td><td>最大値</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaValueMin</td><td>最小値</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaValueNow</td><td>現在値</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaValueText</td><td>文字列表現の値</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>assignedSlot</td><td>割り当てられた slot 要素</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>attributes</td><td>要素が持つ属性のコレクション</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>childElementCount</td><td>子 Element 数</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>children</td><td>子 Element コレクション</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>classList</td><td>class属性を操作するためのDOMTokenList</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>className</td><td>class属性</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>clientHeight</td><td>paddingを含み、border・margin・横スクロールバーを除いた高さ</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>clientLeft</td><td>左ボーダー幅</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>clientTop</td><td>上ボーダー幅</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>clientWidth</td><td>paddingを含み、border・margin・縦スクロールバーを除いた幅</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>currentCSSZoom</td><td>現在のCSSズーム倍率</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>customElementRegistry</td><td>CustomElementRegistry</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>elementTiming</td><td>Element Timing API識別子</td><td>※Firefox、Safari非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>firstElementChild</td><td>最初の子Element</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>id</td><td>id属性</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>innerHTML</td><td>内部HTML</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>lastElementChild</td><td>最後の子Element</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>localName</td><td>名前空間を除くタグ名</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>namespaceURI</td><td>名前空間URI</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>nextElementSibling</td><td>次の兄弟Element</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>outerHTML</td><td>自身を含むHTML</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>part</td><td>Shadow DOM の part 属性</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>prefix</td><td>名前空間プレフィックス</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>previousElementSibling</td><td>前の兄弟Element</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>role</td><td>ARIAロール</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scrollHeight</td><td>スクロール領域全体の高さ（表示領域に収まらない部分も含む）</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scrollLeft</td><td>横スクロール位置</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scrollTop</td><td>縦スクロール位置</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scrollWidth</td><td>スクロール領域全体の幅（表示領域に収まらない部分も含む）</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>shadowRoot</td><td>ShadowRoot</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>slot</td><td>slot名</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>tagName</td><td>タグ名（大文字）</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>accessKey</td><td>要素に割り当てられたアクセスキー</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>attributeStyleMap</td><td>CSS Typed OMでスタイルを扱うための StylePropertyMap</td><td>※Firefox非対応</td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>autocapitalize</td><td>自動大文字変換設定</td><td>※Safari(PC)非対応</td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>autocorrect</td><td>自動修正設定</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>autofocus</td><td>ページ読み込み時に自動フォーカスするか</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>contentEditable</td><td>要素を編集可能にするか</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>dataset</td><td>data-* 属性を操作するための DOMStringMap</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>dir</td><td>文字方向</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>draggable</td><td>ドラッグ可能か</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>editContext</td><td>EditContext API のオブジェクト</td><td>※Firefox、Safari非対応</td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>enterKeyHint</td><td>仮想キーボードの Enter キー表示ヒント</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>hidden</td><td>要素を非表示にするか</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>inert</td><td>要素と子孫要素を操作・フォーカス不可にするか</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>innerText</td><td>レンダリング結果を反映した表示テキスト</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>inputMode</td><td>仮想キーボードの入力モード</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>isContentEditable</td><td>要素が編集可能かどうか</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>lang</td><td>言語コード</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>nonce</td><td>CSP対応用 nonce</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>offsetHeight</td><td>padding・border・水平スクロールバーを含むレイアウト上の高さ</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>offsetLeft</td><td>offsetParent基準のX座標</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>offsetParent</td><td>offsetTop・offsetLeftの座標計算の基準となる要素</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>offsetTop</td><td>offsetParent基準のY座標</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>offsetWidth</td><td>padding・border・垂直スクロールバーを含むレイアウト上の幅</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>outerText</td><td>自身を含む要素全体の表示テキスト</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>popover</td><td>Popover API設定</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>spellcheck</td><td>スペルチェック有効化</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>style</td><td>インラインスタイル</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>tabIndex</td><td>Tabキーによるフォーカス順序</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>title</td><td>ツールチップ文字列</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>translate</td><td>自動翻訳対象か</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>writingSuggestions</td><td>入力候補表示設定</td><td>※Firefox非対応</td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>acceptCharset</td><td>フォーム送信時の文字コード</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center">★</td><td>action</td><td>送信先URL</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>autocomplete</td><td>ブラウザーの入力補完の動作</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center">★</td><td>elements</td><td>フォーム内コントロール一覧</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>encoding</td><td>enctypeの別名</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>enctype</td><td>データのエンコード形式</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>length</td><td>フォームコントロール数</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>method</td><td>HTTPメソッド</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>name</td><td>フォーム名</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>noValidate</td><td>バリデーション無効化</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>rel</td><td>関連性</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>relList</td><td>rel の DOMTokenList</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center">★</td><td>target</td><td>結果表示先</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>accept</td><td>アップロード可能なファイル種別</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>alt</td><td>代替テキスト</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>autocomplete</td><td>ブラウザーの入力補完の動作</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>capture</td><td>カメラ・マイク利用設定</td><td>※PC非対応</td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>checked</td><td>チェック状態</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>defaultChecked</td><td>初期チェック状態</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>defaultValue</td><td>初期値</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>dirName</td><td>文字方向送信用名前</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>disabled</td><td>無効状態</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>files</td><td>選択ファイル一覧</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>formAction</td><td>個別送信先</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>formEnctype</td><td>個別エンコード方式</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>formMethod</td><td>個別HTTPメソッド</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>formNoValidate</td><td>個別バリデーション設定</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>formTarget</td><td>個別ターゲット</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>height</td><td>高さ</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>indeterminate</td><td>チェックボックスの中間状態かどうか</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>labels</td><td>関連label一覧</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>list</td><td>datalist参照</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>max</td><td>最大値</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>maxLength</td><td>最大文字数</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>min</td><td>最小値</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>minLength</td><td>最小文字数</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>multiple</td><td>複数選択可能</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>name</td><td>name属性</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>pattern</td><td>入力パターン</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>placeholder</td><td>プレースホルダー</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>popoverTargetAction</td><td>Popover操作</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>popoverTargetElement</td><td>対象Popover</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>readOnly</td><td>読み取り専用</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>required</td><td>必須入力</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>selectionDirection</td><td>選択方向</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>selectionEnd</td><td>選択終了位置</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>selectionStart</td><td>選択開始位置</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>size</td><td>表示サイズ</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>src</td><td>画像URL</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>step</td><td>増分値</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>type</td><td>input種別</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>validationMessage</td><td>エラーメッセージ</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>validity</td><td>入力値の制約検証結果を保持する ValidityState</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center">★</td><td>value</td><td>現在値</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>valueAsDate</td><td>入力値をDateオブジェクトとして取得</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>valueAsNumber</td><td>入力値を数値として取得</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>webkitdirectory</td><td>フォルダ選択</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>webkitEntries</td><td>選択エントリ</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>width</td><td>幅</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>willValidate</td><td>制約検証の対象となるか</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>command</td><td>コマンド名</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>commandForElement</td><td>対象要素</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center">★</td><td>disabled</td><td>無効状態</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>formAction</td><td>個別送信先</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>formEnctype</td><td>個別エンコード方式</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>formMethod</td><td>個別HTTPメソッド</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>formNoValidate</td><td>個別検証設定</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>formTarget</td><td>個別ターゲット</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>labels</td><td>関連label一覧</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>name</td><td>ボタン名</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>popoverTargetAction</td><td>Popover操作</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>popoverTargetElement</td><td>対象Popover</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center">★</td><td>type</td><td>ボタン種別</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>validationMessage</td><td>エラーメッセージ</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>validity</td><td>入力値の制約検証結果を保持する ValidityState</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center">★</td><td>value</td><td>値</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>willValidate</td><td>制約検証の対象となるか</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>autocomplete</td><td>ブラウザーの入力補完の動作</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center">★</td><td>disabled</td><td>無効状態</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>labels</td><td>関連label一覧</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>length</td><td>option数</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>multiple</td><td>複数選択可否</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>name</td><td>name属性</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>options</td><td>option一覧</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>required</td><td>必須入力</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>selectedIndex</td><td>選択されているoptionのインデックス</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>selectedOptions</td><td>選択されているoption要素のコレクション</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>size</td><td>表示行数</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>type</td><td>select-one/select-multiple</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>validationMessage</td><td>エラーメッセージ</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>validity</td><td>入力値の制約検証結果を保持する ValidityState</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center">★</td><td>value</td><td>選択値</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>willValidate</td><td>制約検証の対象となるか</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>autocomplete</td><td>ブラウザーの入力補完の動作</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>cols</td><td>表示列数</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>defaultValue</td><td>初期値</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>dirName</td><td>文字方向送信用名前</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>disabled</td><td>無効状態</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>labels</td><td>関連label一覧</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>maxLength</td><td>最大文字数</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>minLength</td><td>最小文字数</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>name</td><td>name属性</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>placeholder</td><td>プレースホルダー</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center">★</td><td>readOnly</td><td>読み取り専用</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>required</td><td>必須入力</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>rows</td><td>表示行数</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>selectionDirection</td><td>選択方向</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>selectionEnd</td><td>選択終了位置</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>selectionStart</td><td>選択開始位置</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>textLength</td><td>現在文字数</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>type</td><td>textarea</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>validationMessage</td><td>エラーメッセージ</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>validity</td><td>入力値の制約検証結果を保持する ValidityState</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center">★</td><td>value</td><td>入力値</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>willValidate</td><td>制約検証の対象となるか</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>wrap</td><td>改行送信方式</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>download</td><td>ダウンロード時の保存ファイル名</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>hash</td><td>URLのハッシュ部分</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>host</td><td>ホスト名+ポート番号</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>hostname</td><td>ホスト名</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center">★</td><td>href</td><td>完全なURL</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>hreflang</td><td>リンク先言語</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>origin</td><td>オリジン</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>password</td><td>URL内パスワード</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>pathname</td><td>パス部分</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>ping</td><td>通知先URL</td><td>※Firefox非対応</td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>port</td><td>ポート番号</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>protocol</td><td>プロトコル</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>referrerPolicy</td><td>リファラーポリシー</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>rel</td><td>リンク関係</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>relList</td><td>rel一覧</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>search</td><td>クエリ文字列</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center">★</td><td>target</td><td>遷移先</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>text</td><td>表示テキスト</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>type</td><td>MIMEタイプ</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>username</td><td>URL内ユーザー名</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>alt</td><td>代替テキスト</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>complete</td><td>読み込み完了状態</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>crossOrigin</td><td>CORS設定</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>currentSrc</td><td>読込中の画像URL</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>decoding</td><td>デコード方式</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>fetchPriority</td><td>読み込み優先度</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center">★</td><td>height</td><td>表示高さ</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>isMap</td><td>サーバサイドイメージマップ</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>loading</td><td>遅延読込設定</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>naturalHeight</td><td>画像の本来の高さ</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>naturalWidth</td><td>画像の本来の幅</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>referrerPolicy</td><td>リファラーポリシー</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>sizes</td><td>sizes属性</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center">★</td><td>src</td><td>画像URL</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>srcset</td><td>srcset属性</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>useMap</td><td>使用マップ名</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center">★</td><td>width</td><td>表示幅</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>x</td><td>表示X座標</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>y</td><td>表示Y座標</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>autoplay</td><td>自動再生</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>buffered</td><td>メディアの読み込み済み時間範囲</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>controls</td><td>コントロール表示</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>controlsList</td><td>コントロール設定</td><td>※Firefox、Safari非対応</td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>crossOrigin</td><td>CORS設定</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>currentSrc</td><td>再生中メディアURL</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>currentTime</td><td>メディアの現在の再生位置（秒）</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>defaultMuted</td><td>初期ミュート状態</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>defaultPlaybackRate</td><td>初期再生速度</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>disableRemotePlayback</td><td>リモート再生禁止</td><td>※Firefox非対応</td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>duration</td><td>メディアの長さ（秒）</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>ended</td><td>再生終了済みか</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>error</td><td>メディアエラー</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>loop</td><td>ループ再生</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>mediaKeys</td><td>EMEキー</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>muted</td><td>ミュート状態</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>networkState</td><td>メディアのネットワーク取得状態</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>paused</td><td>一時停止状態</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>playbackRate</td><td>再生速度</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>played</td><td>再生済みの時間範囲</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>preload</td><td>事前読込設定</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>preservesPitch</td><td>音程維持</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>readyState</td><td>読込状態</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>remote</td><td>Remote Playback API</td><td>※Firefox非対応</td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>seekable</td><td>シーク可能な時間範囲</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>seeking</td><td>シーク中か</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>sinkId</td><td>出力デバイスID</td><td>※スマホ(Safari以外)非対応</td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>src</td><td>メディアURL</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>textTracks</td><td>字幕トラック</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>volume</td><td>音量</td><td>※IOS部分対応</td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>disablePictureInPicture</td><td>PiP無効化</td><td>※Firefox非対応</td></tr>
+<tr><td>HTMLVideoElement</td><td class="center">★</td><td>height</td><td>表示高さ</td><td></td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>poster</td><td>ポスター画像URL</td><td></td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>videoHeight</td><td>動画本来の高さ</td><td></td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>videoWidth</td><td>動画本来の幅</td><td></td></tr>
+<tr><td>HTMLVideoElement</td><td class="center">★</td><td>width</td><td>表示幅</td><td></td></tr>
+<tr><td>HTMLDetailsElement</td><td class="center"></td><td>name</td><td>アコーディオンのグループ名</td><td></td></tr>
+<tr><td>HTMLDetailsElement</td><td class="center"></td><td>open</td><td>展開状態か</td><td></td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>closedBy</td><td>閉じた原因</td><td>※Safari部分対応</td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>open</td><td>ダイアログ表示中か</td><td></td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>returnValue</td><td>close()時の戻り値</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>alt</td><td>代替テキスト</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>coords</td><td>座標</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>download</td><td>ダウンロード名</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>hash</td><td>URLハッシュ</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>host</td><td>ホスト名+ポート</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>hostname</td><td>ホスト名</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>href</td><td>URL</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>origin</td><td>オリジン</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>password</td><td>URLパスワード</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>pathname</td><td>パス</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>ping</td><td>通知URL</td><td>※Firefox部分対応</td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>port</td><td>ポート</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>protocol</td><td>プロトコル</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>referrerPolicy</td><td>リファラーポリシー</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>rel</td><td>リンク関係</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>relList</td><td>rel一覧</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>search</td><td>クエリ</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>shape</td><td>領域形状</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>target</td><td>遷移先</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>username</td><td>URLユーザー名</td><td></td></tr>
+<tr><td>HTMLBaseElement</td><td class="center"></td><td>href</td><td>ベースURL</td><td></td></tr>
+<tr><td>HTMLBaseElement</td><td class="center"></td><td>target</td><td>デフォルトターゲット</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center">★</td><td>height</td><td>キャンバス高さ</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center">★</td><td>width</td><td>キャンバス幅</td><td></td></tr>
+<tr><td>HTMLDataElement</td><td class="center"></td><td>value</td><td>機械可読値</td><td></td></tr>
+<tr><td>HTMLDataListElement</td><td class="center"></td><td>options</td><td>option一覧</td><td></td></tr>
+<tr><td>HTMLEmbedElement</td><td class="center"></td><td>height</td><td>表示高さ</td><td></td></tr>
+<tr><td>HTMLEmbedElement</td><td class="center"></td><td>src</td><td>埋め込みURL</td><td></td></tr>
+<tr><td>HTMLEmbedElement</td><td class="center"></td><td>type</td><td>MIMEタイプ</td><td></td></tr>
+<tr><td>HTMLEmbedElement</td><td class="center"></td><td>width</td><td>表示幅</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>disabled</td><td>無効状態</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>elements</td><td>内部フォーム要素一覧</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>name</td><td>名前</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>type</td><td>fieldset</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>validationMessage</td><td>エラーメッセージ</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>validity</td><td>入力値の制約検証結果を保持する ValidityState</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>willValidate</td><td>制約検証の対象となるか</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>allow</td><td>許可機能</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>allowFullscreen</td><td>フルスクリーン許可</td><td>※IOS部分対応</td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>contentDocument</td><td>内部Document</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>contentWindow</td><td>内部Window</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>featurePolicy</td><td>Feature Policy</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center">★</td><td>height</td><td>高さ</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>loading</td><td>読込方式</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>name</td><td>名前</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>referrerPolicy</td><td>リファラーポリシー</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center">★</td><td>sandbox</td><td>sandbox設定</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center">★</td><td>src</td><td>URL</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>srcdoc</td><td>HTML文字列</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center">★</td><td>width</td><td>幅</td><td></td></tr>
+<tr><td>HTMLLIElement</td><td class="center"></td><td>value</td><td>番号付きリストの値</td><td></td></tr>
+<tr><td>HTMLLabelElement</td><td class="center"></td><td>control</td><td>関連フォーム要素</td><td></td></tr>
+<tr><td>HTMLLabelElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLLabelElement</td><td class="center"></td><td>htmlFor</td><td>関連付ける要素の id</td><td></td></tr>
+<tr><td>HTMLLegendElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>as</td><td>リソース種別</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>blocking</td><td>レンダリングブロック設定</td><td>※Firefox部分対応</td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>crossOrigin</td><td>CORS設定</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>disabled</td><td>無効化</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>fetchPriority</td><td>読込優先度</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>href</td><td>URL</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>hreflang</td><td>言語</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>imageSizes</td><td>imageサイズ</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>imageSrcset</td><td>image srcset</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>integrity</td><td>SRIハッシュ</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>media</td><td>対象メディア</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>referrerPolicy</td><td>リファラーポリシー</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>rel</td><td>リンク関係</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>relList</td><td>rel一覧</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>sheet</td><td>CSSStyleSheet</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>sizes</td><td>サイズ情報</td><td></td></tr>
+<tr><td>HTMLLinkElement</td><td class="center"></td><td>type</td><td>MIMEタイプ</td><td></td></tr>
+<tr><td>HTMLMapElement</td><td class="center"></td><td>areas</td><td>area一覧</td><td></td></tr>
+<tr><td>HTMLMapElement</td><td class="center"></td><td>name</td><td>マップ名</td><td></td></tr>
+<tr><td>HTMLMetaElement</td><td class="center"></td><td>content</td><td>内容</td><td></td></tr>
+<tr><td>HTMLMetaElement</td><td class="center"></td><td>httpEquiv</td><td>HTTPヘッダー相当</td><td></td></tr>
+<tr><td>HTMLMetaElement</td><td class="center"></td><td>media</td><td>対象メディア</td><td></td></tr>
+<tr><td>HTMLMetaElement</td><td class="center"></td><td>name</td><td>名前</td><td></td></tr>
+<tr><td>HTMLMeterElement</td><td class="center"></td><td>high</td><td>高値境界</td><td></td></tr>
+<tr><td>HTMLMeterElement</td><td class="center"></td><td>labels</td><td>関連label</td><td></td></tr>
+<tr><td>HTMLMeterElement</td><td class="center"></td><td>low</td><td>低値境界</td><td></td></tr>
+<tr><td>HTMLMeterElement</td><td class="center"></td><td>max</td><td>最大値</td><td></td></tr>
+<tr><td>HTMLMeterElement</td><td class="center"></td><td>min</td><td>最小値</td><td></td></tr>
+<tr><td>HTMLMeterElement</td><td class="center"></td><td>optimum</td><td>最適値</td><td></td></tr>
+<tr><td>HTMLMeterElement</td><td class="center"></td><td>value</td><td>現在値</td><td></td></tr>
+<tr><td>HTMLModElement</td><td class="center"></td><td>cite</td><td>根拠URL</td><td></td></tr>
+<tr><td>HTMLModElement</td><td class="center"></td><td>dateTime</td><td>日時</td><td></td></tr>
+<tr><td>HTMLOListElement</td><td class="center"></td><td>reversed</td><td>逆順表示</td><td></td></tr>
+<tr><td>HTMLOListElement</td><td class="center"></td><td>start</td><td>開始番号</td><td></td></tr>
+<tr><td>HTMLOListElement</td><td class="center"></td><td>type</td><td>番号形式</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>contentDocument</td><td>内部Document</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>contentWindow</td><td>内部Window</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>data</td><td>データURL</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>height</td><td>高さ</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>name</td><td>名前</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>type</td><td>MIMEタイプ</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>validationMessage</td><td>エラーメッセージ</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>validity</td><td>入力値の制約検証結果を保持する ValidityState</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>width</td><td>幅</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>willValidate</td><td>制約検証の対象となるか</td><td></td></tr>
+<tr><td>HTMLOptGroupElement</td><td class="center"></td><td>disabled</td><td>グループ無効状態</td><td>※IOS部分対応</td></tr>
+<tr><td>HTMLOptGroupElement</td><td class="center"></td><td>label</td><td>グループラベル</td><td></td></tr>
+<tr><td>HTMLOptionElement</td><td class="center"></td><td>defaultSelected</td><td>初期選択状態</td><td></td></tr>
+<tr><td>HTMLOptionElement</td><td class="center"></td><td>disabled</td><td>無効状態</td><td></td></tr>
+<tr><td>HTMLOptionElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLOptionElement</td><td class="center"></td><td>index</td><td>select内インデックス</td><td></td></tr>
+<tr><td>HTMLOptionElement</td><td class="center"></td><td>label</td><td>表示ラベル</td><td></td></tr>
+<tr><td>HTMLOptionElement</td><td class="center"></td><td>selected</td><td>現在選択状態</td><td></td></tr>
+<tr><td>HTMLOptionElement</td><td class="center"></td><td>text</td><td>表示文字列</td><td></td></tr>
+<tr><td>HTMLOptionElement</td><td class="center"></td><td>value</td><td>値</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>defaultValue</td><td>初期値</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>form</td><td>所属するフォーム要素</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>htmlFor</td><td>関連要素ID一覧</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>labels</td><td>関連label一覧</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>name</td><td>名前</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>type</td><td>output</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>validationMessage</td><td>エラーメッセージ</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>validity</td><td>入力値の制約検証結果を保持する ValidityState</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>value</td><td>現在値</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>willValidate</td><td>制約検証の対象となるか</td><td></td></tr>
+<tr><td>HTMLProgressElement</td><td class="center"></td><td>labels</td><td>関連label一覧</td><td></td></tr>
+<tr><td>HTMLProgressElement</td><td class="center"></td><td>max</td><td>最大値</td><td></td></tr>
+<tr><td>HTMLProgressElement</td><td class="center"></td><td>position</td><td>進捗率</td><td></td></tr>
+<tr><td>HTMLProgressElement</td><td class="center"></td><td>value</td><td>現在値</td><td></td></tr>
+<tr><td>HTMLQuoteElement</td><td class="center"></td><td>cite</td><td>引用元URL</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>async</td><td>非同期読み込み</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>blocking</td><td>レンダリングブロック設定</td><td>※Firefox部分対応</td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>crossOrigin</td><td>CORS設定</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>defer</td><td>HTML解析後に実行</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>fetchPriority</td><td>読み込み優先度</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>innerText</td><td>スクリプト内容</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>integrity</td><td>SRIハッシュ</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>noModule</td><td>module非対応ブラウザ向け</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>referrerPolicy</td><td>リファラーポリシー</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>src</td><td>スクリプトURL</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>text</td><td>スクリプト内容</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>textContent</td><td>スクリプト内容</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>type</td><td>MIMEタイプ</td><td></td></tr>
+<tr><td>HTMLSourceElement</td><td class="center"></td><td>height</td><td>高さ</td><td></td></tr>
+<tr><td>HTMLSourceElement</td><td class="center"></td><td>media</td><td>メディア条件</td><td></td></tr>
+<tr><td>HTMLSourceElement</td><td class="center"></td><td>sizes</td><td>サイズ情報</td><td></td></tr>
+<tr><td>HTMLSourceElement</td><td class="center"></td><td>src</td><td>ソースURL</td><td></td></tr>
+<tr><td>HTMLSourceElement</td><td class="center"></td><td>srcset</td><td>srcset一覧</td><td></td></tr>
+<tr><td>HTMLSourceElement</td><td class="center"></td><td>type</td><td>MIMEタイプ</td><td></td></tr>
+<tr><td>HTMLSourceElement</td><td class="center"></td><td>width</td><td>幅</td><td></td></tr>
+<tr><td>HTMLSlotElement</td><td class="center"></td><td>name</td><td>スロット名</td><td></td></tr>
+<tr><td>HTMLStyleElement</td><td class="center"></td><td>blocking</td><td>レンダリングブロック設定</td><td>※Firefox部分対応</td></tr>
+<tr><td>HTMLStyleElement</td><td class="center"></td><td>disabled</td><td>無効状態</td><td></td></tr>
+<tr><td>HTMLStyleElement</td><td class="center"></td><td>media</td><td>対象メディア</td><td></td></tr>
+<tr><td>HTMLStyleElement</td><td class="center"></td><td>sheet</td><td>CSSStyleSheet</td><td></td></tr>
+<tr><td>HTMLTableCellElement</td><td class="center"></td><td>abbr</td><td>見出しの略称</td><td></td></tr>
+<tr><td>HTMLTableCellElement</td><td class="center"></td><td>cellIndex</td><td>セル番号</td><td></td></tr>
+<tr><td>HTMLTableCellElement</td><td class="center">★</td><td>colSpan</td><td>列結合数</td><td></td></tr>
+<tr><td>HTMLTableCellElement</td><td class="center"></td><td>headers</td><td>関連ヘッダーID</td><td></td></tr>
+<tr><td>HTMLTableCellElement</td><td class="center">★</td><td>rowSpan</td><td>行結合数</td><td></td></tr>
+<tr><td>HTMLTableCellElement</td><td class="center"></td><td>scope</td><td>適用範囲</td><td></td></tr>
+<tr><td>HTMLTableColElement</td><td class="center"></td><td>span</td><td>対象列数</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>caption</td><td>caption要素</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>rows</td><td>全行コレクション</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>tBodies</td><td>tbody一覧</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>tFoot</td><td>tfoot要素</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>tHead</td><td>thead要素</td><td></td></tr>
+<tr><td>HTMLTableRowElement</td><td class="center"></td><td>cells</td><td>セル一覧</td><td></td></tr>
+<tr><td>HTMLTableRowElement</td><td class="center"></td><td>rowIndex</td><td>テーブル内行番号</td><td></td></tr>
+<tr><td>HTMLTableRowElement</td><td class="center"></td><td>sectionRowIndex</td><td>セクション内行番号</td><td></td></tr>
+<tr><td>HTMLTableSectionElement</td><td class="center"></td><td>rows</td><td>行一覧</td><td></td></tr>
+<tr><td>HTMLTemplateElement</td><td class="center"></td><td>content</td><td>DocumentFragment</td><td></td></tr>
+<tr><td>HTMLTemplateElement</td><td class="center"></td><td>shadowRootClonable</td><td>ShadowRoot複製可否</td><td></td></tr>
+<tr><td>HTMLTemplateElement</td><td class="center"></td><td>shadowRootCustomElementRegistry</td><td>CustomElementRegistry</td><td></td></tr>
+<tr><td>HTMLTemplateElement</td><td class="center"></td><td>shadowRootDelegatesFocus</td><td>focus委譲</td><td></td></tr>
+<tr><td>HTMLTemplateElement</td><td class="center"></td><td>shadowRootMode</td><td>open / closed</td><td></td></tr>
+<tr><td>HTMLTemplateElement</td><td class="center"></td><td>shadowRootSerializable</td><td>シリアライズ可否</td><td></td></tr>
+<tr><td>HTMLTemplateElement</td><td class="center"></td><td>shadowRootSlotAssignment</td><td>slot割り当て方式</td><td></td></tr>
+<tr><td>HTMLTimeElement</td><td class="center"></td><td>dateTime</td><td>機械可読日時</td><td></td></tr>
+<tr><td>HTMLTitleElement</td><td class="center"></td><td>text</td><td>タイトル文字列</td><td></td></tr>
+<tr><td>HTMLTrackElement</td><td class="center"></td><td>default</td><td>デフォルトトラック</td><td></td></tr>
+<tr><td>HTMLTrackElement</td><td class="center"></td><td>kind</td><td>トラック種別</td><td></td></tr>
+<tr><td>HTMLTrackElement</td><td class="center"></td><td>label</td><td>表示名</td><td></td></tr>
+<tr><td>HTMLTrackElement</td><td class="center"></td><td>readyState</td><td>読込状態</td><td></td></tr>
+<tr><td>HTMLTrackElement</td><td class="center"></td><td>src</td><td>トラックURL</td><td></td></tr>
+<tr><td>HTMLTrackElement</td><td class="center"></td><td>srclang</td><td>言語コード</td><td></td></tr>
+<tr><td>HTMLTrackElement</td><td class="center"></td><td>track</td><td>TextTrackオブジェクト</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>attributeStyleMap</td><td>CSS Typed OM のスタイルマップ</td><td>※Firefox部分対応</td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>autofocus</td><td>ページ読み込み時に自動フォーカスするか</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>dataset</td><td>data-* 属性</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>nonce</td><td>CSP用 nonce</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>ownerSVGElement</td><td>親SVG要素</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>style</td><td>インラインスタイル</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>tabIndex</td><td>Tabキーによるフォーカス順序</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>viewportElement</td><td>ビューポート要素</td><td></td></tr>
+<tr><td>MathMLElement</td><td class="center"></td><td>attributeStyleMap</td><td>CSS Typed OM</td><td>※Firefox部分対応</td></tr>
+<tr><td>MathMLElement</td><td class="center"></td><td>autofocus</td><td>ページ読み込み時に自動フォーカスするか</td><td></td></tr>
+<tr><td>MathMLElement</td><td class="center"></td><td>dataset</td><td>data-* 属性</td><td></td></tr>
+<tr><td>MathMLElement</td><td class="center"></td><td>nonce</td><td>CSP用 nonce</td><td></td></tr>
+<tr><td>MathMLElement</td><td class="center"></td><td>style</td><td>インラインスタイル</td><td></td></tr>
+<tr><td>MathMLElement</td><td class="center"></td><td>tabIndex</td><td>Tabキーによるフォーカス順序</td><td></td></tr>
+<tr><td>AbortSignal</td><td class="center"></td><td>aborted</td><td>中断済みか</td><td></td></tr>
+<tr><td>AbortSignal</td><td class="center"></td><td>reason</td><td>中断理由</td><td></td></tr>
+<tr><td>MediaQueryList</td><td class="center"></td><td>matches</td><td>条件に一致しているか</td><td></td></tr>
+<tr><td>MediaQueryList</td><td class="center"></td><td>media</td><td>メディアクエリ文字列</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>error</td><td>発生したエラー</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>readyState</td><td>読込状態</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>result</td><td>読込結果</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>binaryType</td><td>バイナリ形式</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>bufferedAmount</td><td>送信待機中バイト数</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>extensions</td><td>使用中拡張</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>protocol</td><td>使用中サブプロトコル</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>readyState</td><td>接続状態</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>url</td><td>接続URL</td><td></td></tr>
+<tr><td>EventSource</td><td class="center"></td><td>readyState</td><td>接続状態</td><td></td></tr>
+<tr><td>EventSource</td><td class="center"></td><td>url</td><td>接続URL</td><td></td></tr>
+<tr><td>EventSource</td><td class="center"></td><td>withCredentials</td><td>Cookie送信有無</td><td></td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+function set_filter_items(fl, table, col_no){
+    if(!fl) return;
+    if(!table) return;
+
+    const tbody = table.querySelector("tbody");
+    const trs = tbody.querySelectorAll("tr");
+    const set = new Set();
+
+    trs.forEach(tr => {
+        const tds = tr.querySelectorAll("td");
+        set.add(tds[col_no].textContent);
+    })
+
+    const flist = fl.querySelector(".f_list");
+
+    for (const val of set) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = val;
+        const span = document.createElement("span");
+        span.innerHTML = val;   
+        
+        label.appendChild(input);
+        label.appendChild(span);
+        flist.appendChild(label);
+    }
+}
+
+const fl1 = document.querySelector("#fl1");
+
+const table = document.querySelector(".table_block")?.querySelector("table");
+
+set_filter_items(fl1, table, 0);
+
+</script>
+</body>
+</html>

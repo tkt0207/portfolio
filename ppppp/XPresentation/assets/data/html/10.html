@@ -1,0 +1,82 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .code_view{
+            .v{
+                padding: 40px;
+                position: relative;
+
+                label{
+                    user-select: none;
+                    cursor: pointer;
+                    background-color: var(--color-js);
+                    color: white;
+                    padding: 4px 8px;
+                    border-radius: 6px;
+                }
+                
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">&lt;label&gt;</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">label</span>はフォーム部品のラベルを表す要素です。
+                <br>
+                入力欄などのフォーム部品と関連付けることができます。
+                <br>
+                ラベルをクリックした際に、関連付けられたフォーム部品へ操作を行えます。
+                <br>
+                関連付けの方法は2つあり、<span class="key">for</span>属性でフォーム部品のidを指定する方法と、フォーム部品を&lt;label&gt;内に配置する方法があります。
+            </div>
+
+            
+            <div class="code_view">
+                <div class="ex_pre pre_html">
+<pre>
+&lt;!-- forで指定 --&gt;
+&lt;label for="chk"&gt;forで指定&lt;/label&gt;
+&lt;input type="checkbox" id="chk"/&gt;
+
+&lt;!-- labelに配置 --&gt;
+&lt;label&gt;
+    labelに配置
+    &lt;input type="checkbox"/&gt;
+&lt;/label&gt;</pre>
+                </div>
+
+                <div class="v">
+                    <!-- forで指定 -->
+                    <label for="chk">forで指定</label>
+                    <input type="checkbox" id="chk"/>
+
+                    <!-- labelに内包 -->
+                    <label>
+                        labelに内包
+                        <input type="checkbox"/>
+                    </label>
+                </div>
+            </div>
+
+                  
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

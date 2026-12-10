@@ -1,0 +1,64 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】テンプレートリテラル</div>
+        <div class="view">
+            <div class="card">
+                テンプレートリテラルは、文字列を扱うための構文です。
+                <br>
+                <span class="key">バッククォート(`)</span>で文字列を囲むことで、変数や式を埋め込んだり、複数行の文字列を記述したりできます。
+                <br>
+                変数や式を埋め込む場合は<span class="key">${}</span>を使用します。文字列の連結が不要になるため、コードを分かりやすく記述できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 変数の埋め込み */
+const name = "山田";
+
+console.log(`こんにちは、${name}さん`);
+/*o こんにちは、山田さん */
+
+
+/*l 式の埋め込み */
+console.log(`2+5の答えは${2 + 5}です`);
+/*o 2+5の答えは7です */
+
+/*l 関数の埋め込み */
+function getName() {
+    return "山田";
+}
+
+console.log(`名前は${getName()}です。`);
+/*o 名前は山田です。 */
+
+/*l 複数行の文字列 */
+const html = `
+&lt;div&gt;
+    &lt;p&gt;${name}&lt;/p&gt;
+&lt;/div&gt;
+`;</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

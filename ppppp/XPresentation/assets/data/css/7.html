@@ -1,0 +1,460 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】関連プロパティ</div>
+        <div class="view">
+            <div class="card">
+                関連プロパティは、対象のプロパティと同じ機能領域を扱うプロパティ群のことです。
+                <br>
+                複数の関連するプロパティを1つのプロパティでまとめて指定できる<span class="key">ショートハンド</span>、一部の値や方向を個別に指定する<span class="key">ロングハンド</span>などがあります。
+                <br>
+                例えば<span class="key">border</span>プロパティは、<span class="key">border-width</span>・<span class="key">border-style</span>・<span class="key">border-color</span>のショートハンドです。
+                <br>
+                <span class="key">padding</span>でいうと、上下方向を指定する<span class="key">padding-block</span>、左右方向を指定する<span class="key">padding-inline</span>、個別の辺を指定する<span class="key">padding-top</span>や<span class="key">padding-left</span>などの関連プロパティがあります。
+            </div>
+
+            <div class="inline-scroll">
+                <!-- padding -->
+                <div class="in_item">
+                    <div class="head">padding</div>
+                    <div class="in_list">
+                        <div>padding-inline</div>
+                        <div>インライン方向</div>
+                        <div>padding-inline-start</div>
+                        <div>インライン方向の開始側</div>
+                        <div>padding-inline-end</div>
+                        <div>インライン方向の終了側</div>
+                        <div>padding-block</div>
+                        <div>ブロック方向</div>
+                        <div>padding-block-start</div>
+                        <div>ブロック方向の開始側</div>
+                        <div>padding-block-end</div>
+                        <div>ブロック方向の終了側</div>
+                        <div>padding-top</div>
+                        <div>上側</div>
+                        <div>padding-bottom</div>
+                        <div>下側</div>
+                        <div>padding-left</div>
+                        <div>左側</div>
+                        <div>padding-right</div>
+                        <div>右側</div>
+                    </div>
+                </div>
+
+                <!-- margin -->
+                <div class="in_item">
+                    <div class="head">margin</div>
+                    <div class="in_list">
+                        <div>margin-inline</div>
+                        <div>インライン方向</div>
+                        <div>margin-inline-start</div>
+                        <div>インライン方向の開始側</div>
+                        <div>margin-inline-end</div>
+                        <div>インライン方向の終了側</div>
+                        <div>margin-block</div>
+                        <div>ブロック方向</div>
+                        <div>margin-block-start</div>
+                        <div>ブロック方向の開始側</div>
+                        <div>margin-block-end</div>
+                        <div>ブロック方向の終了側</div>
+                        <div>margin-top</div>
+                        <div>上側</div>
+                        <div>margin-bottom</div>
+                        <div>下側</div>
+                        <div>margin-left</div>
+                        <div>左側</div>
+                        <div>margin-right</div>
+                        <div>右側</div>
+                    </div>
+                </div>
+
+                <!-- border -->
+                <div class="in_item">
+                    <div class="head">border</div>
+                    <div class="in_list">
+                        <div>border-width</div>
+                        <div>幅</div>
+                        <div>border-style</div>
+                        <div>種類</div>
+                        <div>border-color</div>
+                        <div>色</div>
+                        <div>border-inline</div>
+                        <div>インライン方向</div>
+                        <div>border-inline-width</div>
+                        <div>インライン方向の幅</div>
+                        <div>border-inline-style</div>
+                        <div>インライン方向の種類</div>
+                        <div>border-inline-color</div>
+                        <div>インライン方向の色</div>
+                        <div>border-inline-start</div>
+                        <div>インライン方向の開始側</div>
+                        <div>border-inline-start-width</div>
+                        <div>インライン方向の開始側の幅</div>
+                        <div>border-inline-start-style</div>
+                        <div>インライン方向の開始側の種類</div>
+                        <div>border-inline-start-color</div>
+                        <div>インライン方向の開始側の色</div>
+
+                        <div>border-inline-end</div>
+                        <div>インライン方向の終了側</div>
+                        <div>border-inline-end-width</div>
+                        <div>インライン方向の終了側の幅</div>
+                        <div>border-inline-end-style</div>
+                        <div>インライン方向の終了側の種類</div>
+                        <div>border-inline-end-color</div>
+                        <div>インライン方向の終了側の色</div>
+
+                        <div>border-block</div>
+                        <div>ブロック方向</div>
+                        <div>border-block-width</div>
+                        <div>ブロック方向の幅</div>
+                        <div>border-block-style</div>
+                        <div>ブロック方向の種類</div>
+                        <div>border-block-color</div>
+                        <div>ブロック方向の色</div>
+
+                        <div>border-block-start</div>
+                        <div>ブロック方向の開始側</div>
+                        <div>border-block-start-width</div>
+                        <div>ブロック方向の開始側の幅</div>
+                        <div>border-block-start-style</div>
+                        <div>ブロック方向の開始側の種類</div>
+                        <div>border-block-start-color</div>
+                        <div>ブロック方向の開始側の色</div>
+
+                        <div>border-block-end</div>
+                        <div>ブロック方向の終了側</div>
+                        <div>border-block-end-width</div>
+                        <div>ブロック方向の終了側の幅</div>
+                        <div>border-block-end-style</div>
+                        <div>ブロック方向の終了側の種類</div>
+                        <div>border-block-end-color</div>
+                        <div>ブロック方向の終了側の色</div>
+
+                        <div>border-top</div>
+                        <div>上側</div>
+                        <div>border-top-width</div>
+                        <div>上側の幅</div>
+                        <div>border-top-style</div>
+                        <div>上側の種類</div>
+                        <div>border-top-color</div>
+                        <div>上側の色</div>
+
+                        <div>border-right</div>
+                        <div>右側</div>
+                        <div>border-right-width</div>
+                        <div>右側の幅</div>
+                        <div>border-right-style</div>
+                        <div>右側の種類</div>
+                        <div>border-right-color</div>
+                        <div>右側の色</div>
+
+                        <div>border-bottom</div>
+                        <div>下側</div>
+                        <div>border-bottom-width</div>
+                        <div>下側の幅</div>
+                        <div>border-bottom-style</div>
+                        <div>下側の種類</div>
+                        <div>border-bottom-color</div>
+                        <div>下側の色</div>
+
+                        <div>border-left</div>
+                        <div>左側</div>
+                        <div>border-left-width</div>
+                        <div>左側の幅</div>
+                        <div>border-left-style</div>
+                        <div>左側の種類</div>
+                        <div>border-left-color</div>
+                        <div>左側の色</div>
+                    </div>
+                </div>
+
+                <!-- outline -->
+                <div class="in_item">
+                    <div class="head">outline</div>
+                    <div class="in_list">
+                        <div>outline-width</div>
+                        <div>幅</div>
+                        <div>outline-style</div>
+                        <div>種類</div>
+                        <div>outline-color</div>
+                        <div>色</div>
+                        <div>outline-offset</div>
+                        <div>オフセット</div>
+                    </div>
+                </div>
+
+                <!-- border-radius -->
+                <div class="in_item">
+                    <div class="head">border-radius</div>
+                    <div class="in_list">
+                        <div>border-top-left-radius</div>
+                        <div>左上の角丸</div>
+                        <div>border-top-right-radius</div>
+                        <div>右上の角丸</div>
+                        <div>border-bottom-right-radius</div>
+                        <div>右下の角丸</div>
+                        <div>border-bottom-left-radius</div>
+                        <div>左下の角丸</div>
+                        <div>border-start-start-radius</div>
+                        <div>インライン方向の開始側 && ブロック方向の開始側の角丸</div>
+                        <div>border-start-end-radius</div>
+                        <div>インライン方向の終了側 && ブロック方向の開始側の角丸</div>
+                        <div>border-end-start-radius</div>
+                        <div>インライン方向の開始側 && ブロック方向の終了側の角丸</div>
+                        <div>border-end-end-radius</div>
+                        <div>インライン方向の終了側 && ブロック方向の終了側の角丸</div>
+                    </div>
+                </div>
+
+                <!-- background -->
+                <div class="in_item">
+                    <div class="head">background</div>
+                    <div class="in_list">
+                        <div>background-color</div>
+                        <div>背景色</div>
+                        <div>background-image</div>
+                        <div>背景画像</div>
+                        <div>background-position</div>
+                        <div>背景画像の位置</div>
+                        <div>background-size</div>
+                        <div>背景画像のサイズ</div>
+                        <div>background-repeat</div>
+                        <div>背景画像の繰り返し方法</div>
+                        <div>background-attachment</div>
+                        <div>背景画像のスクロール方法</div>
+                        <div>background-origin</div>
+                        <div>背景画像の配置基準</div>
+                        <div>background-clip</div>
+                        <div>背景の描画範囲</div>
+                        <div>background-blend-mode</div>
+                        <div>背景レイヤーの合成方法</div>
+                    </div>
+                </div>
+
+                <!-- font -->
+                <div class="in_item">
+                    <div class="head">font</div>
+                    <div class="in_list">
+                        <div>font-family</div>
+                        <div>フォントファミリー</div>
+                        <div>font-size</div>
+                        <div>フォントサイズ</div>
+                        <div>font-style</div>
+                        <div>フォントスタイル</div>
+                        <div>font-weight</div>
+                        <div>フォントの太さ</div>
+                        <div>font-stretch</div>
+                        <div>フォントの幅</div>
+                        <div>font-variant</div>
+                        <div>異体字設定</div>
+                        <div>font-size-adjust</div>
+                        <div>フォントサイズの補正</div>
+                        <div>font-kerning</div>
+                        <div>文字間隔の自動調整</div>
+                        <div>font-feature-settings</div>
+                        <div>OpenType機能設定</div>
+                        <div>font-language-override</div>
+                        <div>言語別グリフ設定</div>
+                        <div>font-optical-sizing</div>
+                        <div>光学サイズ調整</div>
+                        <div>font-palette</div>
+                        <div>カラーフォントのパレット</div>
+                        <div>font-synthesis</div>
+                        <div>合成フォント設定</div>
+                        <div>font-synthesis-weight</div>
+                        <div>合成ウェイト設定</div>
+                        <div>font-synthesis-style</div>
+                        <div>合成スタイル設定</div>
+                        <div>font-synthesis-small-caps</div>
+                        <div>合成スモールキャップ設定</div>
+                        <div>font-variant-alternates</div>
+                        <div>代替字形設定</div>
+                        <div>font-variant-caps</div>
+                        <div>大文字表記設定</div>
+                        <div>font-variant-east-asian</div>
+                        <div>東アジア文字設定</div>
+                        <div>font-variant-emoji</div>
+                        <div>絵文字表示設定</div>
+                        <div>font-variant-ligatures</div>
+                        <div>合字設定</div>
+                        <div>font-variant-numeric</div>
+                        <div>数字表記設定</div>
+                        <div>font-variant-position</div>
+                        <div>上付き・下付き文字設定</div>
+                        <div>font-variation-settings</div>
+                        <div>可変フォント設定</div>
+                    </div>
+                </div>
+
+                <!-- mask -->
+                <div class="in_item">
+                    <div class="head">mask</div>
+                    <div class="in_list">
+                        <div>mask-image</div>
+                        <div>マスク画像</div>
+                        <div>mask-position</div>
+                        <div>マスク画像の位置</div>
+                        <div>mask-size</div>
+                        <div>マスク画像のサイズ</div>
+                        <div>mask-repeat</div>
+                        <div>マスク画像の繰り返し方法</div>
+                        <div>mask-origin</div>
+                        <div>マスク画像の配置基準</div>
+                        <div>mask-clip</div>
+                        <div>マスクの適用範囲</div>
+                        <div>mask-mode</div>
+                        <div>マスクモード</div>
+                        <div>mask-composite</div>
+                        <div>マスクレイヤーの合成方法</div>
+                        <div>mask-type</div>
+                        <div>マスクタイプ</div>
+                    </div>
+                </div>
+
+                <!-- animation -->
+                <div class="in_item">
+                    <div class="head">animation</div>
+                    <div class="in_list">
+                        <div>animation-name</div>
+                        <div>アニメーション名</div>
+                        <div>animation-duration</div>
+                        <div>アニメーション時間</div>
+                        <div>animation-timing-function</div>
+                        <div>アニメーションの進行速度</div>
+                        <div>animation-delay</div>
+                        <div>アニメーションの開始遅延時間</div>
+                        <div>animation-iteration-count</div>
+                        <div>アニメーションの繰り返し回数</div>
+                        <div>animation-direction</div>
+                        <div>アニメーションの再生方向</div>
+                        <div>animation-fill-mode</div>
+                        <div>アニメーション適用前後の状態</div>
+                        <div>animation-play-state</div>
+                        <div>アニメーションの再生状態</div>
+                        <div>animation-composition</div>
+                        <div>アニメーションの合成方法</div>
+                        <div>animation-timeline</div>
+                        <div>アニメーションのタイムライン</div>
+                        <div>animation-range</div>
+                        <div>アニメーション範囲</div>
+                        <div>animation-range-start</div>
+                        <div>アニメーション範囲の開始位置</div>
+                        <div>animation-range-end</div>
+                        <div>アニメーション範囲の終了位置</div>
+                    </div>
+                </div>
+
+                <!-- transition -->
+                <div class="in_item">
+                    <div class="head">transition</div>
+                    <div class="in_list">
+                        <div>transition-property</div>
+                        <div>対象のプロパティ</div>
+                        <div>transition-duration</div>
+                        <div>変形時間</div>
+                        <div>transition-timing-function</div>
+                        <div>変形の進行速度</div>
+                        <div>transition-delay</div>
+                        <div>変形の開始遅延時間</div>
+                        <div>transition-behavior</div>
+                        <div>離散値を対象にするか</div>
+                    </div>
+                </div>
+
+                <!-- overflow -->
+                <div class="in_item">
+                    <div class="head">overflow</div>
+                    <div class="in_list">
+                        <div>overflow-x</div>
+                        <div>水平方向のオーバーフロー</div>
+                        <div>overflow-y</div>
+                        <div>垂直方向のオーバーフロー</div>
+                        <div>overflow-inline</div>
+                        <div>インライン方向のオーバーフロー</div>
+                        <div>overflow-block</div>
+                        <div>ブロック方向のオーバーフロー</div>
+                        <div>overflow-anchor</div>
+                        <div>スクロール位置の自動調整方法</div>
+                        <div>overflow-clip-margin</div>
+                        <div>クリップ領域の余白</div>
+                    </div>
+                </div>
+
+                <!-- flex -->
+                <div class="in_item">
+                    <div class="head">flex</div>
+                    <div class="in_list">
+                        <div>flex-grow</div>
+                        <div>スペースがある場合の伸びる割合</div>
+                        <div>flex-shrink</div>
+                        <div>スペースがない場合の縮む割合</div>
+                        <div>flex-basis</div>
+                        <div>要素の初期サイズ</div>
+                    </div>
+                </div>
+
+                <!-- place-content -->
+                <div class="in_item">
+                    <div class="head">place-content</div>
+                    <div class="in_list">
+                        <div>justify-content</div>
+                        <div>コンテナ全体の横方向の配置</div>
+                        <div>align-content</div>
+                        <div>コンテナ全体の縦横方向の配置</div>
+                    </div>
+                </div>
+
+                <!-- place-items -->
+                <div class="in_item">
+                    <div class="head">place-items</div>
+                    <div class="in_list">
+                        <div>justify-items</div>
+                        <div>要素の横方向の配置</div>
+                        <div>align-items</div>
+                        <div>要素の縦横方向の配置</div>
+                    </div>
+                </div>
+
+                <!-- place-self -->
+                <div class="in_item">
+                    <div class="head">place-self</div>
+                    <div class="in_list">
+                        <div>justify-self</div>
+                        <div>個別の横方向の配置</div>
+                        <div>align-self</div>
+                        <div>個別の縦横方向の配置</div>
+                    </div>
+                </div>
+
+                <!-- text-decoration -->
+                <div class="in_item">
+                    <div class="head">text-decoration</div>
+                    <div class="in_list">
+                        <div>text-decoration-line</div>
+                        <div>装飾の種類</div>
+                        <div>text-decoration-style</div>
+                        <div>線の種類</div>
+                        <div>text-decoration-color</div>
+                        <div>線の色</div>
+                        <div>text-decoration-thickness</div>
+                        <div>線の太さ</div>
+                    </div>
+                </div>
+
+
+            </div>
+            
+            
+            
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .code_view{
+            .v{
+                padding: 20px;
+                .box{
+                    position: relative;
+                    width: 180px;
+                    aspect-ratio: 1/1;
+
+                    > div{
+                        position: absolute;
+                        width: 30px;
+                        aspect-ratio: 1/1;
+                        border-radius: 50%;
+
+                        --num: sibling-count(); /* 兄弟要素の数 */
+                        --no: sibling-index();  /* 兄弟の何番目か */
+                        --size: calc(50% - 20px);
+                        --offset: 180deg;
+                        top: calc( cos( var(--no) * 360 / var(--num) * -1deg + var(--offset)) * var(--size) + 50%);
+                        left: calc( sin( var(--no) * 360 / var(--num) * -1deg + var(--offset)) * var(--size) + 50%);
+                        translate: -50% -50%;
+
+                        background-color: orange;
+                        filter: hue-rotate( calc(var(--no) / var(--num) * 360deg));
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】calc()とsibling</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">calc()</span>,<span class="key">sibling-count()</span>,<span class="key">sibling-index()</span>を組み合わせることで、要素を円形に並べたり、色相の変更が簡単にできます。
+                <br>
+                特に calc() は、サイズや位置の計算を柔軟に行えるため、レイアウトの調整などで頻繁に利用されます。
+            </div>
+
+            <div class="code_view">
+                <div class="ex_pre pre_css">
+<pre>
+.box{
+    position: relative;
+    width: 180px;
+    aspect-ratio: 1/1;
+
+    > div{
+        position: absolute;
+        width: 30px;
+        aspect-ratio: 1/1;
+        border-radius: 50%;
+
+        --num: sibling-count(); /* 兄弟要素の数 */
+        --no: sibling-index();  /* 兄弟の何番目か */
+        --size: calc(50% - 20px);
+        --offset: 180deg;
+
+        /* 円形に配置 */
+        top: calc( cos( var(--no) * 360 / var(--num) * -1deg + var(--offset)) * var(--size) + 50%);
+        left: calc( sin( var(--no) * 360 / var(--num) * -1deg + var(--offset)) * var(--size) + 50%);
+        translate: -50% -50%;
+
+        /* 色相回転 */
+        background-color: orange;
+        filter: hue-rotate( calc(var(--no) / var(--num) * 360deg));
+    }
+}</pre>
+                </div>
+                <div class="v">
+                    <div class="box">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

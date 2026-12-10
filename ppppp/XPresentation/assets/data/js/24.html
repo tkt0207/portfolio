@@ -1,0 +1,139 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="文字">
+                <span>文字</span>
+            </label>
+            <label>
+                <input type="checkbox" value="数字">
+                <span>数字</span>
+            </label>
+            <label>
+                <input type="checkbox" value="英数字">
+                <span>英数字</span>
+            </label>
+            <label>
+                <input type="checkbox" value="空白">
+                <span>空白</span>
+            </label>
+            <label>
+                <input type="checkbox" value="文字集合">
+                <span>文字集合</span>
+            </label>
+            <label>
+                <input type="checkbox" value="範囲">
+                <span>範囲</span>
+            </label>
+            <label>
+                <input type="checkbox" value="回数">
+                <span>回数</span>
+            </label>
+            <label>
+                <input type="checkbox" value="位置">
+                <span>位置</span>
+            </label>
+            <label>
+                <input type="checkbox" value="OR">
+                <span>OR</span>
+            </label>
+            <label>
+                <input type="checkbox" value="グループ">
+                <span>グループ</span>
+            </label>
+            <label>
+                <input type="checkbox" value="フラグ">
+                <span>フラグ</span>
+            </label>
+            <label>
+                <input type="checkbox" value="エスケープ">
+                <span>エスケープ</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">【補足】正規表現の例</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">種別</button></th>
+                            <th>正規表現</th>
+                            <th>説明</th>     
+                            <th>記載例</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>文字</td><td>.</td><td>任意の1文字</td><td>/a.c/</td></tr>
+<tr><td>数字</td><td>\d</td><td>数字（0～9）</td><td>/\d+/</td></tr>
+<tr><td>数字</td><td>\D</td><td>数字以外</td><td>/\D+/</td></tr>
+<tr><td>英数字</td><td>\w</td><td>英数字・アンダースコア</td><td>/\w+/</td></tr>
+<tr><td>英数字</td><td>\W</td><td>英数字・アンダースコア以外</td><td>/\W+/</td></tr>
+<tr><td>空白</td><td>\s</td><td>空白文字</td><td>/\s+/</td></tr>
+<tr><td>空白</td><td>\S</td><td>空白以外</td><td>/\S+/</td></tr>
+<tr><td>文字集合</td><td>[abc]</td><td>a、b、cのいずれか</td><td>/[abc]/</td></tr>
+<tr><td>文字集合</td><td>[^abc]</td><td>a、b、c以外</td><td>/[^abc]/</td></tr>
+<tr><td>範囲</td><td>[a-z]</td><td>小文字英字</td><td>/[a-z]+/</td></tr>
+<tr><td>範囲</td><td>[A-Z]</td><td>大文字英字</td><td>/[A-Z]+/</td></tr>
+<tr><td>範囲</td><td>[0-9]</td><td>数字</td><td>/[0-9]+/</td></tr>
+<tr><td>範囲</td><td>[a-zA-Z]</td><td>英字</td><td>/[a-zA-Z]+/</td></tr>
+<tr><td>範囲</td><td>[a-zA-Z0-9]</td><td>英数字</td><td>/[a-zA-Z0-9]+/</td></tr>
+<tr><td>回数</td><td>*</td><td>直前の文字が0回以上</td><td>/a*/</td></tr>
+<tr><td>回数</td><td>+</td><td>直前の文字が1回以上</td><td>/a+/</td></tr>
+<tr><td>回数</td><td>?</td><td>直前の文字が0回または1回</td><td>/a?/</td></tr>
+<tr><td>回数</td><td>{n}</td><td>直前の文字がn回</td><td>/a{3}/</td></tr>
+<tr><td>回数</td><td>{n,}</td><td>直前の文字がn回以上</td><td>/a{2,}/</td></tr>
+<tr><td>回数</td><td>{n,m}</td><td>直前の文字がn～m回</td><td>/a{2,5}/</td></tr>
+<tr><td>位置</td><td>^</td><td>文字列の先頭</td><td>/^test/</td></tr>
+<tr><td>位置</td><td>$</td><td>文字列の末尾</td><td>/test$/</td></tr>
+<tr><td>位置</td><td>\b</td><td>単語の境界</td><td>/\btest\b/</td></tr>
+<tr><td>OR</td><td>|</td><td>または</td><td>/apple|orange/</td></tr>
+<tr><td>グループ</td><td>( )</td><td>グループ化</td><td>/(apple|orange)/</td></tr>
+<tr><td>フラグ</td><td>g</td><td>全件検索</td><td>/apple/g</td></tr>
+<tr><td>フラグ</td><td>i</td><td>大文字小文字を無視</td><td>/apple/i</td></tr>
+<tr><td>フラグ</td><td>m</td><td>複数行検索</td><td>/apple/m</td></tr>
+<tr><td>エスケープ</td><td>\.</td><td>. を文字として検索</td><td>/\.com$/</td></tr>
+<tr><td>エスケープ</td><td>\^</td><td>^ を文字として検索</td><td>/\^/</td></tr>
+<tr><td>エスケープ</td><td>\$</td><td>$ を文字として検索</td><td>/\$/</td></tr>
+<tr><td>エスケープ</td><td>\*</td><td>* を文字として検索</td><td>/\*/</td></tr>
+<tr><td>エスケープ</td><td>\+</td><td>+ を文字として検索</td><td>/\+/</td></tr>
+<tr><td>エスケープ</td><td>\?</td><td>? を文字として検索</td><td>/\?/</td></tr>
+<tr><td>エスケープ</td><td>|</td><td>| を文字として検索</td><td>/|/</td></tr>
+<tr><td>エスケープ</td><td>\(</td><td>( を文字として検索</td><td>/\(/</td></tr>
+<tr><td>エスケープ</td><td>\)</td><td>) を文字として検索</td><td>/\)/</td></tr>
+<tr><td>エスケープ</td><td>\[</td><td>[ を文字として検索</td><td>/\[/</td></tr>
+<tr><td>エスケープ</td><td>\]</td><td>] を文字として検索</td><td>/\]/</td></tr>
+<tr><td>エスケープ</td><td>\{</td><td>{ を文字として検索</td><td>/\{/</td></tr>
+<tr><td>エスケープ</td><td>\}</td><td>} を文字として検索</td><td>/\}/</td></tr>
+<tr><td>エスケープ</td><td>\\</td><td>\ を文字として検索</td><td>/\\/</td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

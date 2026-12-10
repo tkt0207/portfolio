@@ -1,0 +1,54 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">特殊な演算子</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptには、条件による値の切り替えや、null・undefined の判定、安全なプロパティアクセスを簡潔に記述するための演算子があります。
+                <br>
+                代表的なものとして、次の3つがあります。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+const user = {
+  name: "山田",
+  age: 20
+};
+
+/*l 三項演算子 */
+/*e 条件によって返す値を切り替える */
+const status = user.age >= 18 ? "成人" : "未成年";
+console.log(status);   /*o 成人 */
+
+/*l Null合体演算子 */
+/*e 値が null または undefined の場合に代替値を返す */
+const nickname = user.nickname ?? "ゲスト";
+console.log(nickname); /*o ゲスト */
+
+/*l オプショナルチェーン演算子 */
+/*e 値が存在する場合のみプロパティへアクセスする */
+const city = user.address?.city;
+console.log(city); /*o undefined */</pre>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .page_cover{
+            .cs{
+                .carten{
+                    &::before{
+                        content: "";
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        top: 0;
+                        left: 0;
+                        mask-image: url(../common/img/cover_html.jpg);
+                        mask-size: cover;
+                        mask-position: center;
+                        mask-repeat: no-repeat;
+                        mask-mode: luminance;
+                        background-color: #00000040;
+                        background-color: #ffffff40;
+                        rotate: 180deg;
+                    }
+                }
+                .left{
+                    &::before{
+                        transform: rotateY(180deg);
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_cover">
+        <div class="t" data-b="HTML">HTML</div>
+            
+        <div class="cs">
+            <div class="carten left"></div>
+            <div class="carten right"></div>
+            <div class="cl">
+                <div class="cursor"></div>
+<button><div class="icon"><div class="p">1</div><div class="c">HTMLとは？</div></div></button>
+<button><div class="icon"><div class="p">2</div><div class="c">HTMLの基本構造</div></div></button>
+<button><div class="icon"><div class="p">3</div><div class="c">メタ情報</div></div></button>
+<button><div class="icon"><div class="p">4</div><div class="c">タグの種類</div></div></button>
+<button><div class="icon"><div class="p">5</div><div class="c">よく使うタグ</div></div></button>
+<button><div class="icon"><div class="p">6</div><div class="c">属性</div></div></button>
+<button><div class="icon"><div class="p">7</div><div class="c">グローバル属性の例</div></div></button>
+<button><div class="icon"><div class="p">8</div><div class="c">専用属性の例</div></div></button>
+<button><div class="icon"><div class="p">9</div><div class="c">inputの種類 & フォーム要素</div></div></button>
+<button><div class="icon"><div class="p">10</div><div class="c">&lt;label&gt;</div></div></button>
+<button><div class="icon"><div class="p">11</div><div class="c">&lt;table&gt;</div></div></button>
+<button><div class="icon"><div class="p">12</div><div class="c">&lt;ul&gt; / &lt;ol&gt;/ &lt;dl&gt;</div></div></button>
+<button><div class="icon"><div class="p">13</div><div class="c">&lt;video&gt;</div></div></button>
+<button><div class="icon"><div class="p">14</div><div class="c">&lt;audio&gt;</div></div></button>
+<button><div class="icon"><div class="p">15</div><div class="c">&lt;svg&gt;</div></div></button>
+<button><div class="icon"><div class="p">16</div><div class="c">&lt;canvas&gt;</div></div></button>
+<button><div class="icon"><div class="p">17</div><div class="c">ポップオーバー</div></div></button>
+
+            </div>
+            
+        </div>
+    </div>
+<script>
+const $page_cover = document.querySelector(".page_cover");
+const buttons = $page_cover.querySelectorAll("button");
+buttons.forEach(b => {
+    b.addEventListener("click", () => {
+        const p = b.querySelector(".p");
+        const page = p.textContent;
+
+        window.parent.location.hash = `html/${Number(page)+1}`;
+    })
+})
+
+</script>
+</body>
+</html>

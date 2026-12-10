@@ -1,0 +1,58 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">条件分岐</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptでの条件分岐には<span class="key">if文</span>や<span class="key">switch文</span>を使用します。
+                <br>
+                条件式には、比較演算子や論理演算子を利用できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l if文 */
+if (age >= 18 && age &lt; 65) {
+    console.log("働けます");
+} else if(age &lt; 18 ) {
+    console.log("子供");
+} else {
+    console.log("ご年配");
+}
+
+
+/*l switch文 */
+switch (fruit) {
+    case "apple":
+        console.log("りんごです");
+        break;
+
+    case "orange":
+        console.log("みかんです");
+        break;
+
+    default:
+        console.log("その他の果物です");
+}</pre>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

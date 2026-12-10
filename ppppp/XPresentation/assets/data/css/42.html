@@ -1,0 +1,269 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .inline-scroll{
+            .in_item{
+                .in_list{
+                    > div{
+                        height: 100%;
+                        min-height: 32px;
+                    }
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">@page</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">@page</span>は印刷時のページサイズや余白などを設定するためのアットルールです。
+                <br>
+                用紙サイズや印刷時の余白、ページの向きなどを指定できます。
+                <br>
+                ルール内にsizeやmarginなどのプロパティを記述したり、<span class="key">マージンアットルール</span>を利用してヘッダーやフッターなどの余白領域にコンテンツを配置することもできます。
+                <br>
+                <span class="key">page</span>プロパティで名前付きページを指定し、その名前を@pageの後ろに記述することで、特定のページにのみスタイルを適用もできます。
+            </div>
+
+
+            <div class="ex_pre pre_css">
+<pre>
+/* 例：印刷時のサイズと上側の余白サイズを設定 */
+@page {
+  size: 8.5in 9in;
+  margin-top: 4in;
+}
+
+/* 例：右上の余白領域にページ番号を表示 */
+@page {
+    @top-right {
+        content: "ページ " counter(pageNumber);
+    }
+}</pre>
+            </div>
+
+            <div class="inline-scroll">
+                <!-- 設定可能なプロパティ -->
+                <div class="in_item">
+                    <div class="head">設定可能なプロパティ</div>
+                    <div class="in_list">
+                        <div>size</div>
+                        <div>印刷時の用紙サイズや用紙の向きを指定</div>
+
+                        <div>page-orientation</div>
+                        <div>ページの向きを指定</div>
+
+                        <div>margin</div>
+                        <div>ページ全体の余白を指定</div>
+                    </div>
+                </div>
+
+                <!-- マージンアットルール -->
+                <div class="in_item">
+                    <div class="head">マージンアットルール</div>
+                    <div class="in_list">
+                        <div>@top-left-corner</div>
+                        <div>ページ上部の左端の角にある余白領域</div>
+                        <div>@top-left</div>
+                        <div>ページ上部の左側にある余白領域</div>
+                        <div>@top-center</div>
+                        <div>ページ上部の中央にある余白領域</div>
+                        <div>@top-right</div>
+                        <div>ページ上部の右側にある余白領域</div>
+                        <div>@top-right-corner</div>
+                        <div>ページ上部の右端の角にある余白領域</div>
+                        <div>@bottom-left-corner</div>
+                        <div>ページ下部の左端の角にある余白領域</div>
+                        <div>@bottom-left</div>
+                        <div>ページ下部の左側にある余白領域</div>
+                        <div>@bottom-center</div>
+                        <div>ページ下部の中央にある余白領域</div>
+                        <div>@bottom-right</div>
+                        <div>ページ下部の右側にある余白領域</div>
+                        <div>@bottom-right-corner</div>
+                        <div>ページ下部の右端の角にある余白領域</div>
+                        <div>@left-top</div>
+                        <div>ページ左側の上部にある余白領域</div>
+                        <div>@left-middle</div>
+                        <div>ページ左側の中央にある余白領域</div>
+                        <div>@left-bottom</div>
+                        <div>ページ左側の下部にある余白領域</div>
+                        <div>@right-top</div>
+                        <div>ページ右側の上部にある余白領域</div>
+                        <div>@right-middle</div>
+                        <div>ページ右側の中央にある余白領域</div>
+                        <div>@right-bottom</div>
+                        <div>ページ右側の下部にある余白領域</div>
+                    </div>
+                </div>
+
+                <!-- マージンアットルール内で設定可能プロパティ -->
+                <div class="in_item">
+                    <div class="head">マージンアットルール内で設定可能なプロパティ</div>
+                    <div class="in_list">
+                        <div>direction</div>
+                        <div>余白領域内の文字の書字方向を指定</div>
+                        <div>background-color</div>
+                        <div>余白領域の背景色を指定</div>
+                        <div>background-image</div>
+                        <div>余白領域の背景画像を指定</div>
+                        <div>background-repeat</div>
+                        <div>背景画像の繰り返し方法を指定</div>
+                        <div>background-attachment</div>
+                        <div>背景画像のスクロール方法を指定</div>
+                        <div>background-position</div>
+                        <div>背景画像の表示位置を指定</div>
+                        <div>background</div>
+                        <div>背景関連のプロパティを一括で指定</div>
+                        <div>border-top-width</div>
+                        <div>上ボーダーの太さを指定</div>
+                        <div>border-right-width</div>
+                        <div>右ボーダーの太さを指定</div>
+                        <div>border-bottom-width</div>
+                        <div>下ボーダーの太さを指定</div>
+                        <div>border-left-width</div>
+                        <div>左ボーダーの太さを指定</div>
+                        <div>border-width</div>
+                        <div>ボーダーの太さを一括で指定</div>
+                        <div>border-top-color</div>
+                        <div>上ボーダーの色を指定</div>
+                        <div>border-right-color</div>
+                        <div>右ボーダーの色を指定</div>
+                        <div>border-bottom-color</div>
+                        <div>下ボーダーの色を指定</div>
+                        <div>border-left-color</div>
+                        <div>左ボーダーの色を指定</div>
+                        <div>border-color</div>
+                        <div>ボーダーの色を一括で指定</div>
+                        <div>border-top-style</div>
+                        <div>上ボーダーの線種を指定</div>
+                        <div>border-right-style</div>
+                        <div>右ボーダーの線種を指定</div>
+                        <div>border-bottom-style</div>
+                        <div>下ボーダーの線種を指定</div>
+                        <div>border-left-style</div>
+                        <div>左ボーダーの線種を指定</div>
+                        <div>border-style</div>
+                        <div>ボーダーの線種を一括で指定</div>
+                        <div>border-top</div>
+                        <div>上ボーダーを一括で指定</div>
+                        <div>border-right</div>
+                        <div>右ボーダーを一括で指定</div>
+                        <div>border-bottom</div>
+                        <div>下ボーダーを一括で指定</div>
+                        <div>border-left</div>
+                        <div>左ボーダーを一括で指定</div>
+                        <div>border</div>
+                        <div>ボーダーを一括で指定</div>
+                        <div>counter-reset</div>
+                        <div>カウンターの初期値を設定</div>
+                        <div>counter-increment</div>
+                        <div>カウンターの値を増加</div>
+                        <div>content</div>
+                        <div>余白領域に表示する内容を指定</div>
+                        <div>color</div>
+                        <div>文字色を指定</div>
+                        <div>font-family</div>
+                        <div>フォントを指定</div>
+                        <div>font-size</div>
+                        <div>文字サイズを指定</div>
+                        <div>font-style</div>
+                        <div>文字スタイルを指定</div>
+                        <div>font-variant</div>
+                        <div>フォントの表示形式を指定</div>
+                        <div>font-weight</div>
+                        <div>文字の太さを指定</div>
+                        <div>font</div>
+                        <div>フォント関連のプロパティを一括で指定</div>
+                        <div>height</div>
+                        <div>余白領域の高さを指定</div>
+                        <div>min-height</div>
+                        <div>余白領域の最小高さを指定</div>
+                        <div>max-height</div>
+                        <div>余白領域の最大高さを指定</div>
+                        <div>line-height</div>
+                        <div>行の高さを指定</div>
+                        <div>margin-top</div>
+                        <div>上外側余白を指定</div>
+                        <div>margin-right</div>
+                        <div>右外側余白を指定</div>
+                        <div>margin-bottom</div>
+                        <div>下外側余白を指定</div>
+                        <div>margin-left</div>
+                        <div>左外側余白を指定</div>
+                        <div>margin</div>
+                        <div>外側余白を一括で指定</div>
+                        <div>outline-width</div>
+                        <div>アウトラインの太さを指定</div>
+                        <div>outline-style</div>
+                        <div>アウトラインの線種を指定</div>
+                        <div>outline-color</div>
+                        <div>アウトラインの色を指定</div>
+                        <div>outline</div>
+                        <div>アウトラインを一括で指定</div>
+                        <div>padding-top</div>
+                        <div>上内側余白を指定</div>
+                        <div>padding-right</div>
+                        <div>右内側余白を指定</div>
+                        <div>padding-bottom</div>
+                        <div>下内側余白を指定</div>
+                        <div>padding-left</div>
+                        <div>左内側余白を指定</div>
+                        <div>padding</div>
+                        <div>内側余白を一括で指定</div>
+                        <div>quotes</div>
+                        <div>引用符として使用する文字を指定</div>
+                        <div>letter-spacing</div>
+                        <div>文字間隔を指定</div>
+                        <div>text-align</div>
+                        <div>テキストの配置方法を指定</div>
+                        <div>text-decoration</div>
+                        <div>テキストの装飾を指定</div>
+                        <div>text-indent</div>
+                        <div>1行目の字下げ量を指定</div>
+                        <div>text-transform</div>
+                        <div>文字の変換方法を指定</div>
+                        <div>white-space</div>
+                        <div>空白や改行の扱いを指定</div>
+                        <div>word-spacing</div>
+                        <div>単語間の間隔を指定</div>
+                        <div>vertical-align</div>
+                        <div>余白領域内の要素の垂直方向の配置方法を指定</div>
+                        <div>visibility</div>
+                        <div>表示・非表示を指定</div>
+                        <div>width</div>
+                        <div>余白領域の幅を指定</div>
+                        <div>min-width</div>
+                        <div>余白領域の最小幅を指定</div>
+                        <div>max-width</div>
+                        <div>余白領域の最大幅を指定</div>
+                        <div>z-index</div>
+                        <div>重なり順を指定</div>
+                    </div>
+                </div>
+
+            </div>
+
+            
+
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

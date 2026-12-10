@@ -1,0 +1,121 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Observer(監視)</div>
+        <div class="view">
+            <div class="card">
+                Observerは、特定の状態変化を監視し、変化が発生した際にコールバック関数を実行する仕組みです。
+                <br>
+                JavaScriptには複数のObserver APIが用意されており、要素の表示状態を監視する<span class="key">IntersectionObserver</span>、DOMの変更を監視する<span class="key">MutationObserver</span>、要素サイズの変更を監視する<span class="key">ResizeObserver</span>などがあります。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+const target = document.querySelector(".target");
+
+/*l IntersectionObserver */ /*a 要素が画面内に入った・出たを監視 */
+/*e Observerの作成 */
+const i_observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        /*e 対象要素の取得 */
+        const elm = entry.target;
+
+        /*e 要素が画面内に表示された場合 */
+        if(entry.isIntersecting){
+            console.log("表示された");
+        }
+
+        /*e 要素が画面外に出た場合 */
+        else {
+            console.log("非表示になった");
+        }
+    });
+});
+
+/*e 監視の開始 */
+i_observer.observe(target);
+
+/*e 監視の停止 */
+i_observer.unobserve(target);
+
+/*e 全ての監視を解除 */
+i_observer.disconnect();
+
+
+/*l MutationObserver */ /*a  DOMの追加・削除や属性変更を監視 */
+/*e Observerの作成 */
+const m_observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+        /*e 変更された要素の取得 */
+        const elm = mutation.target;
+
+        /*e 子要素の追加・削除 */
+        if (mutation.type === "childList") {
+            console.log("DOMが変更された");
+        }
+
+        /*e 属性の変更 */
+        if (mutation.type === "attributes") {
+            console.log("属性が変更された");
+        }
+    });
+});
+
+/*e 監視の開始 */
+m_observer.observe(target, {
+    childList: true,  /*e 子要素の追加・削除を監視 */
+    attributes: true, /*e 属性の変更を監視 */
+    subtree: true     /*e 子孫要素も監視 */
+});
+
+/* 監視の停止 */
+m_observer.disconnect();
+
+
+/*l ResizeObserver */ /*a 要素サイズの変化を監視 */
+/*e Observerの作成 */
+const r_observer = new ResizeObserver((entries) => {
+    entries.forEach((entry) => {
+        /*e サイズ変更された要素の取得 */
+        const elm = entry.target;
+
+        /*e 要素の幅 */
+        console.log(entry.contentRect.width);
+
+        /*e 要素の高さ */
+        console.log(entry.contentRect.height);
+    });
+});
+
+/*e 監視の開始 */
+r_observer.observe(target);
+
+/*e 監視の停止 */
+r_observer.unobserve(target);
+
+/*e すべての監視を解除 */
+r_observer.disconnect();</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

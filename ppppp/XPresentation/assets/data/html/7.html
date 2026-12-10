@@ -1,0 +1,74 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+<style>
+
+</style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">グローバル属性の例</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1"></button></th>
+                            <th>属性名</th>
+                            <th>概要</th>                                
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td class="center">★</td><td>id</td><td>要素を一意に識別する</td></tr>
+<tr><td class="center">★</td><td>class</td><td>要素を分類する</td></tr>
+<tr><td class="center">★</td><td>style</td><td>インラインCSSを記述</td></tr>
+<tr><td></td><td>title</td><td>補足説明（ツールチップ）</td></tr>
+<tr><td class="center">★</td><td>hidden</td><td>要素を意味的に非表示にする</td></tr>
+<tr><td></td><td>lang</td><td>要素内の言語を指定</td></tr>
+<tr><td></td><td>dir</td><td>文字方向（ltr / rtl / auto）</td></tr>
+<tr><td class="center">★</td><td>tabindex</td><td>キーボードフォーカス順を制御</td></tr>
+<tr><td></td><td>accesskey</td><td>ショートカットキーを割り当てる</td></tr>
+<tr><td></td><td>draggable</td><td>要素をドラッグ可能にする</td></tr>
+<tr><td class="center"></td><td>contenteditable</td><td>要素を編集可能にする</td></tr>
+<tr><td></td><td>spellcheck</td><td>スペルチェックの有効／無効</td></tr>
+<tr><td></td><td>translate</td><td>自動翻訳対象にするか指定</td></tr>
+<tr><td class="center">★</td><td>data-*</td><td>任意のカスタムデータ属性</td></tr>
+<tr><td class="center">★</td><td>inert</td><td>要素を操作不可・フォーカス不可にする</td></tr>
+<tr><td></td><td>autocapitalize</td><td>入力時の自動大文字化</td></tr>
+<tr><td class="center">★</td><td>inputmode</td><td>入力モード（数字キーボードなど）</td></tr>
+<tr><td></td><td>enterkeyhint</td><td>モバイルキーボードの Enter キー表示</td></tr>
+<tr><td></td><td>exportparts</td><td>Shadow DOM のパーツを外部へ公開</td></tr>
+<tr><td></td><td>part</td><td>Shadow DOM のパーツ名</td></tr>
+<tr><td></td><td>slot</td><td>Web Components のスロット名</td></tr>
+<tr><td></td><td>is</td><td>カスタム要素を拡張する</td></tr>
+<tr><td class="center">★</td><td>popover</td><td>ポップオーバーUIの制御</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

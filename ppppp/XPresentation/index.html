@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <!-- HEAD -->
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0">
+        <title>XPresentation</title>
+        <meta name="description" content="sample text">
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+
+
+    <!-- View -->
+    <body>
+        <!-- メイン -->
+        <div id="main">
+            <!-- ボディ -->
+            <div id="body">
+
+                <!-- モンスター -->
+                <div id="monster">
+                    <div class="face_block">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                        <div class="nouse"></div>
+                        <div class="mouse">
+                            <div></div>
+                        </div>
+                    </div>                    
+                </div>
+
+            </div>
+
+            <!-- フッタ -->
+            <div id="foot">
+
+                <!-- ファイル画面 -->
+                <div id="file_view" class="view" popover>
+                    <!-- ファイルリスト -->
+                    <div id="file_list">
+                        <!-- JSで更新 -->
+                    </div>
+                    
+                    <!-- 検索エリア -->
+                    <div id="search_area">
+                        <label for="i_text_search" id="label_text_search">
+                            <div class="icon"></div>
+                            <input type="text" id="i_text_search">
+                        </label>
+                        <label for="i_chk_flg" id="label_chk_flg">
+                            <div class="icon"></div>
+                            <input type="checkbox" id="i_chk_flg">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- アスペクト比画面 -->
+                <div id="aspect_view" class="view" popover>
+                    <!-- アスペクト選択ラジオ1 -->
+                    <label for="i_radio_aspect_1" id="label_radio_aspect_1" class="btn_icon">
+                        <div class="icon"></div>
+                        <input type="radio" id="i_radio_aspect_1" name="i_radio_aspect" value="1" checked>
+                    </label>
+                    <!-- アスペクト選択ラジオ2 -->
+                    <label for="i_radio_aspect_2" id="label_radio_aspect_2" class="btn_icon">
+                        <div class="icon"></div>
+                        <input type="radio" id="i_radio_aspect_2" name="i_radio_aspect" value="2">
+                    </label>
+                    <!-- アスペクト選択ラジオ3 -->
+                    <label for="i_radio_aspect_3" id="label_radio_aspect_3" class="btn_icon">
+                        <div class="icon"></div>
+                        <input type="radio" id="i_radio_aspect_3" name="i_radio_aspect" value="3">
+                    </label>
+                </div>
+
+                <!-- ページ画面 -->
+                <div id="page_view" class="view" popover>
+                    <div id="page_list">
+                        <!-- JSで更新 -->
+                    </div>
+                </div>
+
+                <!-- 制御ブロック -->
+                <div id="control_block">
+                    <!-- ファイル画面表示ボタン -->
+                    <button id="btn_open_file_view" class="btn_icon" popovertarget="file_view">
+                        <div class="icon"></div>
+                    </button>
+
+                    <!-- アスペクト比画面表示ボタン -->
+                    <button id="btn_open_aspect_view" class="btn_icon" popovertarget="aspect_view">
+                        <div class="icon"></div>
+                    </button>
+                </div>
+
+                <!-- ページブロック -->
+                <div id="page_block">
+                    <!-- 前頁ボタン -->
+                    <button id="btn_page_back" class="btn_icon">
+                        <div class="icon"></div>
+                    </button>
+
+                    <!-- ページ選択ボタン -->
+                    <button id="btn_select_page" popovertarget="page_view">
+                        <div class="icon">-</div>
+                    </button>
+
+                    <!-- 次頁ボタン -->
+                    <button id="btn_page_next" class="btn_icon">
+                        <div class="icon"></div>
+                    </button>
+                </div>
+
+                <!-- 自動再生ブロック -->
+                <div id="auto_play_block">
+                    <!-- 再生スイッチ -->
+                    <label for="i_chk_auto" id="label_chk_auto">
+                        <div class="icon"></div>
+                        <input type="checkbox" id="i_chk_auto">
+                    </label>
+                    <!-- 自動再生時間インプット -->
+                    <label for="i_number_auto_time" id="label_number_auto_time">
+                        <div class="icon"></div>
+                        <input type="number" id="i_number_auto_time">
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        
+    </body>
+
+
+    <!-- JS -->
+    <script src="code.js" type="module"></script>
+
+</html>

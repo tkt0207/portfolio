@@ -1,0 +1,76 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .list{
+            --head-width: 120px;
+            --body-width: 520px;
+            /* align-items: start; */
+        }
+        .list_item{
+            --in-color: var(--color-css);
+            --no: sibling-index();
+            --num: sibling-count();
+            filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+
+            .item_body{
+                color: #444444;   
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】HTMLCollectionとNodeList</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">HTMLCollection</span>と<span class="key">NodeList</span>はどちらも複数のDOMノードをまとめて扱うためのコレクションですが、保持できる対象や動作に違いがあります。
+            </div>
+
+            <div class="compare_table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>HTMLCollection</th>
+                            <th>NodeList</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>保持対象</th>
+                            <td>HTML要素のみ</td>
+                            <td>すべてのノード</td>
+                        </tr>
+                        <tr>
+                            <th>テキストノード</th>
+                            <td>×</td>
+                            <td>○</td>
+                        </tr>
+                        <tr>
+                            <th>コメントノード</th>
+                            <td>×</td>
+                            <td>○</td>
+                        </tr>
+                        <tr>
+                            <th>ライブコレクション</th>
+                            <td>○</td>
+                            <td>場合による</td>
+                        </tr>
+                        <tr>
+                            <th>forEach()</th>
+                            <td>×</td>
+                            <td>○</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

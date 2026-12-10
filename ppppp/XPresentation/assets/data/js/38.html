@@ -1,0 +1,110 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .list{
+            --head-width: 160px;
+            --body-width: 460px;
+            /* align-items: start; */
+        }
+        .list_item{
+            --in-color: var(--color-css);
+            --no: sibling-index();
+            --num: sibling-count();
+            filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+
+            .item_body{
+                color: #444444;   
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】Errorの種類</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptでは、エラーの内容に応じて複数のエラーオブジェクトが用意されています。
+                <br>
+                これらのエラーは Error オブジェクトを継承しており、発生原因によって種類が異なります。
+                <br>
+                主なエラー種別は、以下の7種類です。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        RangeError
+                    </div>
+                    <div class="item_body">
+                        値が許可された範囲外の場合に発生するエラー。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        ReferenceError
+                    </div>
+                    <div class="item_body">
+                        存在しない変数や関数を参照した場合に発生するエラー。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        SyntaxError
+                    </div>
+                    <div class="item_body">
+                        JavaScriptの構文が正しくない場合に発生するエラー。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        TypeError
+                    </div>
+                    <div class="item_body">
+                        値の型が期待されたものと異なる場合に発生するエラー。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        URIError
+                    </div>
+                    <div class="item_body">
+                        encodeURI() や decodeURI() などのURI処理に失敗した場合に発生するエラー。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        AggregateError
+                    </div>
+                    <div class="item_body">
+                        複数のエラーを1つにまとめて扱うためのエラー。
+                        <br>主に Promise.any() などで使用される。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        EvalError
+                    </div>
+                    <div class="item_body">
+                        eval() 関連のエラーを表すために定義されているエラー。
+                        <br>現在のJavaScriptではほとんど発生しない。
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

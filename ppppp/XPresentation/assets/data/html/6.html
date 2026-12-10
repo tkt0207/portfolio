@@ -1,0 +1,58 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+<style>
+.list{
+    --head-width: 140px;
+    --body-width: 500px;
+    /* align-items: start; */
+}
+.list_item{
+    --in-color: var(--color-html);
+
+    &:nth-of-type(n + 2){
+        --in-color: var(--color-css);
+    }
+}
+
+</style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">属性</div>
+        <div class="view">
+            <div class="card">
+                HTMLのタグには、要素に追加の情報や設定を与えるためのキーと値の組である<span class="key">属性</span>を付与できる。
+                <br>
+                属性には、どの要素でも使える<span class="key">グローバル属性</span>と特定の要素だけが使える<span class="key">専用属性</span>の2種類がある。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        グローバル属性
+                    </div>
+                    <div class="item_body">
+                        すべてのHTML要素に共通して使える属性
+                        <br>
+                        id, class, style, hidden, data-*など
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        専用属性
+                    </div>
+                    <div class="item_body">
+                        特定のタグに固有の機能を与える属性
+                        <br>
+                        a(href, target), input(type, name), option(selected), img(src)など
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

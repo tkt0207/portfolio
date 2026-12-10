@@ -1,0 +1,138 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">@container</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">@container</span>は要素自身のサイズに応じて、CSSを切り替える仕組みです。
+                <br>
+                <span class="key">container-name</span>プロパティを設定することで、特定の要素にコンテナ名をつけることができます。
+                <br>
+                <span class="key">container-type</span>プロパティでは判定対象を指定でき<span class="key">normal(スタイルのみ)</span>,<span class="key">inline-size(幅)</span>,<span class="key">size(幅と高さ)</span>,<span class="key">scroll-state(スクロール)</span>,<span class="key">anchored(アンカー)</span>から設定できます。
+                <br>
+                任意の<span class="key">コンテナ名</span>と任意の数の<span class="key">コンテナクエリー(サイズ、スクロール状態、アンカー、スタイルの4種)</span>の式で構成します。
+                <br>
+                <span class="key">論理演算子</span>を使用して、複数のクエリーを様々な形で組み合わせることができます。
+            </div>
+
+
+            <div class="ex_pre pre_css">
+<pre>
+/* フォーマット ※【コンテナ名】は必須ではない */
+@container 【コンテナ名】 【コンテナクエリー】 【論理演算子】 【コンテナクエリー】... {
+    /* 適用したいスタイル */
+}
+
+/* 例：コンテナ名と判定対象の設定 */
+.box{
+    container-name: con;
+    container-type: inline-size scroll-state;
+}
+
+/* 例：コンテナの横幅が400pxより上のとき */
+@container con (width > 400px) {
+    p{
+        font-size: 1.5em;
+    }
+}
+
+/* 例：コンテナの向きが横向きかつ、右方向にスクロールできるとき */
+@container (orientation: landscape) and scroll-state(scrollable: right) {
+    p{
+        white-space: nowrap;
+    }
+}</pre>
+            </div>
+
+            <div class="inline-scroll">
+                <!-- サイズクエリー -->
+                <div class="in_item">
+                    <div class="head">【サイズ】()</div>
+                    <div class="in_list">
+                        <div>width</div>
+                        <div>コンテナの横幅</div>
+                        <div>height</div>
+                        <div>コンテナの高さ</div>
+                        <div>inline-size</div>
+                        <div>コンテナのinline-size(通常は横幅)</div>
+                        <div>block-size</div>
+                        <div>コンテナのblock-size(通常は高さ)</div>
+                        <div>aspect-ratio</div>
+                        <div>コンテナの高さに対する幅</div>
+                        <div>orientation</div>
+                        <div>コンテナの方向(コンテナのアスペクト比で判断)</div>
+                    </div>
+                </div>
+
+                <!-- スクロール状態 -->
+                <div class="in_item">
+                    <div class="head">【スクロール状態】scroll-state() </div>
+                    <div class="in_list">
+                        <div>scrollable</div>
+                        <div>スクロール可能か</div>
+                        <div>scrolled</div>
+                        <div>コンテナーが最後に指定された方向にスクロールされたか</div>
+                        <div>snapped</div>
+                        <div>スクロールスナップされているか</div>
+                        <div>stuck</div>
+                        <div>position:stickyのコンテナが、端に固定されているか</div>
+                    </div>
+                </div>
+
+                <!-- スタイル -->
+                <div class="in_item">
+                    <div class="head">【アンカー】anchored() </div>
+                    <div class="in_list">
+                        <div>fallback</div>
+                        <div>position-tryでの代替配置が現在適用されているか</div>
+                    </div>
+                </div>
+
+                <!-- スタイル -->
+                <div class="in_item">
+                    <div class="head">【スタイル】style() </div>
+                    <div class="in_list">
+                        <div>プロパティ名</div>
+                        <div>特定のプロパティにその値が設定されているか</div>
+                        <div>カスタム変数名</div>
+                        <div>特定のカスタム変数にその値が設定されているか</div>
+                    </div>
+                </div>
+
+                <!-- 論理演算子 -->
+                <div class="in_item">
+                    <div class="head">論理演算子</div>
+                    <div class="in_list">
+                        <div>and</div>
+                        <div>結合したすべての条件が true の場合に true</div>
+                        <div>or</div>
+                        <div>結合した条件のうち、1つでも true の場合に true</div>
+                        <div>not</div>
+                        <div>直後の条件の結果を反転する</div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

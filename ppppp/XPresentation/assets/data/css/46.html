@@ -1,0 +1,572 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .table_block{
+
+            td:nth-of-type(3){
+                line-height: 2;
+            }
+        }
+
+        .ex_tp{
+            anchor-name: --tp;
+            cursor: pointer;
+        }
+
+        body:has(.ex_tp:hover){
+            .ex_tp_view{
+                opacity: 1;
+                transition: opacity 0.2s ease 0.5s;
+            }
+        }
+
+        .keyword{
+            border-radius: 20px;
+            padding: 2px 8px;
+            background-color: var(--color-css);
+            color: white;
+            white-space: nowrap;
+            margin-inline: 2px;
+        }
+
+        .data_type{
+            border-radius: 20px;
+            corner-shape: bevel;
+            padding: 2px 12px;
+            background-color: var(--color-html);
+            color: white;
+            white-space: nowrap;
+            margin-inline: 2px;
+        }
+        
+        .unit{
+            border-radius: 4px;
+            padding: 2px 4px;
+            background-color: var(--color-main);
+            color: white;
+            white-space: nowrap;
+            margin-inline: 2px;
+        }
+
+        .function{
+            border-top-right-radius: 12px;
+            border-bottom-left-radius: 12px;
+            padding: 2px 8px;
+            background-color: var(--color-js);
+            color: white;
+            white-space: nowrap;
+            margin-inline: 2px;
+        }
+
+        .ex_tp_view{
+            position: fixed;
+            display: grid;
+            grid-template-columns: auto auto;
+            padding: 16px;
+            background-color: white;
+            box-shadow: 2px 2px 8px 2px var(--color-shadow);
+            border-radius: 20px;
+            gap: 8px 8px;
+            pointer-events: none;
+            position-anchor: --tp;
+            top: anchor(bottom);
+            left: anchor(left);
+            margin: 4px;
+            z-index: 10;
+            opacity: 0;
+
+            > div:nth-of-type(2n + 1){
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ex_tp_view">
+        <div class="keyword">keyword</div>
+        <div>キーワード</div>
+        <div class="unit">unit</div>
+        <div>単位</div>
+        <div class="data_type">data-type</div>
+        <div>データ型</div>
+        <div class="function">function</div>
+        <div>関数</div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">【補足】データ型一覧</div>
+        <div class="view">
+            <div class="card">
+                CSSには各プロパティが受け取れる値の種類を<span class="key">型(データ型)</span>として定義しています。
+                <br>
+                型には下記の種類があります。
+            </div>
+
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th>データ型</th>
+                            <th>内容</th>
+                            <th class="ex_tp">設定値</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>absolute-size</td><td>絶対フォントサイズ</td><td>
+<span class="keyword">xx-small</span>
+<span class="keyword">xx-small</span>
+<span class="keyword">x-small</span>
+<span class="keyword">small</span>
+<span class="keyword">medium</span>
+<span class="keyword">large</span>
+<span class="keyword">x-large</span>
+<span class="keyword">xx-large</span>
+<span class="keyword">xxx-large</span>
+</td></tr>
+
+<tr><td>alpha-value</td><td>透明度</td><td>
+0~1の数値、もしくは<span class="unit">%</span>
+</td></tr>
+
+<tr><td>angle-percentage</td><td>角度またはパーセント</td><td>
+<span class="data_type">angle</span>
+<span class="data_type">percentage</span>
+</td></tr>
+
+<tr><td>angle</td><td>角度</td><td>
+<span class="unit">deg</span>
+<span class="unit">grad</span>
+<span class="unit">rad</span>
+<span class="unit">turn</span>
+</td></tr>
+
+<tr><td>axis</td><td>軸</td><td>
+<span class="keyword">block</span>
+<span class="keyword">inline</span>
+<span class="keyword">x</span>
+<span class="keyword">y</span>
+</td></tr>
+
+<tr><td>baseline-position</td><td>ベースラインの位置</td><td>
+<span class="keyword">baseline</span>
+<span class="keyword">first baseline</span>
+<span class="keyword">last baseline</span>
+</td></tr>
+
+<tr><td>basic-shape</td><td>図形関数</td><td>
+<span class="function">circle()</span>など
+</td></tr>
+
+<tr><td>blend-mode</td><td>色の重なりの表現</td><td>
+<span class="keyword">normal</span>
+<span class="keyword">multiply</span>
+<span class="keyword">screen</span>
+<span class="keyword">overlay</span>
+<span class="keyword">darken</span>
+<span class="keyword">lighten</span>
+<span class="keyword">color-dodge</span>
+<span class="keyword">color-burn</span>
+<span class="keyword">hard-light</span>
+<span class="keyword">soft-light</span>
+<span class="keyword">difference</span>
+<span class="keyword">exclusion</span>
+<span class="keyword">hue</span>
+<span class="keyword">saturation</span>
+<span class="keyword">color</span>
+<span class="keyword">luminosity</span>
+</td></tr>
+
+<tr><td>box-edge</td><td>ボックスの縁</td><td>
+<span class="keyword">content-box</span>
+<span class="keyword">padding-box</span>
+<span class="keyword">border-box</span>
+<span class="keyword">margin-box</span>
+<span class="keyword">fill-box</span>
+<span class="keyword">stroke-box</span>
+<span class="keyword">view-box</span>
+</td></tr>
+
+<tr><td>calc-keyword</td><td>eやπのような数学定数</td><td>
+<span class="keyword">e</span>
+<span class="keyword">pi</span>
+<span class="keyword">infinity</span>
+<span class="keyword">-infinity</span>
+<span class="keyword">NaN</span>
+</td></tr>
+
+<tr><td>calc-sum</td><td>計算式</td><td>
+<span class="function">calc()</span>など
+</td></tr>
+
+<tr><td>color-interpolation-method</td><td>色空間</td><td>
+<span class="keyword">srgb</span>
+<span class="keyword">srgb-linear</span>
+<span class="keyword">lab</span>
+<span class="keyword">oklab</span>
+<span class="keyword">xyz</span>
+<span class="keyword">xyz-d50</span>
+<span class="keyword">xyz-d65</span>
+<span class="keyword">hsl</span>
+<span class="keyword">hwb</span>
+<span class="keyword">lch</span>
+<span class="keyword">oklch</span>
+<span class="keyword">display-p3</span>
+<span class="keyword">a98-rgb</span>
+<span class="keyword">prophoto-rgb</span>
+<span class="keyword">rec2020</span>
+</td></tr>
+
+<tr><td>color</td><td>色</td><td>
+色名, <span class="function">rgb()</span>など
+</td></tr>
+
+<tr><td>content-distribution</td><td>コンテナの分配方法</td><td>
+<span class="keyword">space-between</span>
+<span class="keyword">space-around</span>
+<span class="keyword">space-evenly</span>
+<span class="keyword">stretch</span>
+</td></tr>
+
+<tr><td>content-position</td><td>コンテナの配置位置</td><td>
+<span class="keyword">center</span>
+<span class="keyword">start</span>
+<span class="keyword">end</span>
+<span class="keyword">flex-start</span>
+<span class="keyword">flex-end</span>
+</td></tr>
+
+<tr><td>custom-ident</td><td>ユーザー定義の識別子</td><td>
+-
+</td></tr>
+
+<tr><td>dashed-ident</td><td>カスタムプロパティ</td><td>
+「--」始まりの任意の名前
+</td></tr>
+
+<tr><td>dimension</td><td>単位付き数値</td><td>
+<span class="data_type">length</span>
+<span class="data_type">time</span>
+<span class="data_type">frequency</span>
+<span class="data_type">resolution</span>
+<span class="data_type">angle</span>
+<span class="data_type">flex</span>
+</td></tr>
+
+<tr><td>display-box</td><td>ボックス生成方法</td><td>
+<span class="keyword">contents</span>
+<span class="keyword">none</span>
+</td></tr>
+
+<tr><td>display-inside</td><td>内部レイアウト</td><td>
+<span class="keyword">flow</span>
+<span class="keyword">flow-root</span>
+<span class="keyword">table</span>
+<span class="keyword">flex</span>
+<span class="keyword">grid</span>
+<span class="keyword">ruby</span>
+</td></tr>
+
+<tr><td>display-internal</td><td>テーブル等の内部表示型</td><td>
+<span class="keyword">table-row-group</span>
+<span class="keyword">table-header-group</span>
+<span class="keyword">table-footer-group</span>
+<span class="keyword">table-row</span>
+<span class="keyword">table-cell</span>
+<span class="keyword">table-column-group</span>
+<span class="keyword">table-column</span>
+<span class="keyword">table-caption</span>
+<span class="keyword">ruby-base</span>
+<span class="keyword">ruby-text</span>
+<span class="keyword">ruby-base-container</span>
+<span class="keyword">ruby-text-container</span>
+</td></tr>
+
+<tr><td>display-legacy</td><td>inline要素のdisplay</td><td>
+<span class="keyword">inline-block</span>
+<span class="keyword">inline-table</span>
+<span class="keyword">inline-flex</span>
+<span class="keyword">inline-grid</span>
+</td></tr>
+
+<tr><td>display-listitem</td><td>list-item関連の表示型</td><td>
+<span class="keyword">list-item</span>
+<span class="keyword">flow list-item</span>
+<span class="keyword">flow-root list-item</span>
+<span class="data_type">display-outside</span>
+</td></tr>
+
+<tr><td>display-outside</td><td>外部表示型</td><td>
+<span class="keyword">block</span>
+<span class="keyword">inline</span>
+<span class="keyword">run-in</span>
+</td></tr>
+
+<tr><td>easing-function</td><td>アニメーションの進行関数</td><td>
+<span class="keyword">linear</span>
+<span class="keyword">ease</span>
+<span class="keyword">ease-in</span>
+<span class="keyword">ease-out</span>
+<span class="keyword">ease-in-out</span>
+<span class="keyword">step-start</span>
+<span class="keyword">step-end</span>
+<span class="function">linear()</span>
+<span class="function">cubic-bezier()</span>
+<span class="function">steps()</span>
+</td></tr>
+
+<tr><td>filter-function</td><td>フィルタ関数</td><td>
+<span class="function">blur()</span>など
+</td></tr>
+
+<tr><td>flex</td><td>Flexアイテムの伸縮値</td><td>
+<span class="unit">fr</span>
+</td></tr>
+
+<tr><td>frequency-percentage</td><td>周波数またはパーセント</td><td>
+<span class="data_type">frequency</span>
+<span class="data_type">percentage</span>
+</td></tr>
+
+<tr><td>frequency</td><td>周波数</td><td>
+<span class="unit">Hz</span>
+<span class="unit">kHz</span>
+</td></tr>
+
+<tr><td>generic-family</td><td>汎用フォントファミリー</td><td>
+<span class="keyword">serif</span>
+<span class="keyword">sans-serif</span>
+<span class="keyword">monospace</span>
+<span class="keyword">cursive</span>
+<span class="keyword">fantasy</span>
+<span class="keyword">system-ui</span>
+<span class="keyword">ui-serif</span>
+<span class="keyword">ui-sans-serif</span>
+<span class="keyword">ui-monospace</span>
+<span class="keyword">ui-rounded</span>
+<span class="keyword">math</span>
+<span class="keyword">fangsong</span>
+</td></tr>
+
+<tr><td>gradient</td><td>グラデーション</td><td>
+<span class="function">linear-gradient()</span>など
+</td></tr>
+
+<tr><td>hex-color</td><td>16進数の色</td><td>
+#ffffffなど
+</td></tr>
+
+<tr><td>hue-interpolation-method</td><td>色相補間方法</td><td>
+<span class="keyword">shorter hue</span>
+<span class="keyword">longer hue</span>
+<span class="keyword">increasing hue</span>
+<span class="keyword">decreasing hue</span>
+</td></tr>
+
+<tr><td>hue</td><td>色相環上の角度</td><td>
+<span class="data_type">angle</span>
+<span class="data_type">number</span>
+</td></tr>
+
+<tr><td>ident</td><td>識別子。任意の文字列</td><td>
+-
+</td></tr>
+
+<tr><td>image</td><td>画像全般。URL・グラデーション等</td><td>
+<span class="function">image()</span>など
+</td></tr>
+
+<tr><td>integer</td><td>整数</td><td>
+-
+</td></tr>
+
+<tr><td>length-percentage</td><td>長さまたはパーセント</td><td>
+<span class="data_type">length</span>
+<span class="data_type">percentage</span>
+</td></tr>
+
+<tr><td>length</td><td>長さ</td><td>
+<span class="unit">cap</span>
+<span class="unit">ch</span>
+<span class="unit">em</span>
+<span class="unit">ex</span>
+<span class="unit">ic</span>
+<span class="unit">lh</span>
+<span class="unit">rcap</span>
+<span class="unit">rch</span>
+<span class="unit">rem</span>
+<span class="unit">rex</span>
+<span class="unit">ric</span>
+<span class="unit">rlh</span>
+<span class="unit">vh</span>
+<span class="unit">vw</span>
+<span class="unit">vmax</span>
+<span class="unit">vmin</span>
+<span class="unit">vb</span>
+<span class="unit">vi</span>
+<span class="unit">svh</span>
+<span class="unit">svw</span>
+<span class="unit">lvh</span>
+<span class="unit">lvw</span>
+<span class="unit">dvh</span>
+<span class="unit">dvw</span>
+<span class="unit">cqw</span>
+<span class="unit">cqh</span>
+<span class="unit">cqi</span>
+<span class="unit">cqb</span>
+<span class="unit">cqmin</span>
+<span class="unit">cqmax</span>
+<span class="unit">px</span>
+<span class="unit">cm</span>
+<span class="unit">mm</span>
+<span class="unit">Q</span>
+<span class="unit">in</span>
+<span class="unit">pc</span>
+<span class="unit">pt</span>
+</td></tr>
+
+<tr><td>line-style</td><td>線の種類</td><td>
+<span class="keyword">none</span>
+<span class="keyword">hidden</span>
+<span class="keyword">dotted</span>
+<span class="keyword">dashed</span>
+<span class="keyword">solid</span>
+<span class="keyword">double</span>
+<span class="keyword">groove</span>
+<span class="keyword">ridge</span>
+<span class="keyword">inset</span>
+<span class="keyword">outset</span>
+</td></tr>
+
+<tr><td>line-width</td><td>線の幅</td><td>
+<span class="data_type">length</span>
+<span class="keyword">hairline</span>
+<span class="keyword">thin</span>
+<span class="keyword">medium</span>
+<span class="keyword">thick</span>
+</td></tr>
+
+<tr><td>named-color</td><td>色名</td><td>
+<span class="keyword">red</span> <span class="keyword">transparent</span>など
+</td></tr>
+
+<tr><td>number</td><td>単位なし数値</td><td>
+-
+</td></tr>
+
+<tr><td>overflow-position</td><td>オーバーフロー時の配置</td><td>
+<span class="keyword">unsafe</span>
+<span class="keyword">safe</span>
+</td></tr>
+
+<tr><td>overflow</td><td>オーバーフロー処理</td><td>
+<span class="keyword">visible</span>
+<span class="keyword">hidden</span>
+<span class="keyword">clip</span>
+<span class="keyword">scroll</span>
+<span class="keyword">auto</span>
+</td></tr>
+
+<tr><td>percentage</td><td>パーセント値</td><td>
+<span class="unit">%</span>
+</td></tr>
+
+<tr><td>position-area</td><td>アンカー配置の領域</td><td>
+<span class="data_type">position</span>の組み合わせ
+</td></tr>
+
+<tr><td>position</td><td>位置</td><td>
+<span class="keyword">center</span>
+<span class="keyword">top</span>
+<span class="keyword">left</span>
+<span class="keyword">bottom</span>
+<span class="keyword">right</span>
+<span class="keyword">x-start</span>
+<span class="keyword">x-end</span>
+<span class="keyword">y-start</span>
+<span class="keyword">y-end</span>
+<span class="keyword">block-start</span>
+<span class="keyword">block-end</span>
+<span class="keyword">inline-start</span>
+<span class="keyword">inline-end</span>
+<span class="keyword">start</span>
+<span class="keyword">end</span>
+<span class="data_type">length-percentage</span>
+</td></tr>
+
+<tr><td>ratio</td><td>比率</td><td>
+16/9 など
+</td></tr>
+
+<tr><td>relative-size</td><td>相対フォントサイズ</td><td>
+<span class="keyword">smaller</span>
+<span class="keyword">larger</span>
+</td></tr>
+
+<tr><td>resolution</td><td>解像度。dpi, dpcm, dppx, xの単位</td><td>
+<span class="unit">dpi</span>
+<span class="unit">dpcm</span>
+<span class="unit">dppx</span>
+<span class="unit">x</span>
+</td></tr>
+
+<tr><td>rule-list</td><td>ルールの並び</td><td>
+※直接記述されるものではない
+</td></tr>
+
+<tr><td>self-position</td><td>自分自身の配置位置</td><td>
+<span class="keyword">center</span>
+<span class="keyword">start</span>
+<span class="keyword">end</span>
+<span class="keyword">self-start</span>
+<span class="keyword">self-end</span>
+<span class="keyword">flex-start</span>
+<span class="keyword">flex-end</span>
+</td></tr>
+
+<tr><td>string</td><td>文字列</td><td>
+"str", 'char'など
+</td></tr>
+
+<tr><td>system-color</td><td>通常使用する既定の色</td><td>
+<span class="keyword">AccentColor</span><span class="keyword">Field</span>など
+</td></tr>
+
+<tr><td>time-percentage</td><td>時間またはパーセント</td><td>
+<span class="data_type">time</span>
+<span class="data_type">percent</span>
+</td></tr>
+
+<tr><td>time</td><td>時間</td><td>
+<span class="unit">s</span>
+<span class="unit">ms</span>
+</td></tr>
+
+<tr><td>timeline-range-name</td><td>ビュー進行のタイムライン範囲</td><td>
+<span class="keyword">cover</span>
+<span class="keyword">contain</span>
+<span class="keyword">entry</span>
+<span class="keyword">exit</span>
+<span class="keyword">entry-crossing</span>
+<span class="keyword">exit-crossing</span>
+<span class="keyword">scroll</span>
+</td></tr>
+
+<tr><td>transform-function</td><td>変形関数</td><td>
+<span class="function">rotate()</span>など
+</td></tr>
+
+<tr><td>url</td><td>URL</td><td>
+<span class="function">url()</span>など
+</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

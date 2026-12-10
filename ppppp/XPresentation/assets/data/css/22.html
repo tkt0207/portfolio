@@ -1,0 +1,446 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 360px;
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 340px;
+                        text-align: right;
+                    }
+                }
+            }
+            .v{
+                overflow: hidden;
+            }
+        }
+        .parent{
+            width: 300px;
+            height: 300px;
+            resize: both;
+            /* border: 2px solid var(--color-main); */
+            box-shadow: 0px 0px 8px var(--color-shadow) inset;
+            color: transparent;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 2rem;
+            justify-items: center;
+            align-content: center;
+
+            .box{
+                width: 150px;
+                height: 150px;
+                background-image: url(../common/img/sunsun_icon.png);
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: contain;
+                box-shadow: 4px 4px 10px var(--color-shadow);
+                border-radius: 50%;
+            }
+        }
+        #pop_help_view{
+            .no_effect{
+                color: var(--color-html);
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="pop_help_view" popover>
+        <div class="t">
+            transformの設定値について
+            <button popovertarget="pop_help_view">×</button>
+        </div>
+        <div class="i">
+            <div class="it">回転</div>
+            <div class="ic">
+                <p><span class="key">rotate()</span>を利用することで、要素をz軸を基準に回転できます。</p>
+                <div class="ice">
+                    <div class="icev">rotate(45deg)</div>
+                    <div class="icee">
+                        引数に<span class="key">角度</span>を指定することで、要素がz軸を基準に回転します。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">rotateX()</span>を利用することで、要素をx軸を基準に回転できます。</p>
+                <div class="ice">
+                    <div class="icev">rotateX(-45deg)</div>
+                    <div class="icee">
+                        引数に<span class="key">角度</span>を指定することで、要素がx軸を基準に回転します。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">rotateY()</span>を利用することで、要素をy軸を基準に回転できます。</p>
+                <div class="ice">
+                    <div class="icev">rotateY(80deg)</div>
+                    <div class="icee">
+                        引数に<span class="key">角度</span>を指定することで、要素がy軸を基準に回転します。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">rotateZ()</span>を利用することで、要素をz軸を基準に回転できます。</p>
+                <div class="ice">
+                    <div class="icev">rotateZ(45deg)</div>
+                    <div class="icee">
+                        引数に<span class="key">角度</span>を指定することで、要素がz軸を基準に回転します。
+                        <br>
+                        動きはrotate()と同じです。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">rotate3d()</span>を利用することで、要素を3D回転できます。</p>
+                <div class="ice">
+                    <div class="icev">rotate3d(1, 2, 3, 45deg)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">x方向のベクトル</span>、第2引数に<span class="key">y方向のベクトル</span>、第3引数に<span class="key">z方向のベクトル</span>、第4引数に<span class="key">角度</span>を指定することで、要素が指定した軸を基準に回転します。
+                        <br>
+                        あまり使わないです。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">移動</div>
+            <div class="ic">
+                <p><span class="key">translate()</span>を利用することで、要素を移動できます。</p>
+                <div class="ice">
+                    <div class="icev">translate(10px, 50%)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">x軸方向の移動量</span>、第2引数に<span class="key">y軸方向の移動量</span>を指定することで、要素が移動します。
+                        <br>
+                        上記の場合は、右に10px、下に50%移動します。※「%」はその要素のサイズ基準
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">translateX()</span>を利用することで、要素をx軸方向に移動できます。</p>
+                <div class="ice">
+                    <div class="icev">translateX(30rem)</div>
+                    <div class="icee">
+                        引数に<span class="key">移動量</span>を指定することで、要素がx軸方向に移動します。
+                        <br>
+                        上記の場合は、右に30rem移動します。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">translateY()</span>を利用することで、要素をy軸方向に移動できます。</p>
+                <div class="ice">
+                    <div class="icev">translateY(-20%)</div>
+                    <div class="icee">
+                        引数に<span class="key">移動量</span>を指定することで、要素がy軸方向に移動します。
+                        <br>
+                        上記の場合は、上に20%移動します。※「%」はその要素のサイズ基準
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">translateZ()</span>を利用することで、要素をz軸方向に移動できます。</p>
+                <div class="ice">
+                    <div class="icev">translateZ(100px)</div>
+                    <div class="icee">
+                        引数に<span class="key">移動量</span>を指定することで、要素がz軸方向に移動します。
+                        <br>
+                        上記の場合は、手前に100px移動します。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">translate3d()</span>を利用することで、要素を移動できます。</p>
+                <div class="ice">
+                    <div class="icev">translate3d(100%, -20rem, 200px)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">x軸方向の移動量</span>、第2引数に<span class="key">y軸方向の移動量</span>、第3引数に<span class="key">z軸方向の移動量</span>を指定することで、要素が指定した分だけ移動します。
+                        <br>
+                        上記の場合は、右に100%、上に20rem、手前に200px移動します。 ※「%」はその要素のサイズ基準
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">拡大/縮小</div>
+            <div class="ic">
+                <p><span class="key">scale()</span>を利用することで、要素を拡大/縮小できます。</p>
+                <div class="ice">
+                    <div class="icev">scale(2, 0.5)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">x軸方向の割合</span>、第2引数に<span class="key">y軸方向の割合</span>を指定することで、要素が拡大/縮小します。
+                        <br>
+                        上記の場合は、x軸方向が2倍、y軸方向が0.5倍のサイズになります。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">scaleX()</span>を利用することで、要素をx軸方向に拡大/縮小できます。</p>
+                <div class="ice">
+                    <div class="icev">scaleX(1.5)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、要素がx軸方向に拡大/縮小します。
+                        <br>
+                        上記の場合は、x軸方向が1.5倍のサイズになります。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">scaleY()</span>を利用することで、要素をy軸方向に拡大/縮小できます。</p>
+                <div class="ice">
+                    <div class="icev">scaleY(0.75)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、要素がy軸方向に拡大/縮小します。
+                        <br>
+                        上記の場合は、y軸方向が0.75倍のサイズになります。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">scaleZ()</span>を利用することで、要素をz軸方向に拡大/縮小できます。</p>
+                <div class="ice">
+                    <div class="icev">scaleZ(2)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、要素がz軸方向に拡大/縮小します。
+                        <br>
+                        上記の場合は、z軸方向が2倍のサイズになります。
+                        <br>
+                        ほぼほぼ使いません。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">scale3d()</span>を利用することで、要素を拡大/縮小できます。</p>
+                <div class="ice">
+                    <div class="icev">scale3d(0.2, 1.2, 0.5)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">x軸方向の割合</span>、第2引数に<span class="key">y軸方向の割合</span>、第3引数に<span class="key">z軸方向の割合</span>を指定することで、要素が拡大/縮小します。
+                        <br>
+                        上記の場合は、x軸方向が0.2倍、y軸方向が1.2倍、z軸方向が0.5倍のサイズになります。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">ゆがみ</div>
+            <div class="ic">
+                <p><span class="key">skew()</span>を利用することで、要素をゆがめることができます。</p>
+                <div class="ice">
+                    <div class="icev">skew(20deg, -40deg)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">x軸方向の角度</span>、第2引数に<span class="key">y軸方向の角度</span>を指定することで、要素がゆがみます。
+                        <br>
+                        上記の場合は、x軸方向に20°、y軸方向に-40°ゆがんだ形になります。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">skewX()</span>を利用することで、要素をx軸方向にゆがめることができます。</p>
+                <div class="ice">
+                    <div class="icev">skewX(60deg)</div>
+                    <div class="icee">
+                        引数に<span class="key">角度</span>を指定することで、要素がx軸方向にゆがみます。
+                        <br>
+                        上記の場合は、x軸方向に60°ゆがんだ形になります。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">skewY()</span>を利用することで、要素をy軸方向にゆがめることができます。</p>
+                <div class="ice">
+                    <div class="icev">skewY(-15deg)</div>
+                    <div class="icee">
+                        引数に<span class="key">角度</span>を指定することで、要素がy軸方向にゆがみます。
+                        <br>
+                        上記の場合は、y軸方向に-15°ゆがんだ形になります。
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="i">
+            <div class="it">変換行列</div>
+            <div class="ic">
+                <p><span class="key">matrix()</span>を利用することで、要素を二次元同次変換行列を用いて変形できます。</p>
+                <div class="ice">
+                    <div class="icev">matrix(1, 0, 0, 1, 200, 300)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">x軸方向の拡大/縮小の割合</span>、第2引数に<span class="key">y軸方向のゆがみの角度の正接(tan)</span>、
+                        第3引数に<span class="key">x軸方向のゆがみの角度の正接(tan)</span>、第4引数に<span class="key">y軸方向の拡大/縮小の割合</span>、
+                        第5引数に<span class="key">x軸方向の移動量</span>、第6引数に<span class="key">y軸方向の移動量</span>
+                        を指定することで要素を変形できます。
+                        <br>
+                        matrix()を使用せずに、個別で設定することの方が圧倒的に多いです。
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic">
+                <p><span class="key">matrix3d()</span>を利用することで、要素を三次元同次変換行列を用いて変形できます。</p>
+                <div class="ice">
+                    <div class="icev">matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)</div>
+                    <div class="icee">
+                        引数は16個ありますが、覚える必要はないので省略します。
+                        <br>
+                        ブラウザ内部では、変形の処理が一つにまとめられてこの形式になることがあります。
+                        <br>
+                        まず使うことはないです。
+                        <br>
+                        上記は変形なしの場合の値です。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">変形</div>
+        <div class="view">
+            <div class="card">
+                CSSには、要素を変形させるためのプロパティがあります。
+                <br>
+                要素のレイアウト領域は変形前の位置やサイズのまま維持されるため、見た目上の大きさや位置、向きを変更したい場合に使用します。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="parent">
+                        <div class="box"></div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                        <button popovertarget="pop_help_view" class="ht" data-ht="transformの設定値について">?</button>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="変形">transform:</div>
+                        <div class="i">
+                            <input type="text" data-p="transform" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素の移動  【x軸方向の移動量 y軸方向の移動量】">translate:</div>
+                        <div class="i">
+                            <input type="text" data-p="translate" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素の拡大/縮小  【x軸方向の割合 y軸方向の割合】">scale:</div>
+                        <div class="i">
+                            <input type="text" data-p="scale" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素の回転  【回転角度】 ※z軸基準">rotate:</div>
+                        <div class="i">
+                            <input type="text" data-p="rotate" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="変形の基準  【x軸方向の位置 y軸方向の位置】">transform-origin:</div>
+                        <div class="i">
+                            <input type="text" data-p="transform-origin" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="子要素の3D変形の指定">transform-style:</div>
+                        <div class="i">
+                            <select data-p="transform-style">
+                                <option value="flat" selected>flat</option>
+                                <option value="preserve-3d">preserve-3d</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="奥行">perspective:</div>
+                        <div class="i">
+                            <input type="number" data-p="perspective" value="0" min="0" max="1000" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    
+                    
+
+                    
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const parent = document.querySelector(".parent");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "perspective"){
+                if(!v){
+                    parent.parentElement.style[p] = `unset`;
+                    return;
+                }
+                parent.parentElement.style[p] = `${v}${unit}`;
+                return;
+            }
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            parent.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+
+    
+</script>
+</body>
+</html>

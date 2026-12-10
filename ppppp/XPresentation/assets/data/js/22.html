@@ -1,0 +1,130 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="検索">
+                <span>検索</span>
+            </label>
+            <label>
+                <input type="checkbox" value="取得">
+                <span>取得</span>
+            </label>
+            <label>
+                <input type="checkbox" value="置換・変換">
+                <span>置換・変換</span>
+            </label>
+            <label>
+                <input type="checkbox" value="空白処理">
+                <span>空白処理</span>
+            </label>
+            <label>
+                <input type="checkbox" value="分割・結合">
+                <span>分割・結合</span>
+            </label>
+            <label>
+                <input type="checkbox" value="繰り返し">
+                <span>繰り返し</span>
+            </label>
+            <label>
+                <input type="checkbox" value="埋め込み">
+                <span>埋め込み</span>
+            </label>
+            <label>
+                <input type="checkbox" value="正規表現">
+                <span>正規表現</span>
+            </label>
+            <label>
+                <input type="checkbox" value="比較">
+                <span>比較</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="×">
+                <span>×</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">Stringメソッド(表)</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">種別</button></th>
+                            <th>メソッド</th>
+                            <th>説明</th>     
+                            <th><button popovertarget="fl2">破壊的</button></th>
+                            <th>構文</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>検索</td><td>includes()</td><td>指定文字列が含まれているか判定</td><td>×</td><td>includes(検索する文字列)</td></tr>
+<tr><td>検索</td><td>startsWith()</td><td>指定文字列で始まるか判定</td><td>×</td><td>startsWith(検索する文字列)</td></tr>
+<tr><td>検索</td><td>endsWith()</td><td>指定文字列で終わるか判定</td><td>×</td><td>endsWith(検索する文字列)</td></tr>
+<tr><td>検索</td><td>indexOf()</td><td>最初に見つかった位置を取得</td><td>×</td><td>indexOf(検索する文字列)</td></tr>
+<tr><td>検索</td><td>lastIndexOf()</td><td>最後に見つかった位置を取得</td><td>×</td><td>lastIndexOf(検索する文字列)</td></tr>
+<tr><td>検索</td><td>search()</td><td>正規表現で検索</td><td>×</td><td>search(正規表現)</td></tr>
+<tr><td>取得</td><td>slice()</td><td>指定範囲の文字列を取得</td><td>×</td><td>slice(開始位置[, 終了位置])</td></tr>
+<tr><td>取得</td><td>substring()</td><td>指定範囲の文字列を取得</td><td>×</td><td>substring(開始位置[, 終了位置])</td></tr>
+<tr><td>取得</td><td>at()</td><td>指定位置の文字を取得</td><td>×</td><td>at(位置)</td></tr>
+<tr><td>取得</td><td>charAt()</td><td>指定位置の文字を取得</td><td>×</td><td>charAt(位置)</td></tr>
+<tr><td>取得</td><td>length</td><td>文字数を取得　※フィールド</td><td>×</td><td>length</td></tr>
+<tr><td>置換・変換</td><td>replace()</td><td>最初に一致した文字列を置換</td><td>×</td><td>replace(検索文字列, 置換文字列)</td></tr>
+<tr><td>置換・変換</td><td>replaceAll()</td><td>一致した文字列を全て置換</td><td>×</td><td>replaceAll(検索文字列, 置換文字列)</td></tr>
+<tr><td>置換・変換</td><td>toUpperCase()</td><td>大文字へ変換</td><td>×</td><td>toUpperCase()</td></tr>
+<tr><td>置換・変換</td><td>toLowerCase()</td><td>小文字へ変換</td><td>×</td><td>toLowerCase()</td></tr>
+<tr><td>空白処理</td><td>trim()</td><td>前後の空白を削除</td><td>×</td><td>trim()</td></tr>
+<tr><td>空白処理</td><td>trimStart()</td><td>先頭の空白を削除</td><td>×</td><td>trimStart()</td></tr>
+<tr><td>空白処理</td><td>trimEnd()</td><td>末尾の空白を削除</td><td>×</td><td>trimEnd()</td></tr>
+<tr><td>分割・結合</td><td>split()</td><td>区切り文字で配列に分割</td><td>×</td><td>split(区切り文字)</td></tr>
+<tr><td>分割・結合</td><td>concat()</td><td>文字列を結合</td><td>×</td><td>concat(文字列)</td></tr>
+<tr><td>繰り返し</td><td>repeat()</td><td>指定回数文字列を繰り返す</td><td>×</td><td>repeat(回数)</td></tr>
+<tr><td>埋め込み</td><td>padStart()</td><td>指定文字で先頭を埋める</td><td>×</td><td>padStart(桁数, 埋める文字)</td></tr>
+<tr><td>埋め込み</td><td>padEnd()</td><td>指定文字で末尾を埋める</td><td>×</td><td>padEnd(桁数, 埋める文字)</td></tr>
+<tr><td>正規表現</td><td>match()</td><td>最初に正規表現に一致した結果を取得</td><td>×</td><td>match(正規表現)</td></tr>
+<tr><td>正規表現</td><td>matchAll()</td><td>正規表現に一致した全ての結果を取得</td><td>×</td><td>matchAll(正規表現)</td></tr>
+<tr><td>比較</td><td>localeCompare()</td><td>文字列を比較</td><td>×</td><td>localeCompare(比較文字列)</td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">@keyframes</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">@keyframes</span>はCSSアニメーションの動きを定義する仕組みです。
+                <br>
+                どのタイミングでどの状態になるかを時間軸で定義できます。
+                <br>
+                アニメーション名を指定し、「from-to」もしくは「%」でキーフレームを設定します。
+                <br>
+                定義したアニメーションは、適用したいセレクタに<span class="key">animation</span>プロパティで設定します。
+            </div>
+
+            <div class="ex_pre pre_css">
+<pre>
+/* from-to */
+@keyframes animation1 {
+    from{
+        filter: hue-rotate(0deg);
+    }
+    to{
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* % */
+@keyframes animation2 {
+    0%,100%{
+        opacity: 1;
+    }
+    50%{
+        opacity: 0;
+    }
+}
+
+/* アニメーションの適用 */
+.box{
+    /* [アニメーション名][実行時間][イージング][回数][実行前後のスタイル適用方法] */
+    /* [遅延時間][方向][実行状態]なども設定可能 */
+    animation: animation1 2s ease infinite both;
+}</pre>
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

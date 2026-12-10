@@ -1,0 +1,53 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">ループ処理のbreakとcontinue</div>
+        <div class="view">
+            <div class="card">
+                ループ処理では、途中で繰り返しを終了する<span class="key">break</span>や、
+                現在の繰り返し処理をスキップして次の処理へ進む<span class="key">continue</span>を使用できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l break (繰り返しを終了) */
+for (let i = 0; i &lt; 10; i++) {
+  if (i === 5) {
+    break;
+  }
+
+  console.log(i);
+} /*o 0 */ /*o 1 */ /*o 2 */ /*o 3 */ /*o 4 */ 
+
+
+/*l continue (現在の繰り返し処理をスキップ) */
+for (let i = 0; i &lt; 5; i++) {
+  if (i === 2) {
+    continue;
+  }
+
+  console.log(i);
+} /*o 0 */ /*o 1 */ /*o 3 */ /*o 4 */
+</pre>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

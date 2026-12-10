@@ -1,0 +1,65 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">変数</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptの変数の宣言には<span class="key">let</span>と<span class="key">var</span>があります。
+                <br>
+                <span class="key">let</span>はブロックスコープを持つ変数を宣言するためのキーワードです。
+                <br>
+                再代入は可能ですが、同じスコープ内での再宣言はできません。
+                <br>
+                <span class="key">var</span>は関数スコープを持つ変数を宣言するためのキーワードです。
+                <br>
+                再代入と再宣言が可能で、ブロック内で宣言した場合でもブロックの外から参照できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 変数の宣言 */
+let lx = 10;
+var vx = 10;
+
+/*e 再代入は両方とも可能 */
+lx = 20; // OK
+vx = 20; // OK
+
+/*a letは再宣言できない */
+let lx = 30; // エラー
+var lv = 30; // OK
+
+
+/* ブロック内で変数宣言 */
+if (true) {
+    let ly = 10;
+    var vy = 10;
+}
+
+/*a letは宣言したブロックの外からはアクセスはできない */
+console.log(ly); // エラー
+console.log(vy); // OK</pre>
+            </div>
+        </div>
+
+
+
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

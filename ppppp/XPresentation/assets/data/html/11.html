@@ -1,0 +1,136 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .code_view{
+            .v{
+                padding: 40px;
+                table{
+                    border-collapse: collapse;
+                    th, td{
+                        padding: 4px 8px;
+                        border: 1px solid var(--color-shadow);
+                    }
+                    thead{
+                        tr{
+                            background-color: var(--color-table);
+                            color: white;
+                        }
+                    }
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">&lt;table&gt;</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">&lt;table&gt;</span>は表(テーブル)を表す要素です。
+                <br>
+                行と列で構成された表形式のデータを表現するために使用します。
+            </div>
+
+            <div class="code_view">
+                <div class="ex_pre pre_html">
+<pre>
+&lt;!-- 【基本構文】 --&gt;
+&lt;table&gt;
+    &lt;!-- 【表のタイトル(省略可)】 --&gt;
+    &lt;caption>表のタイトル&lt;/caption&gt;
+
+    &lt;!-- 【列グループ(省略可)】 --&gt;
+    &lt;!-- 　列ごとにスタイルを当てたいときに使用　 --&gt;
+    &lt;colgroup&gt;
+        &lt;col class="col1"&gt;
+        &lt;col class="col2"&gt;
+    &lt;/colgroup&gt;
+
+    &lt;!-- 【ヘッダー(省略可)(最大で一つ)】 --&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;見出し1&lt;/th&gt;
+            &lt;th>見出し2&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+
+    &lt;!-- 【ボディ(省略可)(複数可)】 --&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;データ1&lt;/td&gt;
+            &lt;td&gt;データ2&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;データ3&lt;/td&gt;
+            &lt;td&gt;データ4&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+
+    &lt;!-- 【フッター(省略可)(最大で一つ)】 --&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;td&gt;合計&lt;/td&gt;
+            &lt;td&gt;100&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+                </div>
+
+                <div class="v">
+                    <table>
+                        <caption>表のタイトル</caption>
+
+                        <colgroup>
+                            <col class="col1" >
+                            <col class="col2">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                            <th>見出し1</th>
+                            <th>見出し2</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>データ1</td>
+                                <td>データ2</td>
+                            </tr>
+                            <tr>
+                                <td>データ3</td>
+                                <td>データ4</td>
+                            </tr>
+                        </tbody>
+
+                        <tfoot>
+                            <tr>
+                                <td>合計</td>
+                                <td>100</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

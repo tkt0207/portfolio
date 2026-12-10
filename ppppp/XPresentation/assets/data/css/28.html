@@ -1,0 +1,263 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 340px;
+
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 300px;
+                        text-align: right;
+                    }
+                }
+            }
+            .v{
+                overflow: hidden;
+            }
+        }
+        .parent{
+            width: 300px;
+            height: 300px;
+            outline: 4px solid var(--color-shadow);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            align-content: space-between;
+            justify-content: space-between;
+            place-items: center;
+            padding: 10px;
+            position: relative;
+            resize: both;
+            overflow: hidden;
+
+            .box1,
+            .box2,
+            .box3,
+            .box4{
+                flex-shrink: 0;
+                width: 60px;
+                height: 60px;
+                background-color: var(--color-js);
+                color: white;
+                text-align: center;
+                align-content: center;
+                font-weight: bold;
+                font-size: 1.5rem;
+            }
+
+            .box{
+                position: absolute;
+                width: 40px;
+                height: 40px;
+                background-color: var(--color-css);
+                border-radius: 99px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">アンカー</div>
+        <div class="view">
+            <div class="card">
+                CSSには、アンカー要素を基準として別の要素を配置できる、アンカーポジショニングという機能があります。
+                <br>
+                <span class="key">anchor-name</span>でアンカー名を定義し<span class="key">position-anchor</span>で定義したアンカー名を指定することで、アンカー要素を基準とした配置が可能になります。
+                <br>
+                配置位置は<span class="key">position-area</span>で設定できます。より細かく位置を調整したい場合は、topやleftなどの位置プロパティに<span class="key">anchor()</span>関数を指定して配置します。
+                <br>
+                ※アンカー要素を基準として配置する要素には、position: absoluteまたはfixedを指定する必要があります。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="parent">
+                        <div class="box1">1</div>
+                        <div class="box2">2</div>
+                        <div class="box3">3</div>
+                        <div class="box4">4</div> 
+                        <div class="box"></div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">箱1</div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アンカー名 ※必ず「--」始まりで設定">anchor-name:</div>
+                        <div class="i">
+                            <input type="text" data-p="anchor-name" data-c="box1" value="--box1" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アンカー名の参照範囲 ※指定するとその範囲内でしかアンカー名を参照できなくなる">anchor-scope:</div>
+                        <div class="i">
+                            <input type="text" data-p="anchor-scope" data-c="box1" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_label">箱2</div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アンカー名 ※必ず「--」始まりで設定">anchor-name:</div>
+                        <div class="i">
+                            <input type="text" data-p="anchor-name" data-c="box2" value="--box2" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アンカー名の参照範囲 ※指定するとその範囲内でしかアンカー名を参照できなくなる">anchor-scope:</div>
+                        <div class="i">
+                            <input type="text" data-p="anchor-scope" data-c="box2" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_label">箱3</div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アンカー名 ※必ず「--」始まりで設定">anchor-name:</div>
+                        <div class="i">
+                            <input type="text" data-p="anchor-name" data-c="box3" value="--box3" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アンカー名の参照範囲 ※指定するとその範囲内でしかアンカー名を参照できなくなる">anchor-scope:</div>
+                        <div class="i">
+                            <input type="text" data-p="anchor-scope" data-c="box3" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_label">箱4</div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アンカー名 ※必ず「--」始まりで設定">anchor-name:</div>
+                        <div class="i">
+                            <input type="text" data-p="anchor-name" data-c="box4" value="--box4" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アンカー名の参照範囲 ※指定するとその範囲内でしかアンカー名を参照できなくなる">anchor-scope:</div>
+                        <div class="i">
+                            <input type="text" data-p="anchor-scope" data-c="box4" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    
+
+                    <div class="o_label">プロパティ</div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="基準とするアンカー名">position-anchor:</div>
+                        <div class="i">
+                            <input type="text" data-p="position-anchor" data-c="box" value="--box1" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+    
+                    <div class="o_item">
+                        <div class="t ht" data-ht="配置エリア">position-area:</div>
+                        <div class="i">
+                            <select data-p="position-area" data-c="box">
+                                <option value="none" selected>none</option>
+                                <option value="top left">top left</option>
+                                <option value="top">top</option>
+                                <option value="top right">top right</option>
+                                <option value="left">left</option>
+                                <option value="center">center</option>
+                                <option value="right">right</option>
+                                <option value="bottom left">bottom left</option>
+                                <option value="bottom">bottom</option>
+                                <option value="bottom right">bottom right</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素がはみ出す場合の配置方法の基準">position-try-order:</div>
+                        <div class="i">
+                            <select data-p="position-try-order" data-c="box">
+                                <option value="normal" selected>normal</option>
+                                <option value="most-width">most-width</option>
+                                <option value="most-height">most-height</option>
+                                <option value="most-block-size">most-block-size</option>
+                                <option value="most-inline-size">most-inline-size</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素がはみ出す場合の配置方法">position-try-fallbacks:</div>
+                        <div class="i">
+                            <select data-p="position-try-fallbacks" data-c="box">
+                                <option value="none" selected>none</option>
+                                <option value="flip-block">flip-block</option>
+                                <option value="flip-inline">flip-inline</option>
+                                <option value="flip-start">flip-start</option>
+                                <option value="flip-x">flip-x</option>
+                                <option value="flip-y">flip-y</option>
+                                <option value="top">top</option>
+                                <option value="right">right</option>
+                                <option value="bottom">bottom</option>
+                                <option value="left">left</option>
+                                <option value="center">center</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+            const c = target.dataset.c;
+
+            const b = document.querySelector(`.${c}`);
+            if(!b) return;
+
+            if(!v){
+                b.style[p] = `unset`;
+                return;
+            }
+            b.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            const c = target.dataset.c;
+
+            const b = document.querySelector(`.${c}`);
+            if(!b) return;
+
+            b.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+    
+</script>
+</body>
+</html>

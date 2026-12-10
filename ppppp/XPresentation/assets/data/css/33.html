@@ -1,0 +1,140 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .code_view{
+            .v{
+                padding: 40px;
+                .box{
+                    font-weight: bold;
+                    position: relative;
+                    /* width: 50px; */
+                    /* height: 50px; */
+                    padding-inline: 1rem;
+                    aspect-ratio: 1/1;
+                    border-radius: 10px;
+                    align-content: center;
+                    color: var(--color-main);
+
+                    /* 装飾 */
+                    &::before{
+                        content: "";
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        border-radius: inherit;
+                        border: 4px solid skyblue;
+                        filter: blur(2px);
+                    }
+
+                    /* ツールチップ */
+                    &::after{
+                        content: "ツールチップ";
+                        position: absolute;
+                        top: 100%;
+                        left: 50%;
+                        translate: -50% -4px;
+                        display: block;
+                        white-space: nowrap;
+                        width: fit-content;
+                        padding: 4px 8px;
+                        margin-top: 4px;
+                        font-size: 0.75rem;
+                        color: gray;
+                        border: 2px solid gray;
+                        background-color: white;
+                        opacity: 0;
+                    }
+
+                    /* ホバー時にツールチップ表示 */
+                    &:hover::after{
+                        opacity: 1;
+                        translate: -50% 0px;
+                        transition: opacity 0.2s ease 0.5s,
+                                    translate 0.4s ease 0.5s;
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】::beforeと::after</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">::before</span>と<span class="key">::after</span>は要素の前後に仮想的な要素を生成する疑似要素です。
+                <br>
+                これらの疑似要素を表示するには<span class="key">content</span>プロパティの設定が必須です。
+                <br>
+                テキストやアイコンを追加する用途だけでなく、position: absoluteと組み合わせて装飾を表示したり、ホバー時の説明やツールチップを表示したりする用途でもよく利用されます。
+            </div>
+
+            <div class="code_view">
+                <div class="ex_pre pre_css">
+<pre>
+.box{
+    position: relative;
+    padding-inline: 1rem;
+    aspect-ratio: 1/1;
+    align-content: center;
+
+    /* 装飾 */
+    &::before{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        border: 4px solid skyblue;
+        filter: blur(2px);
+    }
+
+    /* ツールチップ */
+    &::after{
+        content: "ツールチップ";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        translate: -50% -4px;
+        display: block;
+        white-space: nowrap;
+        width: fit-content;
+        padding: 4px 8px;
+        margin-top: 4px;
+        font-size: 0.75rem;
+        color: gray;
+        border: 2px solid gray;
+        background-color: white;
+        opacity: 0;
+    }
+
+    /* ホバー時にツールチップ表示 */
+    &:hover::after{
+        opacity: 1;
+        translate: -50% 0px;
+        transition: opacity 0.2s ease 0.5s,
+                    translate 0.4s ease 0.5s;
+    }
+}</pre>
+                </div>
+                <div class="v">
+                    <div class="box">
+                        box
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

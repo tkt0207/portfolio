@@ -1,0 +1,386 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">イベントターゲットのメソッド</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">インターフェース</button></th>
+                            <th><button popovertarget="fl2"></button></th>
+                            <th>メソッド</th>
+                            <th>説明</th>     
+                            <th>注意</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>EventTarget</td><td class="center">★</td><td>addEventListener()</td><td>イベントリスナーを登録する</td><td></td></tr>
+<tr><td>EventTarget</td><td class="center">★</td><td>dispatchEvent()</td><td>イベントを発火する</td><td></td></tr>
+<tr><td>EventTarget</td><td class="center">★</td><td>removeEventListener()</td><td>イベントリスナーを解除する</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>alert()</td><td>警告ダイアログ表示</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>atob()</td><td>Base64文字列をデコードしてバイナリ文字列を返す</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>btoa()</td><td>バイナリ文字列をBase64文字列にエンコード</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>cancelAnimationFrame()</td><td>requestAnimationFrame取消</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>cancelIdleCallback()</td><td>requestIdleCallback取消</td><td>※Safari非対応</td></tr>
+<tr><td>Window</td><td class="center">★</td><td>clearInterval()</td><td>interval停止</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>clearTimeout()</td><td>timeout停止</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>close()</td><td>ウィンドウを閉じる</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>confirm()</td><td>OK/Cancelダイアログを表示</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>createImageBitmap()</td><td>画像ソースから非同期でImageBitmapを生成</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>fetch()</td><td>HTTPリクエスト送信</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>focus()</td><td>ウィンドウへフォーカス</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>getComputedStyle()</td><td>要素に適用されたCSSの計算済みスタイルを取得</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>getSelection()</td><td>現在のテキスト選択範囲を表すSelectionオブジェクトを取得</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>matchMedia()</td><td>メディアクエリ評価</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>moveBy()</td><td>ウィンドウを現在位置から指定量だけ移動</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>moveTo()</td><td>ウィンドウをスクリーン上の指定座標へ移動</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>open()</td><td>URLを指定して新しいブラウジングコンテキストを開く</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>postMessage()</td><td>他のWindowへメッセージを送信</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>print()</td><td>印刷ダイアログを表示</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>prompt()</td><td>入力ダイアログを表示</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>queueMicrotask()</td><td>マイクロタスクキューにコールバックを登録</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>reportError()</td><td>エラー報告</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>requestAnimationFrame()</td><td>次の画面再描画前に実行するコールバックを登録</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>requestIdleCallback()</td><td>ブラウザーのアイドル期間に実行するコールバックを登録</td><td>※Safari非対応</td></tr>
+<tr><td>Window</td><td class="center"></td><td>resizeBy()</td><td>サイズ相対変更</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>resizeTo()</td><td>サイズ絶対変更</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>scroll()</td><td>指定した座標へスクロール</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>scrollBy()</td><td>現在位置から指定量だけスクロール</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>scrollTo()</td><td>指定座標にスクロール</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>setInterval()</td><td>定期実行</td><td></td></tr>
+<tr><td>Window</td><td class="center">★</td><td>setTimeout()</td><td>遅延実行</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>stop()</td><td>読み込み停止</td><td></td></tr>
+<tr><td>Window</td><td class="center"></td><td>structuredClone()</td><td>オブジェクト深コピー</td><td></td></tr>
+<tr><td>Node</td><td class="center">★</td><td>appendChild()</td><td>子ノードを末尾へ追加</td><td></td></tr>
+<tr><td>Node</td><td class="center">★</td><td>cloneNode()</td><td>ノード複製</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>compareDocumentPosition()</td><td>2つのノードの文書内での位置関係をビットフラグで返す</td><td></td></tr>
+<tr><td>Node</td><td class="center">★</td><td>contains()</td><td>指定ノードが自身または自身の子孫に含まれるか判定</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>getRootNode()</td><td>ノードが属するツリーのルートノードを取得</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>hasChildNodes()</td><td>子ノードを持っているか判定</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>insertBefore()</td><td>子ノードを指定位置へ挿入</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>isDefaultNamespace()</td><td>デフォルト名前空間判定</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>isEqualNode()</td><td>2つのノードの種類・名前・属性・内容が等しいか判定</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>isSameNode()</td><td>同一インスタンス判定</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>lookupNamespaceURI()</td><td>URI取得</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>lookupPrefix()</td><td>Prefix取得</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>normalize()</td><td>隣接するTextノードを結合し、空のTextノードを削除</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>removeChild()</td><td>子ノードを削除</td><td></td></tr>
+<tr><td>Node</td><td class="center"></td><td>replaceChild()</td><td>子ノードを置換</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>after()</td><td>自身の後ろへノード挿入</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>appendData()</td><td>文字列追加</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>before()</td><td>自身の前へノード挿入</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>deleteData()</td><td>文字列削除</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>insertData()</td><td>指定位置へ文字列挿入</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>remove()</td><td>ノード削除</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>replaceData()</td><td>文字列置換</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>replaceWith()</td><td>ノード置換</td><td></td></tr>
+<tr><td>CharacterData</td><td class="center"></td><td>substringData()</td><td>部分文字列取得</td><td></td></tr>
+<tr><td>Text </td><td class="center"></td><td>splitText()</td><td>TextNodeを分割</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>parseHTML()</td><td>(Static)HTML文字列を解析</td><td>※Safari非対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>parseHTMLUnsafe()</td><td>(Static)サニタイズなしでHTML解析</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>adoptNode()</td><td>他のDocumentに属するノードを現在のDocumentへ移管</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>append()</td><td>要素・文字列を末尾へ追加(複数可)</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>ariaNotify()</td><td>支援技術へ通知</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>caretPositionFromPoint()</td><td>座標からキャレット取得</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createAttribute()</td><td>Attr生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createAttributeNS()</td><td>名前空間付きAttr生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createCDATASection()</td><td>CDATA生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createComment()</td><td>コメント生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createDocumentFragment()</td><td>DocumentFragment生成</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>createElement()</td><td>Element生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createElementNS()</td><td>名前空間付きElement生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createExpression()</td><td>XPath式生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createNodeIterator()</td><td>NodeIterator生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createProcessingInstruction()</td><td>ProcessingInstruction生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createRange()</td><td>Range生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createTextNode()</td><td>TextNode生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>createTreeWalker()</td><td>TreeWalker生成</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>elementFromPoint()</td><td>座標にある最前面のElementを取得</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>elementsFromPoint()</td><td>座標にあるElementを重なり順で取得</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>evaluate()</td><td>XPath実行</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>exitFullscreen()</td><td>Fullscreen終了</td><td>※IOS部分対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>exitPictureInPicture()</td><td>PiP終了</td><td>※Android非対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>exitPointerLock()</td><td>PointerLock解除</td><td>※IOS非対応</td></tr>
+<tr><td>Document </td><td class="center"></td><td>getAnimations()</td><td>実行中アニメーション取得</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>getElementById()</td><td>指定したidを持つ要素を取得</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>getElementsByClassName()</td><td>指定したクラス名を持つ子孫要素をライブHTMLCollectionで取得</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>getElementsByName()</td><td>指定したnameを持つ子孫要素をライブNodeListで取得</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>getElementsByTagName()</td><td>指定したタグの子孫要素をライブHTMLCollectionで取得</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>getElementsByTagNameNS()</td><td>名前空間タグ検索</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>getSelection()</td><td>現在のテキスト選択範囲を表すSelectionオブジェクトを取得</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>hasFocus()</td><td>フォーカス保持確認</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>hasStorageAccess()</td><td>Storageアクセス確認</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>importNode()</td><td>他のDocumentに属するノードを現在のDocumentへ複製</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>moveBefore()</td><td>指定位置へ移動</td><td>※Safari非対応</td></tr>
+<tr><td>Document </td><td class="center">★</td><td>prepend()</td><td>要素・文字列を先頭へ追加(複数可)</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>querySelector()</td><td>CSSセレクタ検索</td><td></td></tr>
+<tr><td>Document </td><td class="center">★</td><td>querySelectorAll()</td><td>CSSセレクタ複数検索</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>replaceChildren()</td><td>既存のすべての子ノードを削除し、指定したノードや文字列に置き換え</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>requestStorageAccess()</td><td>Storageアクセス要求</td><td></td></tr>
+<tr><td>Document </td><td class="center"></td><td>startViewTransition()</td><td>ViewTransition開始</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>append()</td><td>要素・文字列を末尾へ追加(複数可)</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>getElementById()</td><td>id検索</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>moveBefore()</td><td>指定位置へ移動</td><td>※Safari非対応</td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>prepend()</td><td>要素・文字列を先頭へ追加(複数可)</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>querySelector()</td><td>CSSセレクターに一致する始めの要素を取得</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>querySelectorAll()</td><td>CSSセレクターに一致するすべての要素を静的NodeListで取得</td><td></td></tr>
+<tr><td>DocumentFragment</td><td class="center"></td><td>replaceChildren()</td><td>既存のすべての子ノードを削除し、指定したノードや文字列に置き換え</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>getAnimations()</td><td>実行中アニメーション取得</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>getHTML()</td><td>Shadow DOM のHTML取得</td><td></td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>setHTML()</td><td>安全にHTML設定</td><td>※Safari非対応</td></tr>
+<tr><td>ShadowRoot</td><td class="center"></td><td>setHTMLUnsafe()</td><td>HTMLをそのまま設定</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>after()</td><td>自身の直後へノードを挿入</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>animate()</td><td>アニメーションを実行</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>append()</td><td>要素・文字列を末尾へ追加(複数可)</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>ariaNotify()</td><td>支援技術へ通知</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>attachShadow()</td><td>ShadowRootを生成</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>before()</td><td>自身の直前へノードを挿入</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>checkVisibility()</td><td>要素がレンダリング上可視かどうかを判定</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>closest()</td><td>自身から祖先方向へCSSセレクターに一致する最も近い要素を取得</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>computedStyleMap()</td><td>Typed OM形式でCSS取得</td><td>※Firefox非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>getAnimations()</td><td>実行中アニメーション取得</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>getAttribute()</td><td>属性値取得</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>getAttributeNames()</td><td>属性名一覧取得</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>getAttributeNode()</td><td>Attr取得</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>getAttributeNodeNS()</td><td>名前空間付きAttr取得</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>getAttributeNS()</td><td>名前空間付き属性取得</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>getBoundingClientRect()</td><td>ビューポートを基準とした要素の位置とサイズをDOMRectで取得</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>getClientRects()</td><td>要素の各ボックスの位置とサイズをDOMRectListで取得</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>getElementsByClassName()</td><td>class検索</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>getElementsByTagName()</td><td>タグ検索</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>getElementsByTagNameNS()</td><td>名前空間タグ検索</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>getHTML()</td><td>HTML文字列取得</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>hasAttribute()</td><td>属性存在確認</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>hasAttributeNS()</td><td>名前空間属性存在確認</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>hasAttributes()</td><td>属性を持つか確認</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>hasPointerCapture()</td><td>Pointer Capture状態確認</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>insertAdjacentElement()</td><td>指定位置へ要素挿入</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>insertAdjacentHTML()</td><td>指定位置へHTML挿入</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>insertAdjacentText()</td><td>指定位置へテキスト挿入</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>matches()</td><td>自身が指定したCSSセレクターに一致するか判定</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>moveBefore()</td><td>指定ノード前へ移動</td><td>※Safari非対応</td></tr>
+<tr><td>Element </td><td class="center">★</td><td>prepend()</td><td>要素・文字列を先頭へ追加(複数可)</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>querySelector()</td><td>CSSセレクターに一致する始めの要素を取得</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>querySelectorAll()</td><td>CSSセレクターに一致するすべての要素を静的NodeListで取得</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>releasePointerCapture()</td><td>Pointer Capture解除</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>remove()</td><td>要素削除</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>removeAttribute()</td><td>属性削除</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>removeAttributeNode()</td><td>Attr削除</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>removeAttributeNS()</td><td>名前空間属性削除</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>replaceChildren()</td><td>既存のすべての子ノードを削除し、指定したノードや文字列に置き換え</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>replaceWith()</td><td>要素置換</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>requestFullscreen()</td><td>Fullscreen開始</td><td>※IOS部分対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>requestPointerLock()</td><td>Pointer Lock開始</td><td>※IOS非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>scroll()</td><td>スクロール</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scrollBy()</td><td>相対スクロール</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scrollIntoView()</td><td>要素位置までスクロール</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>scrollTo()</td><td>絶対スクロール</td><td></td></tr>
+<tr><td>Element </td><td class="center">★</td><td>setAttribute()</td><td>属性設定</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>setAttributeNode()</td><td>Attr設定</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>setAttributeNodeNS()</td><td>名前空間Attr設定</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>setAttributeNS()</td><td>名前空間属性設定</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>setHTML()</td><td>安全にHTML設定</td><td>※Safari非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>setHTMLUnsafe()</td><td>HTML設定</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>setPointerCapture()</td><td>Pointer Capture開始</td><td></td></tr>
+<tr><td>Element </td><td class="center"></td><td>startViewTransition()</td><td>View Transition開始</td><td>※Firefox、Safari非対応</td></tr>
+<tr><td>Element </td><td class="center"></td><td>toggleAttribute()</td><td>属性ON/OFF切替</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>attachInternals()</td><td>ElementInternals取得</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>blur()</td><td>フォーカス解除</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>click()</td><td>clickイベント発火</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>focus()</td><td>フォーカス設定</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>hidePopover()</td><td>Popoverを閉じる</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center">★</td><td>showPopover()</td><td>Popoverを表示</td><td></td></tr>
+<tr><td>HTMLElement</td><td class="center"></td><td>togglePopover()</td><td>Popover開閉切替</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>checkValidity()</td><td>フォーム全体の妥当性を検証</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>reportValidity()</td><td>制約検証を行い、不正な場合はエラー表示</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center"></td><td>requestSubmit()</td><td>フォームの制約検証を行ったうえでsubmitイベントを発火して送信</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center">★</td><td>reset()</td><td>フォームを初期値へ戻す</td><td></td></tr>
+<tr><td>HTMLFormElement</td><td class="center">★</td><td>submit()</td><td>制約検証とsubmitイベントを経由せずにフォームを送信</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>checkValidity()</td><td>入力値の妥当性を検証</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>reportValidity()</td><td>制約検証を行い、不正な場合はエラー表示</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>select()</td><td>テキストを全選択</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>setCustomValidity()</td><td>独自エラーメッセージ設定</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>setRangeText()</td><td>指定範囲の文字列置換</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>setSelectionRange()</td><td>選択範囲設定</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>showPicker()</td><td>ピッカー表示</td><td></td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>stepDown()</td><td>値を減少</td><td>※Firefox非対応</td></tr>
+<tr><td>HTMLInputElement</td><td class="center"></td><td>stepUp()</td><td>値を増加</td><td>※Firefox非対応</td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>checkValidity()</td><td>妥当性検証</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>reportValidity()</td><td>制約検証を行い、不正な場合はエラー表示</td><td></td></tr>
+<tr><td>HTMLButtonElement</td><td class="center"></td><td>setCustomValidity()</td><td>独自エラーメッセージ設定</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>add()</td><td>option追加</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>checkValidity()</td><td>妥当性検証</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>item()</td><td>index指定取得</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>namedItem()</td><td>name/id指定取得</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>remove()</td><td>option削除</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>reportValidity()</td><td>制約検証を行い、不正な場合はエラー表示</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>setCustomValidity()</td><td>独自エラー設定</td><td></td></tr>
+<tr><td>HTMLSelectElement</td><td class="center"></td><td>showPicker()</td><td>セレクトUI表示</td><td>※Safari非対応</td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>checkValidity()</td><td>妥当性検証</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>reportValidity()</td><td>制約検証を行い、不正な場合はエラー表示</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>select()</td><td>全選択</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>setCustomValidity()</td><td>独自エラー設定</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>setRangeText()</td><td>部分置換</td><td></td></tr>
+<tr><td>HTMLTextAreaElement</td><td class="center"></td><td>setSelectionRange()</td><td>選択範囲設定</td><td></td></tr>
+<tr><td>HTMLAnchorElement</td><td class="center"></td><td>toString()</td><td>href文字列取得</td><td></td></tr>
+<tr><td>HTMLImageElement</td><td class="center"></td><td>decode()</td><td>画像のデコード完了を待つPromiseを返す</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>addTextTrack()</td><td>字幕トラック追加</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>canPlayType()</td><td>指定したメディア形式を再生できるを返す</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>captureStream()</td><td>メディアの再生内容をMediaStreamとして取得</td><td>※Safari非対応</td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>load()</td><td>メディアを再読み込み</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>pause()</td><td>メディアを一時停止</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center">★</td><td>play()</td><td>メディアを再生</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>setMediaKeys()</td><td>DRMキー設定</td><td></td></tr>
+<tr><td>HTMLMediaElement</td><td class="center"></td><td>setSinkId()</td><td>出力デバイス変更</td><td>※スマホ(Safari以外)非対応</td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>cancelVideoFrameCallback()</td><td>コールバック取消</td><td></td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>getVideoPlaybackQuality()</td><td>再生品質取得</td><td></td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>requestPictureInPicture()</td><td>PiP開始</td><td>※Firefox(Android)非対応</td></tr>
+<tr><td>HTMLVideoElement</td><td class="center"></td><td>requestVideoFrameCallback()</td><td>フレーム毎コールバック</td><td></td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>close()</td><td>ダイアログ閉じる</td><td></td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>requestClose()</td><td>閉じる要求</td><td></td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>show()</td><td>ダイアログをモードレス状態で表示</td><td></td></tr>
+<tr><td>HTMLDialogElement</td><td class="center"></td><td>showModal()</td><td>ダイアログをモーダル状態で表示</td><td></td></tr>
+<tr><td>HTMLAreaElement</td><td class="center"></td><td>toString()</td><td>href文字列取得</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center"></td><td>captureStream()</td><td>CanvasをMediaStream化</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center">★</td><td>getContext()</td><td>描画コンテキスト取得</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center"></td><td>toBlob()</td><td>Canvasの描画内容をBlob形式に非同期変換</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center"></td><td>toDataURL()</td><td>Canvasの描画内容をData URL形式に変換</td><td></td></tr>
+<tr><td>HTMLCanvasElement</td><td class="center"></td><td>transferControlToOffscreen()</td><td>OffscreenCanvasへ移行</td><td></td></tr>
+<tr><td>HTMLEmbedElement</td><td class="center"></td><td>getSVGDocument()</td><td>埋め込まれたSVGのDocument取得</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>checkValidity()</td><td>妥当性検証</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>reportValidity()</td><td>制約検証を行い、不正な場合はエラー表示</td><td></td></tr>
+<tr><td>HTMLFieldSetElement</td><td class="center"></td><td>setCustomValidity()</td><td>独自エラー設定</td><td></td></tr>
+<tr><td>HTMLIFrameElement</td><td class="center"></td><td>getSVGDocument()</td><td>iframe内SVGのDocument取得</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>checkValidity()</td><td>妥当性検証</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>getSVGDocument()</td><td>SVG Document取得</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>reportValidity()</td><td>制約検証を行い、不正な場合はエラー表示</td><td></td></tr>
+<tr><td>HTMLObjectElement</td><td class="center"></td><td>setCustomValidity()</td><td>独自エラー設定</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>checkValidity()</td><td>妥当性検証</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>reportValidity()</td><td>制約検証を行い、不正な場合はエラー表示</td><td></td></tr>
+<tr><td>HTMLOutputElement</td><td class="center"></td><td>setCustomValidity()</td><td>独自エラー設定</td><td></td></tr>
+<tr><td>HTMLScriptElement</td><td class="center"></td><td>supports()</td><td>(Static)Script Type対応判定</td><td></td></tr>
+<tr><td>HTMLSlotElement</td><td class="center"></td><td>assign()</td><td>slotへ要素割当</td><td></td></tr>
+<tr><td>HTMLSlotElement</td><td class="center"></td><td>assignedElements()</td><td>slotに割り当てられたElementを取得</td><td></td></tr>
+<tr><td>HTMLSlotElement</td><td class="center"></td><td>assignedNodes()</td><td>slotに割り当てられたノードを取得</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>createCaption()</td><td>caption作成</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>createTBody()</td><td>tbody作成</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>createTFoot()</td><td>tfoot作成</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>createTHead()</td><td>thead作成</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>deleteCaption()</td><td>caption削除</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>deleteRow()</td><td>行削除</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>deleteTFoot()</td><td>tfoot削除</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>deleteTHead()</td><td>thead削除</td><td></td></tr>
+<tr><td>HTMLTableElement</td><td class="center"></td><td>insertRow()</td><td>行追加</td><td></td></tr>
+<tr><td>HTMLTableRowElement</td><td class="center"></td><td>deleteCell()</td><td>セル削除</td><td></td></tr>
+<tr><td>HTMLTableRowElement</td><td class="center"></td><td>insertCell()</td><td>セル追加</td><td></td></tr>
+<tr><td>HTMLTableSectionElement</td><td class="center"></td><td>deleteRow()</td><td>行削除</td><td></td></tr>
+<tr><td>HTMLTableSectionElement</td><td class="center"></td><td>insertRow()</td><td>行追加</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>blur()</td><td>フォーカス解除</td><td></td></tr>
+<tr><td>SVGElement</td><td class="center"></td><td>focus()</td><td>フォーカス設定</td><td></td></tr>
+<tr><td>MathMLElement</td><td class="center"></td><td>blur()</td><td>フォーカス解除</td><td></td></tr>
+<tr><td>MathMLElement</td><td class="center"></td><td>focus()</td><td>フォーカス設定</td><td></td></tr>
+<tr><td>AbortSignal</td><td class="center"></td><td>abort()</td><td>(Static)中断済みSignal生成</td><td></td></tr>
+<tr><td>AbortSignal</td><td class="center"></td><td>any()</td><td>(Static)複数Signalを合成</td><td></td></tr>
+<tr><td>AbortSignal</td><td class="center"></td><td>timeout()</td><td>(Static)指定時間後に中断するSignal生成</td><td></td></tr>
+<tr><td>AbortSignal</td><td class="center"></td><td>throwIfAborted()</td><td>AbortSignalが中断済みの場合、例外送出</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>abort()</td><td>読み込み中断</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>readAsArrayBuffer()</td><td>ArrayBufferとして読込</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>readAsBinaryString()</td><td>バイナリ文字列として読込</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>readAsDataURL()</td><td>DataURLとして読込</td><td></td></tr>
+<tr><td>FileReader</td><td class="center"></td><td>readAsText()</td><td>テキストとして読込</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>close()</td><td>接続終了</td><td></td></tr>
+<tr><td>WebSocket</td><td class="center"></td><td>send()</td><td>データ送信</td><td></td></tr>
+<tr><td>EventSource</td><td class="center"></td><td>close()</td><td>SSE接続終了</td><td></td></tr>
+<tr><td>Worker</td><td class="center"></td><td>postMessage()</td><td>ワーカーへメッセージ送信</td><td></td></tr>
+<tr><td>Worker</td><td class="center"></td><td>terminate()</td><td>Workerを即時終了し、実行中の処理を停止</td><td></td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+function set_filter_items(fl, table, col_no){
+    if(!fl) return;
+    if(!table) return;
+
+    const tbody = table.querySelector("tbody");
+    const trs = tbody.querySelectorAll("tr");
+    const set = new Set();
+
+    trs.forEach(tr => {
+        const tds = tr.querySelectorAll("td");
+        set.add(tds[col_no].textContent);
+    })
+
+    const flist = fl.querySelector(".f_list");
+
+    for (const val of set) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = val;
+        const span = document.createElement("span");
+        span.innerHTML = val;   
+        
+        label.appendChild(input);
+        label.appendChild(span);
+        flist.appendChild(label);
+    }
+}
+
+const fl1 = document.querySelector("#fl1");
+
+const table = document.querySelector(".table_block")?.querySelector("table");
+
+set_filter_items(fl1, table, 0);
+
+</script>
+</body>
+</html>

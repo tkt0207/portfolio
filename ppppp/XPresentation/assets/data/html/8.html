@@ -1,0 +1,233 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+<style>
+.list{
+    --head-width: 140px;
+    --body-width: 500px;
+    /* align-items: start; */
+}
+.list_item{
+    --in-color: var(--color-html);
+
+    &:nth-of-type(n + 2){
+        --in-color: var(--color-css);
+    }
+}
+
+</style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="a ">
+                <span>a</span>
+            </label>
+            <label>
+                <input type="checkbox" value="link">
+                <span>link</span>
+            </label>
+            <label>
+                <input type="checkbox" value="form">
+                <span>form</span>
+            </label>
+            <label>
+                <input type="checkbox" value="input">
+                <span>input</span>
+            </label>
+            <label>
+                <input type="checkbox" value="label">
+                <span>label</span>
+            </label>
+            <label>
+                <input type="checkbox" value="select">
+                <span>select</span>
+            </label>
+            <label>
+                <input type="checkbox" value="option">
+                <span>option</span>
+            </label>
+            <label>
+                <input type="checkbox" value="textarea">
+                <span>textarea</span>
+            </label>
+            <label>
+                <input type="checkbox" value="button">
+                <span>button</span>
+            </label>
+            <label>
+                <input type="checkbox" value="img">
+                <span>img</span>
+            </label>
+            <label>
+                <input type="checkbox" value="video">
+                <span>video</span>
+            </label>
+            <label>
+                <input type="checkbox" value="audio">
+                <span>audio</span>
+            </label>
+            <label>
+                <input type="checkbox" value="source">
+                <span>source</span>
+            </label>
+            <label>
+                <input type="checkbox" value="canvas">
+                <span>canvas</span>
+            </label>
+            <label>
+                <input type="checkbox" value="track">
+                <span>track</span>
+            </label>
+            <label>
+                <input type="checkbox" value="td">
+                <span>td</span>
+            </label>
+            <label>
+                <input type="checkbox" value="th">
+                <span>th</span>
+            </label>
+            <label>
+                <input type="checkbox" value="iframe">
+                <span>iframe</span>
+            </label>
+            <label>
+                <input type="checkbox" value="script">
+                <span>script</span>
+            </label>
+            <label>
+                <input type="checkbox" value="meta">
+                <span>meta</span>
+            </label>
+            <label>
+                <input type="checkbox" value="link">
+                <span>link</span>
+            </label>
+            <label>
+                <input type="checkbox" value="style">
+                <span>style</span>
+            </label>
+            <label>
+                <input type="checkbox" value="svg">
+                <span>svg</span>
+            </label>
+
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">専用属性の例</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th>カテゴリ</th>
+                            <th>属性名</th>
+                            <th><button popovertarget="fl1">対象要素</button></th>
+                            <th>概要</th>     
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>リンク・外部リソース</td><td>href</td><td>a </td><td>遷移先・参照先URL</td></tr>
+<tr><td>リンク・外部リソース</td><td>target</td><td>a </td><td>リンクの開き方（_blank など）</td></tr>
+<tr><td>リンク・外部リソース</td><td>rel</td><td>a </td><td>関係性（noopener, nofollow など）</td></tr>
+<tr><td>リンク・外部リソース</td><td>media</td><td>link</td><td>適用メディア（screen, print）</td></tr>
+<tr><td>リンク・外部リソース</td><td>type</td><td>link</td><td>リソースのMIMEタイプ</td></tr>
+<tr><td>フォーム・入力</td><td>action</td><td>form</td><td>送信先URL</td></tr>
+<tr><td>フォーム・入力</td><td>method</td><td>form</td><td>GET / POST</td></tr>
+<tr><td>フォーム・入力</td><td>enctype</td><td>form</td><td>送信形式（multipart/form-data など）</td></tr>
+<tr><td>フォーム・入力</td><td>autocomplete</td><td>form, input</td><td>自動補完の制御</td></tr>
+<tr><td>フォーム・入力</td><td>name</td><td>input, select, textarea</td><td>送信時のキー名</td></tr>
+<tr><td>フォーム・入力</td><td>type</td><td>input</td><td>入力種別（text, email, checkbox など）</td></tr>
+<tr><td>フォーム・入力</td><td>value</td><td>input, option</td><td>初期値</td></tr>
+<tr><td>フォーム・入力</td><td>placeholder</td><td>input, textarea</td><td>入力例の表示</td></tr>
+<tr><td>フォーム・入力</td><td>checked</td><td>input[type=checkbox/radio]</td><td>初期選択</td></tr>
+<tr><td>フォーム・入力</td><td>selected</td><td>option</td><td>初期選択</td></tr>
+<tr><td>フォーム・入力</td><td>required</td><td>input, select, textarea</td><td>必須入力</td></tr>
+<tr><td>フォーム・入力</td><td>maxlength</td><td>input, textarea</td><td>最大文字数</td></tr>
+<tr><td>フォーム・入力</td><td>min</td><td>input</td><td>数値・日付の範囲(最小値)</td></tr>
+<tr><td>フォーム・入力</td><td>max</td><td>input</td><td>数値・日付の範囲(最大値)</td></tr>
+<tr><td>フォーム・入力</td><td>step</td><td>input</td><td>数値の刻み</td></tr>
+<tr><td>フォーム・入力</td><td>multiple</td><td>input[type=file], select</td><td>複数選択</td></tr>
+<tr><td>フォーム・入力</td><td>for</td><td>label</td><td>対応する input の id</td></tr>
+<tr><td>フォーム・入力</td><td>rows</td><td>textarea</td><td>表示サイズ(縦)</td></tr>
+<tr><td>フォーム・入力</td><td>cols</td><td>textarea</td><td>表示サイズ(横)</td></tr>
+<tr><td>フォーム・入力</td><td>disabled</td><td>form, input, button, textarea, select, option</td><td>無効化</td></tr>
+<tr><td>フォーム・入力</td><td>readonly</td><td>input, textarea</td><td>読み取り専用</td></tr>
+<tr><td>フォーム・入力</td><td>form</td><td>input, button など</td><td>どの form に属するか指定</td></tr>
+<tr><td>フォーム・入力</td><td>pattern</td><td>input</td><td>入力値の正規表現</td></tr>
+<tr><td>フォーム・入力</td><td>accept</td><td>input[type=file]</td><td>許可するファイル形式</td></tr>
+<tr><td>フォーム・入力</td><td>capture</td><td>input[type=file]</td><td>カメラ・マイクの直接入力</td></tr>
+<tr><td>フォーム・入力</td><td>list</td><td>input</td><td>datalist の候補を参照</td></tr>
+<tr><td>フォーム・入力</td><td>formaction</td><td>button, input[type=submit]</td><td>送信先URL（formを上書き）</td></tr>
+<tr><td>フォーム・入力</td><td>formenctype</td><td>button, input</td><td>送信形式（formを上書き）</td></tr>
+<tr><td>フォーム・入力</td><td>formmethod</td><td>button, input</td><td>GET/POST（formを上書き）</td></tr>
+<tr><td>フォーム・入力</td><td>formnovalidate</td><td>button, input</td><td>バリデーション無効化</td></tr>
+<tr><td>フォーム・入力</td><td>formtarget</td><td>button, input</td><td>ターゲット（formを上書き）</td></tr>
+<tr><td>フォーム・入力</td><td>size</td><td>input</td><td>表示幅（文字数）</td></tr>
+<tr><td>フォーム・入力</td><td>minlength</td><td>input, textarea</td><td>最小文字数</td></tr>
+<tr><td>フォーム・入力</td><td>maxlength</td><td>input, textarea</td><td>最大文字数</td></tr>
+<tr><td>フォーム・入力</td><td>autofocus</td><td>input, select, textarea</td><td>自動フォーカス</td></tr>
+<tr><td>フォーム・入力</td><td>dirname</td><td>input, textarea</td><td>送信時に文字方向を送る</td></tr>
+<tr><td>画像・メディア</td><td>src</td><td>img, video, audio, source</td><td>メディアURL</td></tr>
+<tr><td>画像・メディア</td><td>alt</td><td>img</td><td>代替テキスト</td></tr>
+<tr><td>画像・メディア</td><td>width</td><td>img, video, canvas</td><td>表示サイズ(横幅)</td></tr>
+<tr><td>画像・メディア</td><td>height</td><td>img, video, canvas</td><td>表示サイズ(高さ)</td></tr>
+<tr><td>画像・メディア</td><td>srcset</td><td>img</td><td>解像度別画像の指定</td></tr>
+<tr><td>画像・メディア</td><td>sizes</td><td>img</td><td>レスポンシブ画像のサイズ指定</td></tr>
+<tr><td>画像・メディア</td><td>controls</td><td>video, audio</td><td>再生コントロール表示</td></tr>
+<tr><td>画像・メディア</td><td>autoplay</td><td>video, audio</td><td>自動再生</td></tr>
+<tr><td>画像・メディア</td><td>loop</td><td>video, audio</td><td>ループ再生</td></tr>
+<tr><td>画像・メディア</td><td>muted</td><td>video, audio</td><td>ミュート</td></tr>
+<tr><td>画像・メディア</td><td>poster</td><td>video</td><td>サムネイル画像</td></tr>
+<tr><td>画像・メディア</td><td>preload</td><td>video, audio</td><td>読み込み方法</td></tr>
+<tr><td>画像・メディア</td><td>kind</td><td>track</td><td>字幕・説明などの種類</td></tr>
+<tr><td>画像・メディア</td><td>label</td><td>track</td><td>トラック名</td></tr>
+<tr><td>画像・メディア</td><td>srclang</td><td>track</td><td>字幕の言語</td></tr>
+<tr><td>画像・メディア</td><td>decoding</td><td>img</td><td>画像デコード方法（async/sync）</td></tr>
+<tr><td>画像・メディア</td><td>loading</td><td>img</td><td>遅延読み込み（lazy/eager）</td></tr>
+<tr><td>画像・メディア</td><td>fetchpriority</td><td>img</td><td>読み込み優先度</td></tr>
+<tr><td>画像・メディア</td><td>playsinline</td><td>video</td><td>インライン再生（モバイル）</td></tr>
+<tr><td>画像・メディア</td><td>disablepictureinpicture</td><td>video</td><td>PiP禁止</td></tr>
+<tr><td>画像・メディア</td><td>controlslist</td><td>video, audio</td><td>再生UIの制御（download禁止など）</td></tr>
+<tr><td>テーブル</td><td>colspan</td><td>td, th</td><td>横方向のセル結合</td></tr>
+<tr><td>テーブル</td><td>rowspan</td><td>td, th</td><td>縦方向のセル結合</td></tr>
+<tr><td>テーブル</td><td>headers</td><td>td</td><td>対応する th の id</td></tr>
+<tr><td>テーブル</td><td>scope</td><td>th</td><td>見出しの範囲（row, col）</td></tr>
+<tr><td>埋め込み</td><td>src</td><td>iframe, script</td><td>読み込むURL</td></tr>
+<tr><td>埋め込み</td><td>sandbox</td><td>iframe</td><td>セキュリティ制限</td></tr>
+<tr><td>埋め込み</td><td>allow</td><td>iframe</td><td>機能許可（カメラ等）</td></tr>
+<tr><td>埋め込み</td><td>referrerpolicy</td><td>iframe, script</td><td>リファラ制御</td></tr>
+<tr><td>埋め込み</td><td>async</td><td>script</td><td>非同期読み込み</td></tr>
+<tr><td>埋め込み</td><td>defer</td><td>script</td><td>DOM構築後に実行</td></tr>
+<tr><td>埋め込み</td><td>type</td><td>script</td><td>モジュール指定（module）</td></tr>
+<tr><td>メタ情報・外部リソース</td><td>charset</td><td>meta</td><td>文字コード</td></tr>
+<tr><td>メタ情報・外部リソース</td><td>name</td><td>meta</td><td>メタ情報の種類（description 等）</td></tr>
+<tr><td>メタ情報・外部リソース</td><td>content</td><td>meta</td><td>メタ情報の内容</td></tr>
+<tr><td>メタ情報・外部リソース</td><td>http-equiv</td><td>meta</td><td>HTTPヘッダ相当の設定</td></tr>
+<tr><td>メタ情報・外部リソース</td><td>rel</td><td>link</td><td>リソースの種類（stylesheet 等）</td></tr>
+<tr><td>メタ情報・外部リソース</td><td>href</td><td>link</td><td>CSSなどのURL</td></tr>
+<tr><td>スタイル・描画</td><td>type</td><td>style</td><td>MIMEタイプ（通常 text/css）</td></tr>
+<tr><td>スタイル・描画</td><td>viewBox</td><td>svg</td><td>座標系の指定</td></tr>
+<tr><td>ポップオーバー</td><td>popovertarget</td><td>button, a など</td><td>開く対象ポップオーバーの id を指定</td></tr>
+<tr><td>ポップオーバー</td><td>popovertargetaction</td><td>button, a など</td><td>開閉動作（toggle / show / hide）</td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

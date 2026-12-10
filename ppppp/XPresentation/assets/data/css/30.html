@@ -1,0 +1,121 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">疑似クラス</div>
+        <div class="view">
+            <div class="card">
+                疑似クラスは<span class="key">要素の状態や条件に応じてCSSを適用する</span>仕組みです。
+                <br>
+                要素がhoverされてるときや、その要素が何番目かなどの条件に応じてスタイルを設定できます。
+                <br>
+                セレクタの後ろに「:」で始まる疑似クラスを指定します。
+                <br>
+                :hover:active のように疑似クラスを重ねることも可能です。    
+            </div>
+
+            <div class="table_block scroll_table_block">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1"></button></th>
+                            <th>疑似クラス</th>
+                            <th>説明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td class="center">★</td><td>:hover</td><td>要素にホバーしたとき</td></tr>
+<tr><td class="center">★</td><td>:checked</td><td>チェックボックスやラジオボタンなどがオンになっているとき</td></tr>
+<tr><td class="center">★</td><td>:focus</td><td>フォーカスがあるとき</td></tr>
+<tr><td class="center">★</td><td>:focus-visible</td><td>フォーカスがあり、そのフォーカスを可視化する必要があるとき</td></tr>
+<tr><td class="center"></td><td>:focus-within</td><td>自身と子孫要素にフォーカスがあるとき</td></tr>
+<tr><td class="center">★</td><td>:active</td><td>アクティブになっているとき</td></tr>
+<tr><td class="center">★</td><td>:first-child</td><td>兄弟のうち最初の要素</td></tr>
+<tr><td class="center">★</td><td>:first-of-type</td><td>兄弟のうち最初の特定の型の要素</td></tr>
+<tr><td class="center">★</td><td>:last-child</td><td>兄弟のうち最後の要素</td></tr>
+<tr><td class="center">★</td><td>:last-of-type</td><td>兄弟のうち最後の特定の型の要素</td></tr>
+<tr><td class="center">★</td><td>:nth-child</td><td>An+Bの表記を用いて、兄弟の先頭から数えた要素</td></tr>
+<tr><td class="center">★</td><td>:nth-last-child</td><td>An+Bの表記を用いて、兄弟の末尾から数えた要素</td></tr>
+<tr><td class="center">★</td><td>:nth-of-type</td><td>An+Bの表記を用いて、兄弟の先頭から数えた特定の型の要素</td></tr>
+<tr><td class="center">★</td><td>:nth-last-of-type</td><td>An+Bの表記を用いて、兄弟の末尾から数えた特定の型の要素</td></tr>
+<tr><td class="center"></td><td>:only-child</td><td>兄弟要素がない要素</td></tr>
+<tr><td class="center"></td><td>:only-of-type</td><td>同じ型の兄弟要素がない要素</td></tr>
+<tr><td class="center"></td><td>:enabled</td><td>ユーザーインターフェース要素が有効のとき</td></tr>
+<tr><td class="center">★</td><td>:disabled</td><td>ユーザーインターフェース要素が無効のとき</td></tr>
+<tr><td class="center"></td><td>:read-only</td><td>ユーザーが変更できない要素</td></tr>
+<tr><td class="center"></td><td>:read-write</td><td>ユーザーが編集できる要素</td></tr>
+<tr><td class="center">★</td><td>:valid</td><td>input要素の内容が検証に成功したとき</td></tr>
+<tr><td class="center">★</td><td>:invalid</td><td>input要素の内容が検証に失敗したとき</td></tr>
+<tr><td class="center">★</td><td>:user-invalid</td><td>input要素の内容が検証に失敗したとき(ユーザ操作後)</td></tr>
+<tr><td class="center">★</td><td>:user-valid</td><td>input要素の内容が検証に成功したとき(ユーザ操作後)</td></tr>
+<tr><td class="center">★</td><td>:required</td><td>input,select,textareaのうち、required属性が設定されている要素</td></tr>
+<tr><td class="center"></td><td>:optional</td><td>input,select,textareaのうち、required属性が設定されていない要素</td></tr>
+<tr><td class="center"></td><td>:indeterminate</td><td>未確定の状態にあるフォーム要素</td></tr>
+<tr><td class="center">★</td><td>:autofill</td><td>input要素の値がブラウザによって自動補間されたとき</td></tr>
+<tr><td class="center">★</td><td>:placeholder-shown</td><td>プレースホルダーが表示されている要素</td></tr>
+<tr><td class="center"></td><td>:in-range</td><td>範囲制限のある要素で値が許容範囲のとき</td></tr>
+<tr><td class="center">★</td><td>:out-of-range</td><td>範囲制限のある要素で値が許容範囲外のとき</td></tr>
+<tr><td class="center"></td><td>:open</td><td>開閉の状態を持つ要素のうち、開いている状態の要素</td></tr>
+<tr><td class="center"></td><td>:visited</td><td>訪問したことのあるリンク</td></tr>
+<tr><td class="center"></td><td>:link</td><td>未訪問のリンク</td></tr>
+<tr><td class="center"></td><td>:any-link</td><td>訪問/未訪問に関わらず、すべてのリンク</td></tr>
+<tr><td class="center"></td><td>:target</td><td>文書のURLの対象である要素</td></tr>
+<tr><td class="center"></td><td>:modal</td><td>開かれているdialog要素</td></tr>
+<tr><td class="center">★</td><td>:popover-open</td><td>ポップオーバー要素が表示中のとき</td></tr>
+<tr><td class="center"></td><td>:fullscreen</td><td>現在の状態がフルスクリーンの要素</td></tr>
+<tr><td class="center"></td><td>:picture-in-picture</td><td>現在の状態がピクチャインピクチャモードの要素</td></tr>
+<tr><td class="center"></td><td>:default</td><td>フォーム内で規定となっている要素</td></tr>
+<tr><td class="center"></td><td>:defined</td><td>定義されているすべての要素</td></tr>
+<tr><td class="center">★</td><td>:empty</td><td>子がいない要素</td></tr>
+<tr><td class="center">★</td><td>:has()</td><td>()内を持っている要素。引数の中で最も高い詳細度を採用</td></tr>
+<tr><td class="center">★</td><td>:not()</td><td>()内が一致しない要素。引数の中で最も高い詳細度を採用</td></tr>
+<tr><td class="center">★</td><td>:is()</td><td>複数のセレクターをまとめる。引数の中で最も高い詳細度を採用</td></tr>
+<tr><td class="center">★</td><td>:where()</td><td>複数のセレクターをまとめる。常に詳細度は0</td></tr>
+<tr><td class="center">★</td><td>:root</td><td>文書を表すツリーのルート要素</td></tr>
+<tr><td class="center"></td><td>:scope</td><td>セレクターを照合する対象の参照点(@scopeで使用)</td></tr>
+<tr><td class="center"></td><td>:first</td><td>印刷文書の最初のページ(@pageで使用)</td></tr>
+<tr><td class="center"></td><td>:host</td><td>シャドウDOMのホスト</td></tr>
+<tr><td class="center"></td><td>:host()</td><td>()内を持っているときのシャドウDOMのホスト</td></tr>
+<tr><td class="center"></td><td>:state()</td><td>()の状態を持つカスタム要素</td></tr>
+<tr><td class="center"></td><td>:dir()</td><td>()内の文字列の方向(rtlなど)の要素</td></tr>
+<tr><td class="center"></td><td>:lang()</td><td>()内の指定された言語を持っているとき</td></tr>
+<tr><td class="center"></td><td>:active-view-transition</td><td>ビュー遷移が進行中のとき</td></tr>
+<tr><td class="center"></td><td>:active-view-transition-type()</td><td>特定の 1 つ以上の型のビュー遷移が進行中のとき</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

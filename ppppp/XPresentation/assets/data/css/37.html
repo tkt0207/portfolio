@@ -1,0 +1,77 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="★">
+                <span>★</span>
+            </label>
+            <label>
+                <input type="checkbox" value="">
+                <span>(空白セル)</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">@ルール</div>
+        <div class="view">
+            <div class="card">
+                CSSの<span class="key">@ルール</span>は、スタイルシートの動作や設定を制御するための特別な構文です。
+                <br>
+                @から始まるキーワードで記述し、メディア条件によるスタイルの切り替えや、外部スタイルシートの読み込み、アニメーションの定義などを行えます。
+            </div>
+
+            <div class="table_block scroll_table_block">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1"></button></th>
+                            <th>ルール名</th>
+                            <th>説明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td class="center"></td><td>@charset</td><td>CSSファイルの文字コード指定</td></tr>
+<tr><td class="center"></td><td>@import</td><td>別の CSS ファイルを読み込む　※他のアットルール（@charset や @layer を除く）やスタイル宣言の前に定義する必要あり</td></tr>
+<tr><td class="center">★</td><td>@media</td><td>画面サイズや表示環境に応じてスタイルを切り替える</td></tr>
+<tr><td class="center">★</td><td>@supports</td><td>ブラウザが特定の機能やプロパティに対応しているかを判定し、条件に応じてスタイルを適用する</td></tr>
+<tr><td class="center">★</td><td>@container</td><td>要素自身のサイズに応じてスタイルを切り替える</td></tr>
+<tr><td class="center">★</td><td>@keyframes</td><td>アニメーションの流れに沿ったキーフレームを定義</td></tr>
+<tr><td class="center">★</td><td>@page</td><td>印刷時のページ余白やサイズなどを設定する</td></tr>
+<tr><td class="center">★</td><td>@starting-style</td><td>要素が表示される直前のスタイルを定義する。主にtransitionと組み合わせて使用</td></tr>
+<tr><td class="center">★</td><td>@font-face</td><td>外部フォントをWebページで利用できるように登録する</td></tr>
+<tr><td class="center"></td><td>@font-feature-values</td><td>OpenType フォント機能に別名を定義する</td></tr>
+<tr><td class="center"></td><td>@font-palette-values</td><td>カラーフォントのカラーパレットを定義する</td></tr>
+<tr><td class="center"></td><td>@layer</td><td>スタイルシートの優先順位をレイヤー単位で管理する</td></tr>
+<tr><td class="center"></td><td>@scope</td><td>スタイルの適用範囲を特定の要素以下に限定する</td></tr>
+<tr><td class="center">★</td><td>@property</td><td>カスタムプロパティ（CSS変数）の型や初期値、継承の有無を定義する。カスタム変数をアニメーションさせたいときに使用</td></tr>
+<tr><td class="center"></td><td>@namespace</td><td>XML や SVG などで使用される名前空間を指定する</td></tr>
+<tr><td class="center"></td><td>@position-try</td><td>アンカーポジショニングにおいて、配置できなかった場合の代替配置を定義する</td></tr>
+<tr><td class="center"></td><td>@counter-style</td><td>番号付きリストのカウンター形式を独自に定義する</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

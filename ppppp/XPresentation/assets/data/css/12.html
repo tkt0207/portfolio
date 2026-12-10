@@ -1,0 +1,99 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="全体">
+                <span>全体</span>
+            </label>
+            <label>
+                <input type="checkbox" value="サイズ">
+                <span>サイズ</span>
+            </label>
+            <label>
+                <input type="checkbox" value="位置">
+                <span>位置</span>
+            </label>
+            <label>
+                <input type="checkbox" value="メディア">
+                <span>メディア</span>
+            </label>
+            <label>
+                <input type="checkbox" value="アニメーション">
+                <span>アニメーション</span>
+            </label>
+            <label>
+                <input type="checkbox" value="特殊">
+                <span>特殊</span>
+            </label>
+            <label>
+                <input type="checkbox" value="優先度">
+                <span>優先度</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">【補足】キーワード</div>
+        <div class="view">
+            <div class="card">
+                CSSでは、プロパティの値としてキーワードを指定できます。
+                <br>
+                よく使うキーワードは下記のとおりです。
+            </div>
+
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">分類</button></th>
+                            <th>キーワード</th>
+                            <th>内容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>全体</td><td>inherit</td><td>親要素の値を継承</td></tr>
+<tr><td>全体</td><td>initial</td><td>仕様で定義された初期値に戻す</td></tr>
+<tr><td>全体</td><td>unset</td><td>継承プロパティならinherit、非継承プロパティならinitialとして扱う</td></tr>
+<tr><td>全体</td><td>revert</td><td>現在のCSS指定を取り消して、ブラウザ標準のスタイルに戻す</td></tr>
+<tr><td>サイズ</td><td>fit-content</td><td>コンテンツに合わせて要素のサイズを調整する</td></tr>
+<tr><td>サイズ</td><td>max-content</td><td>コンテンツの内在的(改行なし)な最大サイズ</td></tr>
+<tr><td>サイズ</td><td>min-content</td><td>コンテンツの内在的(改行あり)な最小サイズ</td></tr>
+<tr><td>サイズ</td><td>stretch</td><td>利用可能な領域いっぱいまで広げる</td></tr>
+<tr><td>位置</td><td>top</td><td>上方向</td></tr>
+<tr><td>位置</td><td>right</td><td>右方向</td></tr>
+<tr><td>位置</td><td>bottom</td><td>下方向</td></tr>
+<tr><td>位置</td><td>left</td><td>左方向</td></tr>
+<tr><td>位置</td><td>center</td><td>中央</td></tr>
+<tr><td>メディア</td><td>cover</td><td>領域を完全に埋める</td></tr>
+<tr><td>メディア</td><td>contain</td><td>画像全体を表示する</td></tr>
+<tr><td>アニメーション</td><td>infinite</td><td>無限</td></tr>
+<tr><td>特殊</td><td>none</td><td>なし。プロパティによって動作は異なる</td></tr>
+<tr><td>特殊</td><td>auto</td><td>ブラウザが自動的に値を決定</td></tr>
+<tr><td>優先度</td><td>!important</td><td>宣言の優先度を上げる(値の後に間に空白を入れて記載する)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

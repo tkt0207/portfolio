@@ -1,0 +1,188 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .parent{
+            width: fit-content;
+            height: fit-content;
+            /* background-color: var(--color-html); */
+            position: relative;
+            display: inline-block;
+            color: white;
+            font-weight: bold;
+            padding: 30px;
+            width: 300px;
+            height: 300px;
+            border: 30px solid color-mix(in srgb, var(--color-html) 50%, #888888);
+            background: linear-gradient(0deg, var(--color-html)) content-box,
+                        linear-gradient(0deg, color-mix(in srgb, var(--color-html) 50%, #ffffff)) border-box;
+                        
+            
+            > span{
+                display: block;
+                background-color: #ffffff40;
+                height: 40px;
+                width: 40px;
+                margin-bottom: 4px;
+                margin-inline: auto;
+                border: 1px solid white;
+                border-radius: 8px;
+                z-index: 1;
+                position: relative;
+            }
+
+            &::after{
+                content: "padding";
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                padding: 2px;
+            }
+            &::before{
+                content: "border";
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: -30px;
+                left: -30px;
+                pointer-events: none;
+                padding: 2px;
+            }
+
+            .box{
+                background-color: var(--color-main);
+                width: 120px;
+                height: 120px;
+                align-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">配置</div>
+        <div class="view">
+            <div class="card">
+                position:static以外の時は<span class="key">top</span>・<span class="key">left</span>・<span class="key">bottom</span>・<span class="key">right</span>などの位置を指定するプロパティが効きます。
+                <br>
+                また、これらのショートハンドとして<span class="key">inset</span>という全方向の位置を指定できるプロパティもあります。
+                <br>
+                z軸方向を指定する<span class="key">z-index</span>というプロパティもあります。(値が大きいほど手前に配置されます)
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="parent">
+                        <div class="box">
+                            content
+                        </div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                    </div>
+                    <div class="o_item">
+                        <div class="t">position:</div>
+                        <div class="i">
+                            <select data-p="position">
+                                <option value="static" selected>static</option>
+                                <option value="relative">relative</option>
+                                <option value="absolute">absolute</option>
+                                <option value="fixed">fixed</option>
+                                <option value="sticky">sticky</option>
+                            </select>
+                        </div>
+                        
+                    </div>
+                    <div class="o_item">
+                        <div class="t">top:</div>
+                        <div class="i">
+                            <input type="number" data-p="top" value="0" min="-300" max="300" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t">left:</div>
+                        <div class="i">
+                            <input type="number" data-p="left" value="0" min="-300" max="300" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t">bottom:</div>
+                        <div class="i">
+                            <input type="number" data-p="bottom" value="0" min="-300" max="300" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t">right:</div>
+                        <div class="i">
+                            <input type="number" data-p="right" value="0" min="-300" max="300" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    
+                    <div class="o_item">
+                        <div class="t">z-index:</div>
+                        <div class="i">
+                            <input type="number" data-p="z-index" value="0" min="-10" max="10">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const parent = document.querySelector(".parent");
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const select = document.querySelector("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+            box.style[p] = `${v}${unit}`;
+            if(!v){
+                box.style[p] = `unset`;
+            }
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    select.addEventListener("change", (e) => {
+        const target = e.currentTarget;
+        const v = target.value;
+        const p = target.dataset.p;
+        box.style[p] = v;
+        if(v == "sticky"){
+            for(let i = 0; i < 10; i++){
+                const s = document.createElement("span");
+                parent.appendChild(s);
+            }
+            parent.style.overflow = "auto";
+        } else {
+            const ss = parent.querySelectorAll("span");
+            ss.forEach(s => {
+                s.remove();
+            })
+            parent.style.overflow = "unset";
+        }
+    })
+    select.dispatchEvent(new Event("change"));
+</script>
+</body>
+</html>

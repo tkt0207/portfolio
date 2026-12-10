@@ -1,0 +1,184 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 340px;
+
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 300px;
+                        text-align: right;
+                    }
+                }
+            }
+            .v{
+                overflow: hidden;
+            }
+        }
+        .box{
+            width: 300px;
+            height: 300px;
+            overflow: visible;
+            resize: both;
+            /* border: 2px solid var(--color-js); */
+            box-shadow: 0px 0px 8px var(--color-shadow) inset;
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 2rem;
+            text-align: center;
+            align-content: center;
+            div{
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">レイヤー</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">mix-blend-mode</span>で、要素とその背後にある要素の色をどのように合成するかを指定できます。
+                <br>
+                <span class="key">isolation</span>は、mix-blend-modeによる色の合成範囲を制御できます。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="box">
+                        <div>content</div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">表示する文字</div>
+                    <div class="o_item">
+                        <div class="t"></div>
+                        <div class="i">
+                            <input type="text" data-p="text" value="content" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_label">色</div>
+                    <div class="o_item">
+                        <div class="t">背景色:</div>
+                        <div class="i">
+                            <label>
+                                <input type="color" data-p="background-color" value="#ffffff">
+                            </label>
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t">文字色:</div>
+                        <div class="i">
+                            <label>
+                                <input type="color" data-p="color" value="#000000">
+                            </label>
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_label">
+                        プロパティ
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="合成方法">mix-blend-mode:</div>
+                        <div class="i">
+                            <select data-p="mix-blend-mode">
+                                <option value="normal" selected>normal</option>
+                                <option value="multiply">multiply</option>
+                                <option value="screen">screen</option>
+                                <option value="overlay">overlay</option>
+                                <option value="darken">darken</option>
+                                <option value="lighten">lighten</option>
+                                <option value="color-dodge">color-dodge</option>
+                                <option value="color-burn">color-burn</option>
+                                <option value="hard-light">hard-light</option>
+                                <option value="soft-light">soft-light</option>
+                                <option value="difference">difference</option>
+                                <option value="exclusion">exclusion</option>
+                                <option value="hue">hue</option>
+                                <option value="saturation">saturation</option>
+                                <option value="color">color</option>
+                                <option value="luminosity">luminosity</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    
+                    <div class="o_item">
+                        <div class="t ht" data-ht="合成範囲">isolation:</div>
+                        <div class="i">
+                            <select data-p="isolation">
+                                <option value="auto" selected>auto</option>
+                                <option value="isolate">isolate</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "text"){
+                const div = box.querySelector("div");
+                if(div){
+                    div.innerHTML = v;
+                }
+                return;
+            }
+
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "isolation"){
+                box.style[p] = v;
+            } else{
+                const div = box.querySelector("div");
+                if(div){
+                    div.style[p] = v;
+                }
+            }
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+    
+</script>
+</body>
+</html>

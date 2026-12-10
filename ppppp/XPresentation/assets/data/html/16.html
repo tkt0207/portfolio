@@ -1,0 +1,186 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .pre_html{
+            &::before{
+                content: "HTML";
+                background-color: var(--color-html);
+                color: white;
+                padding: 2px 6px;
+                font-size: 0.75rem;
+            }
+            pre{
+                padding: 10px;
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+            }
+        }
+
+        .pre_js{
+            flex-grow: 1;
+            min-height: 200px;
+            height: 0;
+            &::before{
+                content: "JavaScript";
+                background-color: var(--color-js);
+                color: white;
+                padding: 2px 6px;
+                font-size: 0.75rem;
+            }
+            pre{
+                padding: 10px;
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">&lt;canvas&gt;</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">&lt;canvas&gt;</span>はHTML上に置ける「白紙の画用紙」のようなタグで、JavaScriptで直接ピクセルを描くための要素です。
+                <br>
+                グラフィックやアニメーションを描画することができます。
+                <br>
+                HTMLでcanvasを定義し、JavaScriptでcanvasの中身を描画します。
+            </div>
+
+            
+            <div class="ex_pre pre_html">
+<pre>
+&lt;!-- canvasを定義 --&gt;
+&lt;canvas width="200" height="200"&gt;&lt;/canvas&gt;</pre>
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+// canvasの描画コンテキストを取得
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+
+// canvasの横幅と高さを設定
+canvas.width = 500;
+canvas.height = 400;
+
+/*======================================*/
+/* 下記は基本的なキャンバス描画処理です */
+/*======================================*/
+//  1. キャンバスクリア
+ctx.crearRect(0, 0, ctx.width, ctx.height);  // (x,y,width,height)
+
+//  2. スタイル設定
+ctx.fillStyle = "blue";         // 塗りつぶし色
+ctx.strokeStyle = "#ff0000";    // 線の色
+ctx.lineWidth = 4;              // 線の幅
+ctx.lineCap = "butt";           // 線の末端の形 [butt, round, square]
+ctx.lineJoin = "round";         // 線と線が交わる交点の形 [round, bebel, miter]
+ctx.globalAlpha = 0.8;          // 透明度
+
+//  3. 塗りつぶし長方形の描画
+ctx.fillRect(10, 20, 100, 160);  // (x,y,width,height)
+
+//  4. 長方形の枠を描画
+storokeRect(10, 20, 100, 160);   // (x,y,width,height)
+
+//  5. パスの作成
+ctx.beginPath();                                  // パスの開始
+ctx.moveTo(x, y);                                 // 指定の座標(x,y)にパスを移動
+ctx.lineTo(x, y);                                 // 現在のパス位置から指定の座標(x,y)に線を引く
+ctx.arcTo(x1, y1, x2, y2, radius);                // 現在のパス位置から円弧を引く
+ctx.quadraticCurveTo(cp1x, cp1y, x, y);           // 現在の位置から指定座標(x,y)まで二次ベジェ曲線を引く
+ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y);  // 現在の位置から指定座標(x,y)まで三次ベジェ曲線を引く
+ctx.rect(x, y, width, height);                    // (x,y)を左上として長方形の輪郭を引く
+ctx.arc(x, y, radius, startAngle, endAngle, counterclockwise);  // (x,y)を中心に円の輪郭を引く
+ctx.closePath();                                  // パスを閉じる(現在のパスを開始地点に繋げる)
+
+//  6. パス内の塗りつぶし
+ctx.fill();
+
+//  7. パスの線付け
+ctx.stroke();
+
+//  8. 文字のスタイル設定
+ctx.font = "bold 12px Arial";  // フォント設定
+ctx.textAlign = "center";      // 横位置設定 [start, end, left, right, center]
+ctx.textBaseline = "middle";   // 縦位置設定 [top, hanging, middle, alphabetic, ideographic, bottom]
+
+//  9. 文字の描画
+fillText("文字", 20, 40);  // (text,x,y[,naxWidth])
+
+// 10. 文字の輪郭の描画
+strokeText("文字の輪郭", 20, 40);  // (text,x,y[,naxWidth])
+
+// 11. 画像の描画
+drawImage(image, 0, 0, 200, 300);  // (text,x,y[,width,height])
+
+// 12. アニメーション
+let raf;
+function func(){
+    // 描画処理
+    raf = requestAnimationFrame(func);    
+}
+raf = requestAnimationFrame(func);  // アニメーション開始
+cancelAnimationFrame(raf);          // アニメーション停止
+
+// XX. 他にも設定の保存と復元、グラデーションの作成、影つけ、座標変換、クリップ、合成方法の設定などがあります
+// 説明が長くなるのでここには記載しません
+</pre>
+            </div>        
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const audio = document.querySelector("audio");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(input.type == "checkbox"){
+                const f = input.checked;
+                audio[p] = f;
+                return;
+            }
+
+            if(!v){
+                audio[p] = "";
+                return;
+            }
+            audio[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            audio.setAttribute(p, v);
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+</script>
+</body>
+</html>

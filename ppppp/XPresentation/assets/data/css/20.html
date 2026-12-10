@@ -1,0 +1,172 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .grid_list{
+            grid-template-columns: repeat(auto-fit, minmax(300px, auto));
+            justify-content: center;
+            font-family: "CFira Code", Consolas, sans-serif;
+            font-size: 0.9rem;
+            
+            .list_item{
+                color: #444444;
+                --no: sibling-index();
+                --num: sibling-count();
+                filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】色の指定</div>
+        <div class="view">
+            <div class="card">
+                CSSで色を指定する方法は、いくつかあります。
+                <br>
+                代表的なのは下記の11個です。
+            </div>
+
+            <div class="grid_list">
+                <div class="list_item">
+                    <div class="item_head">
+                        [色名]
+                    </div>
+                    <div class="item_body">
+                        red, whiteなどの色名で指定する
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        currentColor
+                    </div>
+                    <div class="item_body">
+                        要素のcolorプロパティの値
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        transparent
+                    </div>
+                    <div class="item_body">
+                        透明色
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        #XXXXXXAA
+                    </div>
+                    <div class="item_body">
+                        RGBを16進数の6~8桁表示で指定する。
+                        <br>1,2桁目：赤 (00 ~ FF)
+                        <br>3,4桁目：緑 (00 ~ FF)
+                        <br>5,6桁目：青 (00 ~ FF)
+                        <br>7,8桁目：透明度(0 ~ 1)
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        rgb(R G B / a)
+                    </div>
+                    <div class="item_body">
+                        RGBで指定する。
+                        <br>R：赤 (0 ~ 255)
+                        <br>G：青 (0 ~ 255)
+                        <br>B：緑 (0 ~ 255)
+                        <br>a：透明度 (0 ~ 1)
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        hsl(H S L / a)
+                    </div>
+                    <div class="item_body">
+                        HSLで指定する。
+                        <br>H：色相 (0 ~ 360)
+                        <br>S：彩度 (0% ~ 100%)
+                        <br>L：輝度 (0% ~ 100%)
+                        <br>a：透明度 (0 ~ 1)
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        hwb(H W B / a)
+                    </div>
+                    <div class="item_body">
+                        HWBで指定する。
+                        <br>H：色相 (0 ~ 360)
+                        <br>W：白度 (0% ~ 100%)
+                        <br>B：黒度 (0% ~ 100%)
+                        <br>a：透明度 (0 ~ 1)
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        lab(L A B / a)
+                    </div>
+                    <div class="item_body">
+                        CIE Labで指定する。
+                        <br>L：明度 (0% ~ 100%)
+                        <br>A：緑⇔赤 (-125 ~ 125) ※現実的な範囲
+                        <br>B：青⇔黄 (-125 ~ 125) ※現実的な範囲
+                        <br>a：透明度 (0 ~ 1)
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        lch(L C H / a)
+                    </div>
+                    <div class="item_body">
+                        LCHで指定する。
+                        <br>L：明度 (0% ~ 100%)
+                        <br>C：彩度 (0 ~ 150) ※現実的な範囲
+                        <br>H：色相 (0 ~ 360)
+                        <br>a：透明度 (0 ~ 1)
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        oklab(L A B / a)
+                    </div>
+                    <div class="item_body">
+                        LCHで指定する。
+                        <br>L：明度 (-0.4 ~ 0.4) ※現実的な範囲
+                        <br>A：緑⇔赤 (-0.4 ~ 0.4) ※現実的な範囲
+                        <br>B：青⇔黄 (-0.4 ~ 0.4) ※現実的な範囲
+                        <br>a：透明度 (0 ~ 1)
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        oklch(L C H / a)
+                    </div>
+                    <div class="item_body">
+                        LCHで指定する。
+                        <br>L：明度 (-0.4 ~ 0.4) ※現実的な範囲
+                        <br>C：彩度 (-0.4 ~ 0.4) ※現実的な範囲
+                        <br>H：色相 (0 ~ 360)
+                        <br>a：透明度 (0 ~ 1)
+                    </div>
+                </div>
+
+            </div>
+            
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 10px;
+                resize: vertical;
+            }
+        }
+
+        .grid_list{
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+            .list_label{
+                width: 100%;
+                font-weight: bold;
+                grid-column: 1 / -1;
+                color: var(--color-css);
+                border-bottom: 2px solid var(--color-css);
+                position: relative;
+                filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+
+                &::before{
+                    content: "●";
+                    margin-right: 2px;
+                }
+            }
+
+            .list_item{
+                color: #444444;
+                height: fit-content;
+
+                &::after{
+                    filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+                }
+
+                .item_head{
+                    filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+                    text-align: left;
+                }
+
+                .item_body{
+                    text-align: left;
+
+                    .text{
+                        flex-grow: 0;
+                    }
+                    .content{
+                        flex-grow: 1;
+                        align-content: start;
+                        text-align: left;
+                        width: 100%;
+                        height: fit-content;
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Stringメソッド</div>
+        <div class="view">
+            <div class="card">
+                String型には、文字列の検索や切り出し、置換、変換、判定などを行うためのメソッドが用意されています。
+                <br>
+                代表的なものは下記のとおりです。
+            </div>
+
+            <div class="grid_list">
+
+                <div class="list_label" style="--no:1; --num:16;">検索</div>
+                <div class="list_item" style="--no:1; --num:16;">
+                    <div class="item_head">
+                        includes()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">指定文字列が含まれているか判定</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "test@example.com";
+let res1 = str.includes("@");
+let res2 = str.includes("test @");
+
+console.log(res1); /*o true */
+console.log(res2); /*o false */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:2; --num:16;">
+                    <div class="item_head">
+                        startsWith()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">指定文字列で始まるか判定</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "test@example.com";
+let res1 = str.startsWith("test");
+let res2 = str.startsWith("@");
+
+console.log(res1); /*o true */
+console.log(res2); /*o false */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:3; --num:16;">
+                    <div class="item_head">
+                        endsWith()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">指定文字列で終わるか判定</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "test@example.com";
+let res1 = str.endsWith(".com");
+let res2 = str.endsWith("@");
+
+console.log(res1); /*o true */
+console.log(res2); /*o false */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:4; --num:16;">
+                    <div class="item_head">
+                        indexOf()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">最初に見つかった位置を取得</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "test@example.com";
+let res1 = str.indexOf("e");
+let res2 = str.indexOf("example");
+let res3 = str.indexOf("mail");
+
+console.log(res1); /*o 1 */
+console.log(res2); /*o 5 */
+console.log(res3); /*o -1 */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_label" style="--no:5; --num:16;">取得</div>
+                <div class="list_item" style="--no:5; --num:16;">
+                    <div class="item_head">
+                        slice()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">指定範囲の文字列を取得<br>【構文】slice(開始位置[, 終了位置])<br>※開始位置は以上、終了位置は未満なので注意</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "test@example.com";
+let res1 = str.slice(0, 4);
+let res2 = str.slice(-4);
+
+console.log(res1); /*o test */
+console.log(res2); /*o .com */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:6; --num:16;">
+                    <div class="item_head">
+                        length
+                    </div>
+                    <div class="item_body">
+                        <div class="text">文字数を取得<br>※メソッドではなくプロパティ</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "test@example.com";
+let res = str.length;
+
+console.log(res); /*o 16 */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_label" style="--no:7; --num:16;">置換・変換</div>
+                <div class="list_item" style="--no:7; --num:16;">
+                    <div class="item_head">
+                        replace()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">最初に一致した文字列を置換<br>【構文】replace(検索文字列, 置換文字列)</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "apple orange apple";
+let res = str.replace("apple", "banana");
+
+console.log(res); /*o banana orange apple */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:8; --num:16;">
+                    <div class="item_head">
+                        replaceAll()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">一致した文字列を全て置換<br>【構文】replaceAll(検索文字列, 置換文字列)</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "apple orange apple";
+let res = str.replaceAll("apple", "banana");
+
+console.log(res); /*o banana orange banana */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:9; --num:16;">
+                    <div class="item_head">
+                        toUpperCase()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">大文字へ変換<br>※全角文字には効かない</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "apple";
+let res = str.toUpperCase();
+
+console.log(res); /*o APPLE */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:10; --num:16;">
+                    <div class="item_head">
+                        toLowerCase()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">小文字へ変換<br>※全角文字には効かない</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "APPLE";
+let res = str.toLowerCase();
+
+console.log(res); /*o apple */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_label" style="--no:11; --num:16;">その他</div>
+                <div class="list_item" style="--no:11; --num:16;">
+                    <div class="item_head">
+                        trim()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">前後の空白を削除<br>※\t, \nも削除</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = " apple orange　 \t\n";
+let res = str.trim();
+
+console.log(res); /*o apple orange */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+                
+                <div class="list_item" style="--no:12; --num:16;">
+                    <div class="item_head">
+                        split()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">区切り文字で配列に分割</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "apple orange banana";
+let res1 = str.split(" ");
+let res2 = str.split("/");
+
+console.log(res1); /*o ["apple", "orange", "banana"] */
+console.log(res2); /*o ["apple orange banana"] */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:13; --num:16;">
+                    <div class="item_head">
+                        repeat()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">指定回数文字列を繰り返す</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "apple";
+let res = str.repeat(3);
+
+console.log(res); /*o appleappleapple */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:14; --num:16;">
+                    <div class="item_head">
+                        padStart()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">指定文字で先頭を埋める<br>【構文】padStart(桁数, 埋める文字)</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "5";
+let res = str.padStart(3, "0");
+
+console.log(res); /*o 005 */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:15; --num:16;">
+                    <div class="item_head">
+                        padEnd()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">指定文字で末尾を埋める<br>【構文】padEnd(桁数, 埋める文字)</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "15";
+let res = str.padEnd(4, "0");
+
+console.log(res); /*o 1500 */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:16; --num:16;">
+                    <div class="item_head">
+                        match()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">最初に正規表現に一致した結果を取得</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let str = "apple123orange";
+let res = str.match(/\d+/);
+ 
+console.log(res); /*o ["123"] */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

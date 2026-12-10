@@ -1,0 +1,77 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .inline-scroll{
+            .in_item{
+                .in_list{
+                    > div{
+                        height: 100%;
+                        min-height: 32px;
+                    }
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">@property</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">@property</span>はカスタム変数の型や初期値、継承の有無を定義するためのアットルールです。
+                <br>
+                数値や色などの型を明示できるため、カスタムプロパティをアニメーションやトランジションの対象にできます。
+            </div>
+
+
+            <div class="ex_pre pre_css">
+<pre>
+@property --rotation {
+  syntax: "&lt;angle&gt;";
+  inherits: false;
+  initial-value: 45deg;
+}
+
+@property --defaultSize {
+  syntax: "&lt;length&gt; | &lt;percentage&gt;";
+  inherits: true;
+  initial-value: 200px;
+}</pre>
+            </div>
+
+            <div class="inline-scroll">
+                <!-- 設定可能なプロパティ -->
+                <div class="in_item">
+                    <div class="head">設定可能なプロパティ</div>
+                    <div class="in_list">
+                        <div>syntax</div>
+                        <div>値の型を定義</div>
+
+                        <div>inherits</div>
+                        <div>親要素の値を継承するかどうかを指定</div>
+                        
+                        <div>initial-value</div>
+                        <div>初期値を定義</div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

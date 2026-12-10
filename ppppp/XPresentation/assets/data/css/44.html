@@ -1,0 +1,103 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .inline-scroll{
+            .in_item{
+                .in_list{
+                    > div{
+                        height: 100%;
+                        min-height: 32px;
+                    }
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">@font-face</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">@font-face</span>は外部フォントをWebページで利用できるように登録する仕組みです。
+                <br>
+                ルール内にfont-familyやsrcなどのプロパティを記述してフォントの名前や読み込み元を定義し、定義したフォントを<span class="key">font-family</span>プロパティから利用できます。
+            </div>
+
+
+            <div class="ex_pre pre_css">
+<pre>
+@font-face {
+  font-family: "Trickster";
+  src:
+    local("Trickster"),
+    url("trickster-COLRv1.woff2") format("woff2") tech(color-COLRv1),
+    url("trickster-outline.woff2") format("woff2");
+}</pre>
+            </div>
+
+            <div class="inline-scroll">
+                <!-- 設定可能なプロパティ -->
+                <div class="in_item">
+                    <div class="head">設定可能なプロパティ</div>
+                    <div class="in_list">
+                        <div>font-family</div>
+                        <div>任意のフォント名を定義</div>
+
+                        <div>src</div>
+                        <div>フォントファイルの読み込み元を定義。local()で端末上のフォントも指定可能</div>
+                        
+                        <div>font-style</div>
+                        <div>フォントのスタイルを定義。通常体やイタリック体、斜体などの書体を関連付ける際に使用</div>
+
+                        <div>font-weight</div>
+                        <div>フォントの太さを定義。100～900の数値やnormal、boldなどを指定</div>
+
+                        <div>font-stretch</div>
+                        <div>フォントの横幅を定義。condensedやexpandedなどの幅を指定し、可変フォントでは対応範囲を設定可能</div>
+
+                        <div>font-display</div>
+                        <div>フォントの読み込み中や読み込み失敗時の表示方法を定義。swapやfallbackなどを指定</div>
+
+                        <div>unicode-range</div>
+                        <div>フォントを適用するUnicode文字範囲を定義。指定した文字だけにフォントを適用可能</div>
+
+                        <div>font-feature-settings</div>
+                        <div>OpenTypeフォントの高度な組版機能を制御。リガチャや異体字などの機能を有効化できる</div>
+
+                        <!-- <div>font-variation-settings</div>
+                        <div>可変フォントの軸を直接制御。太さや幅などのバリエーションを細かく調整可能</div> -->
+
+                        <div>size-adjust</div>
+                        <div>フォント全体のサイズ倍率を定義。フォールバックフォントとの見た目の差を調整する際に使用</div>
+
+                        <!-- <div>ascent-override</div>
+                        <div>フォントのアセンダー（ベースラインより上の高さ）の寸法を上書き</div> -->
+
+                        <!-- <div>descent-override</div>
+                        <div>フォントのディセンダー（ベースラインより下の高さ）の寸法を上書き</div> -->
+
+                        <!-- <div>line-gap-override</div>
+                        <div>フォントの行間として使用される寸法を上書きし、行送りを調整</div> -->
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

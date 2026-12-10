@@ -1,0 +1,86 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">オブジェクト</div>
+        <div class="view">
+            <div class="card">
+                オブジェクトは、データを「名前: 値」の形式で管理するためのデータ型です。
+                <br>
+                関連する情報をひとつにまとめて扱うことができ、プロパティやメソッドを持たせることができます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l オブジェクトの宣言 */
+const user = {
+    name: "山田",
+    age: 20,
+    greet() {
+        console.log("こんにちは");
+    }
+};
+
+
+/*l 値の参照 */
+console.log(user.name);   /*o 山田 */
+console.log(user["age"]); /*o 20 */
+
+/*l メソッドの実行 */
+user.greet(); /*o こんにちは */
+
+
+/*l プロパティ数の取得 */
+console.log(Object.keys(user).length); /*o 3 */
+
+
+/*l 値の代入 */
+user.name = "田中";
+console.log(user.name); /*o 田中 */
+
+
+/*l スプレッド構文（プロパティを追加） */
+const userWithCountry = {
+    ...user,
+    country: "日本"
+};
+console.log(userWithCountry.country); /*o 日本 */
+
+
+/*l スプレッド構文（プロパティを上書き） */
+const updatedUser = {
+    ...user,
+    name: "佐藤"
+};
+console.log(updatedUser.name); /*o 佐藤 */
+
+
+/*l プロパティの削除 */
+delete user.age;
+console.log(user.age); /*o undefined */
+
+
+/*l プロパティの存在確認 */
+console.log("name" in user); /*o true */
+console.log("age" in user);  /*o false */</pre>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

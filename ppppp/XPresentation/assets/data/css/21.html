@@ -1,0 +1,486 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        /* グラスコーナー */
+        .glass-cornner{
+            position: relative;
+            --in-color: #ffffff;
+
+            &::before{
+                content: "";
+                pointer-events: none;
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0px;
+                left: 0px;
+                border: 1.5px solid var(--in-color);
+                transition: border-color 0.1s linear;
+                border-radius: inherit;
+                corner-shape: inherit;
+                mask-image: linear-gradient(to bottom left, #00000000, white, #00000000);
+                mask-position: center;
+                z-index: 10;
+            }
+        }
+
+        .view .explan_block{
+            grid-template-columns: 1fr 360px;
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 340px;
+                        text-align: right;
+                    }
+                }
+            }
+            .attention{
+                display: flex;
+                align-items: center;
+                > * {
+                    flex-shrink: 0;
+                }
+                svg{
+                    height: 24px;
+                    aspect-ratio: 1/1;
+                    fill: var(--color-html);
+                }
+            }
+            .v{
+                position: relative;
+            }
+        }
+        .back_box{
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            --in-color: lightgray;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            cursor: grab;
+            /* mask-image: linear-gradient(to right, red 0% calc(50% - 20px), transparent calc(50% - 20px) calc(50% + 20px), red calc(50% + 20px) 100%),
+                        linear-gradient(to bottom, red 0% calc(50% - 20px), transparent calc(50% - 20px) calc(50% + 20px), red calc(50% + 20px) 100%); */
+                    
+
+            &:hover{
+                box-shadow: 0px 0px 8px var(--color-main);
+                --in-color: var(--color-main);
+            }
+            &:active{
+                cursor: grabbing;
+            }
+        }
+        .box{
+            width: 300px;
+            height: 300px;
+            resize: both;
+            border: 2px solid var(--color-main);
+            /* outline: 2px solid var(--color-main); */
+            color: transparent;
+            font-weight: bold;
+            font-size: 2rem;
+            text-align: center;
+            align-content: center;
+            background-image: url(../common/img/sunsun.png);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        #pop_help_view{
+            .no_effect{
+                color: var(--color-html);
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+    <svg style="display:none;">
+        <symbol id="attention_icon" viewBox="0 0 24 24">
+            <path d="M2.73,21q-0.27,0-0.5-0.14T1.88,20.5T1.74,20.01T1.88,19.5l9.25-16q0.15-0.25 0.39-0.38T12,3t0.49,0.13T12.88,3.5l9.25,16q0.15,0.25 0.14,0.51T22.13,20.5t-0.35,0.36T21.28,21H2.73Zm1.73-2h15.1L12,6L4.45,19Zm8.26-1.29Q13,17.43 13,17t-0.29-0.71T12,16t-0.71,0.29T11,17t0.29,0.71T12,18t0.71-0.29Zm0-3Q13,14.43 13,14V11q0-0.43-0.29-0.71T12,10t-0.71,0.29T11,11v3q0,0.42 0.29,0.71T12,15t0.71-0.29ZM12,12.5Z"/>
+        </symbol>
+    </svg>
+    <div id="pop_help_view" popover>
+        <div class="t">
+            filterの設定値について
+            <button popovertarget="pop_help_view">×</button>
+        </div>
+        <div class="i">
+            <div class="it">ぼかし</div>
+            <div class="ic">
+                <p><span class="key">blur()</span>を利用することで、要素にぼかしを設定できます。</p>
+                <div class="ice">
+                    <div class="icev">blur(5px)</div>
+                    <div class="icee">
+                        引数に<span class="key">サイズ(ぼかし量)</span>を指定することで、要素をぼかします。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">明度</div>
+            <div class="ic">
+                <p><span class="key">brightness()</span>を利用することで、明度を調整できます。</p>
+                <div class="ice">
+                    <div class="icev">brightness(1.5)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、要素の明度を調整できます。
+                        <br>
+                        1が標準(未設定)の状態です。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">彩度</div>
+            <div class="ic">
+                <p><span class="key">saturate()</span>を利用することで、彩度を調整できます。</p>
+                <div class="ice">
+                    <div class="icev">saturate(1.2)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、彩度を調整できます。
+                        <br>
+                        1が標準(未設定)の状態です。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">コントラスト</div>
+            <div class="ic">
+                <p><span class="key">contrast()</span>を利用することで、コントラストを調整できます。</p>
+                <div class="ice">
+                    <div class="icev">contrast(0.8)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、要素の明度を調整できます。
+                        <br>
+                        1が標準(未設定)の状態です。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">色相</div>
+            <div class="ic">
+                <p><span class="key">hue-rotate()</span>を利用することで、色相を回転できます。</p>
+                <div class="ice">
+                    <div class="icev">hue-rotate(180deg)</div>
+                    <div class="icee">
+                        引数に<span class="key">角度</span>を指定することで、色相を回転できます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">グレースケール</div>
+            <div class="ic">
+                <p><span class="key">grayscale()</span>を利用することで、グレースケールに変換できます。</p>
+                <div class="ice">
+                    <div class="icev">grayscale(0.5)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、グレースケールに変換できます。
+                        <br>
+                        0が未設定の状態で、1に近づくほどグレースケールになります。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">色の反転</div>
+            <div class="ic">
+                <p><span class="key">invert()</span>を利用することで、色を反転できます。</p>
+                <div class="ice">
+                    <div class="icev">invert(1)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、色を反転できます。
+                        <br>
+                        0が未設定の状態で、1に近づくほど色が反転されます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">セピア調</div>
+            <div class="ic">
+                <p><span class="key">sepia()</span>を利用することで、セピア調にできます。</p>
+                <div class="ice">
+                    <div class="icev">sepia(0.2)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、セピア調にできます。
+                        <br>
+                        0が未設定の状態で、1に近づくほどセピア調になります。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">透明度</div>
+            <div class="ic">
+                <p><span class="key">opacity()</span>を利用することで、透明にできます。</p>
+                <p class="no_effect">※backdrop-filterでは効果なし</p>
+                <div class="ice">
+                    <div class="icev">opacity(0.25)</div>
+                    <div class="icee">
+                        引数に<span class="key">割合</span>を指定することで、透明にできます。
+                        <br>
+                        1が非透明の状態で、0に近づくほど透明になります。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">影</div>
+            <div class="ic">
+                <p><span class="key">drop-shadow()</span>を利用することで、影を付けられます。</p>
+                <p class="no_effect">※backdrop-filterでは効果なし</p>
+                <div class="ice">
+                    <div class="icev">drop-shadow(4px 3px 10px black)</div>
+                    <div class="icee">
+                        引数に<span class="key">x方向</span> <span class="key">y方向</span><span class="key">ぼかし量</span><span class="key">色</span>を指定することで、影を付けられます。
+                        <br>
+                        box-shdadowとは異なり、内側に影を付けたり、サイズを大きくすることはできません。
+                        <br>
+                        また、影の付け方が異なり、drop-shadow()は要素の矩形ではなく、<span class="key">実際に描画されている部分</span>に対して影を付けます。
+                        <br>
+                        そのため、透過画像やSVGの縁取りなどに便利です。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">装飾</div>
+        <div class="view">
+            <div class="card">
+                CSSでは、要素の角を丸くしたり、影を付けたり、フィルタを適用したりできます。
+                <br>
+                見た目がかわいくなるだけでなく、視認性の向上にも役立ちます。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="back_box glass-cornner"></div>
+                    <div class="box"></div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                        <button popovertarget="pop_help_view" class="ht" data-ht="filterの設定値について">?</button>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="左上の角丸サイズ  【x軸方向のサイズ y軸方向のサイズ】">border-top-left-radius:</div>
+                        <div class="i">
+                            <input type="text" data-p="border-top-left-radius" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="右上の角丸サイズ  【x軸方向のサイズ y軸方向のサイズ】">border-top-right-radius:</div>
+                        <div class="i">
+                            <input type="text" data-p="border-top-right-radius" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="左下の角丸サイズ  【x軸方向のサイズ y軸方向のサイズ】">border-bottom-left-radius:</div>
+                        <div class="i">
+                            <input type="text" data-p="border-bottom-left-radius" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="右下の角丸サイズ  【x軸方向のサイズ y軸方向のサイズ】">border-bottom-right-radius:</div>
+                        <div class="i">
+                            <input type="text" data-p="border-bottom-right-radius" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht attention" data-ht="角の形状 ※実験的機能 未対応のブラウザ多数">
+                            <svg>
+                                <use href="#attention_icon"></use>
+                            </svg>
+                            corner-shape:
+                        </div>
+                        <div class="i">
+                            <select data-p="corner-shape">
+                                <option value="round" selected>round</option>
+                                <option value="square">square</option>
+                                <option value="bevel">bevel</option>
+                                <option value="scoop">scoop</option>
+                                <option value="notch">notch</option>
+                                <option value="squircle">squircle</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="影  【inset? x方向 y方向 ぼかし量 サイズ 色】">box-shadow:</div>
+                        <div class="i">
+                            <input type="text" data-p="box-shadow" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="フィルタ">filter:</div>
+                        <div class="i">
+                            <input type="text" data-p="filter" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背後の描画結果にフィルタ">backdrop-filter:</div>
+                        <div class="i">
+                            <input type="text" data-p="backdrop-filter" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    
+                    
+
+                    
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const back_box = document.querySelector(".back_box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "backdrop-filter"){
+                back_box.style[p] = v;
+                return;
+            }
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            box.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+
+    //=============================================
+    // ブロック移動
+    //---------------------------------------------
+    // 引数: -
+    // 戻り値: -
+    //---------------------------------------------
+    // 説明：
+    //    ブロックを移動する
+    //=============================================
+    function move_block(e){
+        // 標準処理を無効化
+        e.preventDefault();
+
+        // ターゲットを取得
+        const target = e.currentTarget;
+
+        // エリアを取得
+        const area = target.parentElement;
+
+        // クリック位置を取得
+        let clientY = e.clientY;
+        let clientX = e.clientX;
+
+        // ターゲットの位置とサイズ情報を取得
+        const top_base = target.offsetTop;
+        const left_base = target.offsetLeft;
+        const block_width = target.getBoundingClientRect().width;
+        const block_height = target.getBoundingClientRect().height;
+
+        // エリアのサイズを取得
+        const area_width = area.getBoundingClientRect().width;
+        const area_height = area.getBoundingClientRect().height;
+
+        //------------------------------------------
+        // 移動関数
+        //------------------------------------------
+        function move(e){
+            // 移動量を取得
+            let amountY = e.clientY - clientY + top_base;
+            let amountX = e.clientX - clientX + left_base;
+
+            // 上下限処理(Y軸)
+            if(amountY < 0){
+                amountY = 0;
+            } else if(amountY > area_height - block_height){
+                amountY = area_height - block_height;
+            }
+
+            // 上下限処理(X軸)
+            if(amountX < 0){
+                amountX = 0;
+            } else if(amountX > area_width - block_width){
+                amountX = area_width - block_width;
+            }
+
+            // ターゲットの位置情報を更新
+            target.style.top = amountY + "px";
+            target.style.left = amountX + "px";
+        }
+
+        //------------------------------------------
+        // 終了関数
+        //------------------------------------------
+        function deside(){
+            // ドキュメントのイベントを削除
+            document.removeEventListener('pointermove', move);
+            document.removeEventListener('pointerup', deside);
+            document.removeEventListener('pointerleave', deside);
+            document.removeEventListener('pointercancel', deside);
+        }
+
+        // ドキュメントにイベントを設定
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', deside);
+        document.addEventListener('pointerleave', deside);
+        document.addEventListener('pointercancel', deside);
+    }
+
+    back_box.addEventListener("pointerdown", move_block);
+
+
+    
+</script>
+</body>
+</html>

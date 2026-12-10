@@ -1,0 +1,113 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="算術">
+                <span>算術</span>
+            </label>
+            <label>
+                <input type="checkbox" value="代入">
+                <span>代入</span>
+            </label>
+            <label>
+                <input type="checkbox" value="比較">
+                <span>比較</span>
+            </label>
+            <label>
+                <input type="checkbox" value="論理">
+                <span>論理</span>
+            </label>
+            <label>
+                <input type="checkbox" value="インクリメント・デクリメント">
+                <span>インクリメント・デクリメント</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">演算子</div>
+        <div class="view">
+            <div class="card">
+                演算子は、値に対して計算や比較、代入などの操作を行うための記号です。
+                <br>
+                JavaScriptで使える演算子は下記のとおりです。
+            </div>
+
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">種別</button></th>
+                            <th>演算子</th>
+                            <th>説明</th>     
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>算術</td><td>+</td><td>加算</td></tr>
+<tr><td>算術</td><td>-</td><td>減算</td></tr>
+<tr><td>算術</td><td>*</td><td>乗算</td></tr>
+<tr><td>算術</td><td>/</td><td>除算</td></tr>
+<tr><td>算術</td><td>%</td><td>余り</td></tr>
+<tr><td>算術</td><td>**</td><td>累乗</td></tr>
+<tr><td>代入</td><td>=</td><td>代入</td></tr>
+<tr><td>代入</td><td>+=</td><td>加算して代入</td></tr>
+<tr><td>代入</td><td>-=</td><td>減算して代入</td></tr>
+<tr><td>代入</td><td>*=</td><td>乗算して代入</td></tr>
+<tr><td>代入</td><td>/=</td><td>除算して代入</td></tr>
+<tr><td>代入</td><td>%=</td><td>余りを計算して代入</td></tr>
+<tr><td>代入</td><td>**=</td><td>累乗して代入</td></tr>
+<tr><td>比較</td><td>></td><td>より大きい</td></tr>
+<tr><td>比較</td><td>&lt;</td><td>より小さい</td></tr>
+<tr><td>比較</td><td>>=</td><td>以上</td></tr>
+<tr><td>比較</td><td>&lt;=</td><td>以下</td></tr>
+<tr><td>比較</td><td>==</td><td>値が等しい</td></tr>
+<tr><td>比較</td><td>===</td><td>値と型が等しい</td></tr>
+<tr><td>比較</td><td>!=</td><td>値が等しくない</td></tr>
+<tr><td>比較</td><td>!==</td><td>値または型が等しくない</td></tr>
+<tr><td>論理</td><td>&&</td><td>AND（両方が真）</td></tr>
+<tr><td>論理</td><td>||</td><td>OR（どちらかが真）</td></tr>
+<tr><td>論理</td><td>!</td><td>NOT（真偽値を反転）</td></tr>
+<tr><td>インクリメント・デクリメント</td><td>++</td><td>1増加</td></tr>
+<tr><td>インクリメント・デクリメント</td><td>--</td><td>1減少</td></tr>
+<tr><td>単項</td><td>typeof</td><td>データ型を取得</td></tr>
+<tr><td>単項</td><td>delete</td><td>オブジェクトのプロパティを削除</td></tr>
+<tr><td>二項</td><td>in</td><td>オブジェクトにプロパティが存在するか</td></tr>
+<tr><td>二項</td><td>instanceof</td><td>指定したクラスのインスタンスか</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

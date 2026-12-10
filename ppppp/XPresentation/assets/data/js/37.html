@@ -1,0 +1,61 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">例外処理</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptの例外処理は、エラーが発生した場合でもプログラムの実行を継続したり、適切なエラーメッセージを表示したりするための仕組みです。
+                <br>
+                エラーが発生する可能性のある処理を<span class="key">try</span>ブロックに記述し、発生したエラーは<span class="key">catch</span>ブロックで受け取ります。
+                <br>
+                また、<span class="key">finaly</span>ブロックを使用すると、エラーの有無に関わらず必ず実行したい後処理を記述できます。
+                <br>
+                <span class="key">throw</span>を使用することで独自の例外を発生させることもできます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 例外処理の構文*/
+try {
+    /*e エラーが発生する可能性のある処理 */
+    const json = '{ "name": "Taro" }';
+    const data = JSON.parse(json);
+
+    if(!data.name){
+        /*a 独自の例外を発生 */
+        throw new Error("名前がありません");
+    }
+
+} catch (error) {
+    /*e エラー発生時の処理 */
+    console.log(error.message); /*a エラーメッセージ */
+    console.log(error.name); /*a エラーの種類 */
+
+} finally {
+    /*e エラーの有無に関わらず実行される処理(省略可) */
+    console.log("処理が終了しました");
+}</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

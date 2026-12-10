@@ -1,0 +1,233 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 320px;
+            .o{
+                /* max-height: 400px;
+                overflow-y: auto;
+                padding-block: 10px; */
+
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                    }
+                }
+            }
+        }
+        .parent{
+            display: flex;
+            width: 300px;
+            height: 300px;
+            overflow: hidden;
+            resize: both;
+            /* border: 2px solid var(--color-js); */
+            background-color: var(--color-js);
+            border-radius: 10px;
+            padding: 10px;
+
+            > div{
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                border: 1px solid white;
+                background-color: #ffffff80;
+                align-content: center;
+                text-align: center;
+                color: white;
+                font-weight: bold;
+                --no: sibling-index();
+                order: calc(var(--no));
+            }
+
+            .box{
+                background-color: color-mix(in srgb, var(--color-html) 50%, #ffffff80);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">flex</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">display:flex</span>は要素を一列（一行）に並べ、配置や余白を柔軟に制御するためのレイアウト方式です。
+                <br>
+                要素を横に並べたり、中央に揃えたりすることが簡単にできます。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="parent">
+                        <div class="box">1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div>9</div>
+                        <div>10</div>
+                        <div>11</div>
+                        <div>12</div>
+                        <div>13</div>
+                        <div>14</div>
+                        <div>15</div>
+                        <div>16</div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">コンテナ設定</div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素の並ぶ方向">flex-direction:</div>
+                        <div class="i">
+                            <select data-p="flex-direction">
+                                <option value="row" selected>row</option>
+                                <option value="column">column</option>
+                                <option value="row-reverse">row-reverse</option>
+                                <option value="column-reverse">column-reverse</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="コンテナ全体の主軸方向の並び方">justify-content:</div>
+                        <div class="i">
+                            <select data-p="justify-content">
+                                <option value="center" selected>center</option>
+                                <option value="start">start</option>
+                                <option value="end">end</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-evenly">space-evenly</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素の交差軸方向の並び方">align-items:</div>
+                        <div class="i">
+                            <select data-p="align-items">
+                                <option value="center" selected>center</option>
+                                <option value="start">start</option>
+                                <option value="end">end</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="stretch">stretch</option>
+                                <option value="baseline">baseline</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="コンテナ全体の交差軸方向の並び方">align-content:</div>
+                        <div class="i">
+                            <select data-p="align-content">
+                                <option value="center">center</option>
+                                <option value="start">start</option>
+                                <option value="end">end</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-evenly">space-evenly</option>
+                                <option value="stretch" selected>stretch</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="改行の可否">flex-wrap:</div>
+                        <div class="i">
+                            <select data-p="flex-wrap">
+                                <option value="nowrap">nowrap</option>
+                                <option value="wrap" selected>wrap</option>
+                                <option value="wrap-reverse">wrap-reverse</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="要素間の余白">gap:</div>
+                        <div class="i">
+                            <input type="number" data-p="gap" value="10" min="0" max="40">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+
+                    <div class="o_label">要素設定</div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="主軸方向の初期サイズ">flex-basis:</div>
+                        <div class="i">
+                            <input type="number" data-p="flex-basis" value="40" min="40" max="300">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="伸びる比率">flex-grow:</div>
+                        <div class="i">
+                            <input type="number" data-p="flex-grow" value="0" min="-300" max="300">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="縮む比率">flex-shrink:</div>
+                        <div class="i">
+                            <input type="number" data-p="flex-shrink" value="1" min="-300" max="300">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    
+                    <div class="o_item">
+                        <div class="t ht" data-ht="並び順">order:</div>
+                        <div class="i">
+                            <input type="number" data-p="order" value="0" min="-10" max="20">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const parent = document.querySelector(".parent");
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "gap"){
+                parent.style[p] = `${v}${unit}`;
+                return;    
+            }
+            box.style[p] = `${v}${unit}`;
+            if(!v){
+                box.style[p] = `unset`;
+            }
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            parent.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+    
+</script>
+</body>
+</html>

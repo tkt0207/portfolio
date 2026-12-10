@@ -1,0 +1,125 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .list{
+            --head-width: 120px;
+            --body-width: 520px;
+            /* align-items: start; */
+        }
+        .list_item{
+            --in-color: var(--color-css);
+            --no: sibling-index();
+            --num: sibling-count();
+            filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+
+            .item_body{
+                color: #444444;   
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">display</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">display</span>は要素の表示方式（レイアウト方法）を指定するプロパティです。
+                <br>
+                基本的に<span class="key">ブロック要素</span>は前後で改行され、デフォルト幅は親いっぱい。<span class="key">インライン要素</span>は改行されず、デフォルト幅は内容に合わせられます。
+                <br>
+                よく使うのは下記の9種類です。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        block
+                    </div>
+                    <div class="item_body">
+                        ブロック要素として表示。前後で改行される。width・height が効く。デフォルト幅は親いっぱい。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        inline
+                    </div>
+                    <div class="item_body">
+                        文章中に配置される。改行されない。width・height が基本的に効かない。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        inline-block
+                    </div>
+                    <div class="item_body">
+                        文章中に配置される。改行されない。 width・height が効く。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        flex
+                    </div>
+                    <div class="item_body">
+                        Flexレイアウトのコンテナ。子要素を横並び・縦並びに柔軟に配置可能。前後で改行される。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        inline-flex
+                    </div>
+                    <div class="item_body">
+                        インライン要素として配置される Flexコンテナ。サイズは内容に合わせられる。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        grid
+                    </div>
+                    <div class="item_body">
+                        Gridレイアウトのコンテナ。行・列を使った2次元レイアウトが可能。前後で改行される。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        inline-grid
+                    </div>
+                    <div class="item_body">
+                        インライン要素として配置される Gridコンテナ。サイズは内容に合わせられる。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        none
+                    </div>
+                    <div class="item_body">
+                        要素を非表示にする。レイアウト領域もなくなる。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        contents
+                    </div>
+                    <div class="item_body">
+                        要素自身のボックスを生成しない。子要素だけが存在するように扱われる。
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    
+</script>
+</body>
+</html>

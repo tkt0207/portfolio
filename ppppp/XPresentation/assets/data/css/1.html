@@ -1,0 +1,94 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+.container{
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 20px;
+}
+pre{
+    padding: 40px;
+    background: linear-gradient(rgb(40, 40, 40), rgb(20, 20, 20));
+    color: white;
+    border-radius: inherit;
+    line-height: 40px;
+    scrollbar-color: white transparent;
+    overflow-y: auto;
+    max-height: max-content;
+    font-size: 2rem;
+
+    .selecter,
+    .property,
+    .value{
+        --in-color: var(--color-js);
+        position: relative;
+        outline: 4px solid var(--in-color);
+        outline-offset: 2px;
+
+        &::after{
+            content: attr(data-t);
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--in-color);
+            font-weight: bold;
+            left: 50%;
+            translate: -50% 0%;
+            top: unset;
+            bottom: 100%;
+            margin-block: 4px;
+            width: fit-content;
+        }
+
+        &::before{
+            content: "";
+            position: absolute;
+            width: calc(100% + 6px);
+            height: calc(100% + 6px);
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            box-shadow: 0px 0px 10px var(--in-color);
+            /* background-color: red; */
+        }
+    }
+
+    .property{
+        --in-color: var(--color-html);
+        &::after{
+            top: 100%;
+        }
+    }
+
+    .value{
+        --in-color: var(--color-css);
+        &::after{
+            top: 100%;
+        }
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">CSSとは？</div>
+        <div class="view">
+            <div class="card">
+                CSS（Cascading Style Sheets）は、HTMLやXMLで書かれた文書の<span class="key">見た目</span>を指定するためのスタイルシート言語。
+                <br>
+                <span class="key">セレクター</span>で対象を指定し、<span class="key">プロパティ</span>と<span class="key">値</span>を設定することでスタイルを適用する
+            </div>
+            <div class="container">
+                <!-- <img src="../common/img/css1.png" alt=""> -->
+                <pre>
+<span class="identifier selecter" data-t="セレクター">#main</span>{
+    <span class="variable">width</span>: <span class="number">100%</span>;
+    <span class="variable">height</span>: <span class="number">100%</span>;
+    <span class="variable">overflow</span>: <span class="string">hidden</span>;
+    <span class="variable property" data-t="プロパティ">position</span>: <span class="string value" data-t="値">relative</span>;
+}</pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

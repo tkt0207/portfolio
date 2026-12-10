@@ -1,0 +1,115 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Proxy</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">Proxy</span>は、オブジェクトの操作を監視・制御するための機能です。
+                <br>
+                オブジェクトのプロパティの取得・設定・削除などの処理を横取りして独自の処理を追加できます。
+                <br>
+                入力値のチェックやデバッグ、アクセス制御などに利用されます。
+                <br>
+                また、Proxy内では<span class="key">Reflect</span>がよく使用されます。
+                <br>
+                Reflectはオブジェクトに対する標準的な操作を行うための組み込みオブジェクトで、Proxyで横取りした処理を元の動作へそのまま引き渡したい場合に使用します。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l オブジェクトへの設定 */
+const target = {
+    name: "山田",
+    age: 20
+};
+
+/*e Proxy作成 */
+const proxy = new Proxy(target, {
+    /*e プロパティ取得時 */
+    get(target, property) {
+        console.log(`get: ${property}`);
+        return Reflect.get(target, property);
+    },
+
+    /*e プロパティ設定時 */
+    set(target, property, value) {
+        console.log(`set: ${property} = ${value}`);
+        return Reflect.set(target, property, value);
+    },
+
+    /*e in演算子実行時 */
+    has(target, property) {
+        console.log(`has: ${property}`);
+        return Reflect.has(target, property);
+    },
+
+    /*e Object.keys()実行時 */
+    ownKeys(target) {
+        console.log("ownKeys");
+        return Reflect.ownKeys(target);
+    },
+
+    /*e プロパティ削除時 */
+    deleteProperty(target, property) {
+        console.log(`deleteProperty: ${property}`);
+        return Reflect.deleteProperty(target, property);
+    }
+});
+
+/*e get */
+console.log(proxy.name); /*o get: name */ /*o 山田 */
+
+/*e set */
+proxy.age = 25; /*o set: age = 25 */
+
+/*e has */
+console.log("name" in proxy); /*o has : name */ /*o true */
+
+/*e ownKeys */
+console.log(Object.keys(proxy)); /*o ownKeys */ /*o ["name", "age"] */
+
+/*e deleteProperty */
+delete proxy.age; /*o deleteProperty: age */
+
+
+
+/*l 関数への設定 */
+function sum(a, b) {
+    return a + b;
+}
+
+/*e Proxy作成 */
+const proxyFunc = new Proxy(sum, {
+    /*e 関数呼び出し時 */
+    apply(target, thisArg, args) {
+        console.log(`apply : ${args}`);
+        return Reflect.apply(target, thisArg, args);
+    }
+});
+
+/*e apply */
+console.log(proxyFunc(10, 20)); /*o apply : 10,20 */ /*o 30 */</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

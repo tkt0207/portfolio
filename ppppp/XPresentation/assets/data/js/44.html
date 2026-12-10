@@ -1,0 +1,114 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+            width: 420px;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+
+        .pre_html,
+        .pre_js_import,
+        .pre_js_export{
+            &::before{
+                content: "HTML";
+                background-color: var(--color-html);
+                color: white;
+                padding: 2px 6px;
+                font-size: 0.75rem;
+            }
+            pre{
+                padding: 10px;
+                padding-top: 6px;
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+            }
+        }
+
+        .pre_js_import,
+        .pre_js_export{
+            &::before{
+                content: "import.js";
+                background-color: var(--color-js);
+            }
+        }
+
+        .pre_js_export{
+            &::before{
+                content: "export.js";
+                background-color: var(--color-js);
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">import / export</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">import</span>と<span class="key">export</span>は、変数や関数、クラスなどを別のJavaScriptファイルから利用するための機能です。
+                <br>
+                コードを機能ごとにファイルへ分割できるため、再利用しやすくなります。
+                <br>
+                また、モジュール単位でスコープが分離されるため、コードをカプセル化でき、保守性を向上できます。
+                <br>
+                ※importやexportを使用するJavaScriptをHTMLから読み込む際には<span class="key">type="module"</span>を指定する必要があります。
+            </div>
+
+            <div class="ex_pre pre_js pre_js_export">
+<pre>
+/*l export */
+/*e 個別にexport */
+export const PAGE_NUM = 4;
+export function fix_date(){}
+
+/*e まとめてexport */
+const PAGE_WIDTH = 300;
+funtion calc_value(){}
+export { PAGE_WIDTH, calc_value };
+
+/*e デフォルトexport (1ファイルにつき1つ) */
+export default function ex(){}</pre>
+            </div>
+
+            <div class="ex_pre pre_js pre_js_import">
+<pre>
+/*l import */
+/*e 個別にimport */
+import { PAGE_NUM, calc_value } from "./export.js";
+
+/*e 名前を付けてimport */
+import { fix_date as fd } from "./export.js";
+
+/*e デフォルトimport */
+import Ex from "./export.js";
+
+/*e 全てimport */
+import * as ExModule from "./export.js";
+
+/*e 全てimportの場合は、付けた名前.シンボルで使用できます */
+ExModule.calc_value();</pre>
+            </div>
+
+            <div class="ex_pre pre_html">
+<pre>
+&lt;!-- scriptの読み込み --&gt;
+&lt;script type="module" src="./import.js"&gt;&lt;/script&gt;</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

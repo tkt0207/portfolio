@@ -1,0 +1,82 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+<style>
+.list{
+    --head-width: 140px;
+    --body-width: 500px;
+    /* align-items: start; */
+}
+.list_item{
+    --in-color: var(--color-html);
+
+    &:nth-of-type(n + 3){
+        --in-color: var(--color-css);
+    }
+}
+
+</style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">タグの種類</div>
+        <div class="view">
+            <div class="card">
+                HTMLのタグは大きく<span class="key">コンテナ要素</span>と<span class="key">空要素</span>に分かれる。
+                <br>
+                さらにコンテナ要素は、<span class="key">ブロック要素</span>と<span class="key">インライン要素</span>に分類される。
+                <br>
+                ※空要素は基本的にインライン要素のみである。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        コンテナ要素
+                    </div>
+                    <div class="item_body">
+                        開始タグと終了タグがあり、子要素を持てる
+                        <br>
+                        &lt;div&gt;, &lt;span&gt;, &lt;table&gt;, &lt;a&gt;など
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        空要素
+                    </div>
+                    <div class="item_body">
+                        子要素を持たない、単発の機能を持つ
+                        <br>
+                        &lt;input&gt;, &lt;img&gt;, &lt;br&gt;, &lt;meta&gt;など 
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        ブロック要素
+                    </div>
+                    <div class="item_body">  
+                        前後で改行が入り、レイアウト構造を作る役割を持つ
+                        <br>
+                        &lt;div&gt;, &lt;table&gt;, &lt;form&gt;, &lt;textarea&gt;など
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        インライン要素
+                    </div>
+                    <div class="item_body">
+                        改行を伴わず、テキストと同じライン上に並ぶ
+                        <br>
+                        &lt;span&gt;, &lt;a&gt;, &lt;button&gt;, &lt;select&gt;など
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

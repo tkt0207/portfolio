@@ -1,0 +1,88 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+
+        .code_view{
+            .v{
+                padding: 40px;
+                position: relative;
+
+                button{
+                    padding: 4px 8px;
+                    border-radius: 6px;
+                    background-color: var(--color-js);
+                    color: white;
+                    cursor: pointer;
+                }
+
+                #pop{
+                    position: fixed;
+                    margin: auto;
+                    inset: 0;
+                    width: fit-content;
+                    height: fit-content;
+                    padding: 40px;
+                    border-radius: 20px;
+                    background-color: var(--color-main);
+                    font-weight: bold;
+                    font-size: 2rem;
+                    color: white;
+
+                    &::backdrop{
+                        background-color: #00000080;
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">ポップオーバー</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">popover</span>は要素をポップオーバーとして表示するための属性です。
+                <br>
+                ボタンなどの操作によって表示と非表示を切り替えられます。
+                <br>
+                <span class="key">popovertarget</span>属性を使用して対象のポップオーバー要素を指定できます。(idを指定)
+            </div>
+
+            
+            <div class="code_view">
+                <div class="ex_pre pre_html">
+<pre>
+&lt;!-- popover要素を定義 --&gt;
+&lt;div id="pop" popover&gt;ポップオーバー&lt;/div&gt;
+
+&lt;!-- popoverを操作するボタンを定義 --&gt;
+&lt;button popovertarget="pop"&gt;開く&lt;/button&gt;</pre>
+                </div>
+
+                <div class="v">
+                    <!-- popover要素を定義 -->
+                    <div id="pop" popover>ポップオーバー</div>
+
+                    <!-- popoverを操作するボタンを定義 -->
+                    <button popovertarget="pop">開く</button>
+                </div>
+            </div>
+
+                  
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

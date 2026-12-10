@@ -1,0 +1,160 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .list{
+            --head-width: 100px;
+            --body-width: 250px;
+            /* align-items: start; */
+            .list_item{
+                --no: sibling-index();
+                --num: sibling-count();
+                --hue: calc(var(--no) / var(--num) * 360deg + 179deg);
+                --in-color: hsl(var(--hue), 40%, 60%);
+                background: linear-gradient(to right, var(--in-color) var(--head-width), transparent var(--head-width));
+
+                .item_head{
+                    background-color: transparent;
+                }
+                .item_body{
+                    color: #444444;
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                }
+                pre{
+                    padding: 4px 8px;
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">データ型</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptは宣言時に型を指定する必要はありませんが、値ごとに内部的な型を持っています。
+                <br>
+                代表的な型は下記のとおりです。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        String
+                    </div>
+                    <div class="item_body">
+                        <div class="t">文字列</div>
+                        <div class="ex_pre pre_js">
+<pre>
+"Hello"</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        Number
+                    </div>
+                    <div class="item_body">
+                        <div class="t">数値</div>
+                        <div class="ex_pre pre_js">
+<pre>
+100</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        Boolean
+                    </div>
+                    <div class="item_body">
+                        <div class="t">真偽値</div>
+                        <div class="ex_pre pre_js">
+<pre>
+true</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        Undefined
+                    </div>
+                    <div class="item_body">
+                        <div class="t">未定義</div>
+                        <div class="ex_pre pre_js">
+<pre>
+undefined</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        Null
+                    </div>
+                    <div class="item_body">
+                        <div class="t">値なし</div>
+                        <div class="ex_pre pre_js">
+<pre>
+null</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        Object
+                    </div>
+                    <div class="item_body">
+                        <div class="t">オブジェクト</div>
+                        <div class="ex_pre pre_js">
+<pre>
+{ name: "山田" }</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        Array
+                    </div>
+                    <div class="item_body">
+                        <div class="t">配列</div>
+                        <div class="ex_pre pre_js">
+<pre>
+["A", "B"]</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        Function
+                    </div>
+                    <div class="item_body">
+                        <div class="t">関数</div>
+                        <div class="ex_pre pre_js">
+<pre>
+() => {}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

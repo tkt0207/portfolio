@@ -1,0 +1,169 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+<style>
+
+    .grid_list{
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        .list_item{
+            color: #444444;
+
+            &::after{
+                filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+            }
+
+            .item_head{
+                filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+            }
+
+            .item_body{
+                text-align: center;
+            }
+
+            .content{
+                .border_type{
+                    width: 60px;
+                    height: 24px;
+                    border: var(--b) 4px var(--color-main);
+                    filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+                    margin-inline: auto;
+                }
+            }
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">【補足】線の種類</div>
+        <div class="view">
+            <div class="grid_list">
+
+                <div class="list_item" style="--no:1; --num:10;">
+                    <div class="item_head">
+                        solid
+                    </div>
+                    <div class="item_body">
+                        <div class="text">実線</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:solid"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:2; --num:10;">
+                    <div class="item_head">
+                        dashed
+                    </div>
+                    <div class="item_body">
+                        <div class="text">破線</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:dashed"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:3; --num:10;">
+                    <div class="item_head">
+                        dotted
+                    </div>
+                    <div class="item_body">
+                        <div class="text">点線</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:dotted"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:4; --num:10;">
+                    <div class="item_head">
+                        double
+                    </div>
+                    <div class="item_body">
+                        <div class="text">二重線</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:double"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:5; --num:10;">
+                    <div class="item_head">
+                        groove
+                    </div>
+                    <div class="item_body">
+                        <div class="text">立体線(凹)</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:groove"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:6; --num:10;">
+                    <div class="item_head">
+                        ridge
+                    </div>
+                    <div class="item_body">
+                        <div class="text">立体線(凸)</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:ridge"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:7; --num:10;">
+                    <div class="item_head">
+                        inset
+                    </div>
+                    <div class="item_body">
+                        <div class="text">内側に凹</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:inset"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:8; --num:10;">
+                    <div class="item_head">
+                        outset
+                    </div>
+                    <div class="item_body">
+                        <div class="text">外側に凸</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:outset"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:9; --num:10;">
+                    <div class="item_head">
+                        none
+                    </div>
+                    <div class="item_body">
+                        <div class="text">線なし</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:none"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:10; --num:10;">
+                    <div class="item_head">
+                        hidden
+                    </div>
+                    <div class="item_body">
+                        <div class="text">線なし</div>
+                        <div class="content">
+                            <div class="border_type" style="--b:hidden"></div>
+                        </div>
+                    </div>    
+                </div>
+
+                
+                
+            </div>
+        </div>
+    </div>
+<!-- <script src="../common/common.js" type="module"></script> -->
+</body>
+</html>

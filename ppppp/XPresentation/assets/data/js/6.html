@@ -1,0 +1,57 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">関数</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptでは、処理をひとまとめにして再利用できる関数を定義できます。
+                <br>
+                関数を宣言する方法には<span class="key">関数宣言</span>、<span class="key">関数式</span>、<span class="key">アロー関数</span>などがあり、用途に応じて使い分けます。
+                <br>
+                また、アロー関数では、引数が1つの場合は () を省略でき、処理が1行で戻り値のみの場合は {} と return を省略できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 関数宣言 */
+function hello1(text) {
+    console.log(text);
+}
+
+/*l 関数式 */
+const hello2 = function(text) {
+    console.log(text);
+};
+
+/*l アロー関数 */
+const hello3 = (text) => {
+    console.log(text);
+};
+
+/*l アロー関数(省略例) */
+/*e (num) => { return num * 2; } を省略した形です */
+const hello3 = num => num * 2;</pre>
+            </div>
+        </div>
+
+
+
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

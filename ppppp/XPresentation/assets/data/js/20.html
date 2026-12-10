@@ -1,0 +1,103 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="取得">
+                <span>取得</span>
+            </label>
+            <label>
+                <input type="checkbox" value="コピー">
+                <span>コピー</span>
+            </label>
+            <label>
+                <input type="checkbox" value="変換">
+                <span>変換</span>
+            </label>
+            <label>
+                <input type="checkbox" value="判定">
+                <span>判定</span>
+            </label>
+            <label>
+                <input type="checkbox" value="保護">
+                <span>保護</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="filter_list" id="fl2" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="○">
+                <span>○</span>
+            </label>
+            <label>
+                <input type="checkbox" value="×">
+                <span>×</span>
+            </label>
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">オブジェクトメソッド(表)</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">種別</button></th>
+                            <th>メソッド</th>
+                            <th>説明</th>     
+                            <th><button popovertarget="fl2">破壊的</button></th>
+                            <th>構文</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>取得</td><td>Object.keys()</td><td>キーの配列を取得</td><td>×</td><td>Object.keys(オブジェクト)</td></tr>
+<tr><td>取得</td><td>Object.values()</td><td>値の配列を取得</td><td>×</td><td>Object.values(オブジェクト)</td></tr>
+<tr><td>取得</td><td>Object.entries()</td><td>キーと値の配列を取得</td><td>×</td><td>Object.entries(オブジェクト)</td></tr>
+<tr><td>コピー</td><td>Object.assign()</td><td>オブジェクトをコピー・結合</td><td>○</td><td>Object.assign(対象, コピー元)</td></tr>
+<tr><td>変換</td><td>Object.fromEntries()</td><td>entries形式からオブジェクトを生成</td><td>×</td><td>Object.fromEntries(配列)</td></tr>
+<tr><td>変換</td><td>toString()</td><td>文字列へ変換</td><td>×</td><td>toString()</td></tr>
+<tr><td>判定</td><td>Object.hasOwn()</td><td>自身のプロパティか判定</td><td>×</td><td>Object.hasOwn(オブジェクト, キー)</td></tr>
+<tr><td>判定</td><td>hasOwnProperty()</td><td>自身のプロパティか判定</td><td>×</td><td>hasOwnProperty(キー)</td></tr>
+<tr><td>判定</td><td>propertyIsEnumerable()</td><td>列挙可能なプロパティか判定</td><td>×</td><td>propertyIsEnumerable(キー)</td></tr>
+<tr><td>判定</td><td>isPrototypeOf()</td><td>プロトタイプ継承を判定</td><td>×</td><td>isPrototypeOf(対象)</td></tr>
+<tr><td>保護</td><td>Object.freeze()</td><td>オブジェクトを変更不可にする</td><td>○</td><td>Object.freeze(オブジェクト)</td></tr>
+<tr><td>保護</td><td>Object.seal()</td><td>プロパティ追加・削除を禁止</td><td>○</td><td>Object.seal(オブジェクト)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

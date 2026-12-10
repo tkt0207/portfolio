@@ -1,0 +1,257 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+
+    </style>
+</head>
+<body>
+    <div class="filter_list" id="fl1" popover>
+        <input type="text" placeholder="検索">
+        <div class="f_list">
+            <label>
+                <input type="checkbox" value="check_all">
+                <span>(すべて選択)</span>
+            </label>
+            <label>
+                <input type="checkbox" value="配置">
+                <span>配置</span>
+            </label>
+            <label>
+                <input type="checkbox" value="サイズ">
+                <span>サイズ</span>
+            </label>
+            <label>
+                <input type="checkbox" value="表示・重なり">
+                <span>表示・重なり</span>
+            </label>
+            <label>
+                <input type="checkbox" value="余白">
+                <span>余白</span>
+            </label>
+            <label>
+                <input type="checkbox" value="スクロール">
+                <span>スクロール</span>
+            </label>
+            <label>
+                <input type="checkbox" value="flex / grid">
+                <span>flex / grid</span>
+            </label>
+            <label>
+                <input type="checkbox" value="文字">
+                <span>文字</span>
+            </label>
+            <label>
+                <input type="checkbox" value="背景">
+                <span>背景</span>
+            </label>
+            <label>
+                <input type="checkbox" value="枠線">
+                <span>枠線</span>
+            </label>
+            <label>
+                <input type="checkbox" value="影・エフェクト">
+                <span>影・エフェクト</span>
+            </label>
+            <label>
+                <input type="checkbox" value="クリップ">
+                <span>クリップ</span>
+            </label>
+            <label>
+                <input type="checkbox" value="画像制御">
+                <span>画像制御</span>
+            </label>
+            <label>
+                <input type="checkbox" value="フォーム関連">
+                <span>フォーム関連</span>
+            </label>
+            <label>
+                <input type="checkbox" value="ユーザー操作">
+                <span>ユーザー操作</span>
+            </label>
+            <label>
+                <input type="checkbox" value="疑似要素">
+                <span>疑似要素</span>
+            </label>
+            <label>
+                <input type="checkbox" value="変形">
+                <span>変形</span>
+            </label>
+            <label>
+                <input type="checkbox" value="アニメーション">
+                <span>アニメーション</span>
+            </label>
+            <label>
+                <input type="checkbox" value="アニメーション">
+                <span>SVG</span>
+            </label>
+            <label>
+                <input type="checkbox" value="パス移動">
+                <span>パス移動</span>
+            </label>
+            <label>
+                <input type="checkbox" value="アンカー">
+                <span>アンカー</span>
+            </label>
+            <label>
+                <input type="checkbox" value="コンテナ">
+                <span>コンテナ</span>
+            </label>
+
+        </div>
+        <div class="f_btn">
+            <button>OK</button>
+            <button>CANCEL</button>
+        </div>
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">よく使うプロパティ</div>
+        <div class="view">
+            <div class="table_block scroll_table_block">
+                <table data-span="0">
+                    <thead>
+                        <tr>
+                            <th><button popovertarget="fl1">分類</button></th>
+                            <th>プロパティ</th>
+                            <th>用途</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<tr><td>配置</td><td>display</td><td>要素の表示方法</td></tr>
+<tr><td>配置</td><td>position</td><td>要素の配置方法</td></tr>
+<tr><td>配置</td><td>top</td><td>上からの位置</td></tr>
+<tr><td>配置</td><td>right</td><td>右からの位置</td></tr>
+<tr><td>配置</td><td>bottom</td><td>下からの位置</td></tr>
+<tr><td>配置</td><td>left</td><td>左からの位置</td></tr>
+<tr><td>配置</td><td>inset</td><td>上下左右の一括指定</td></tr>
+<tr><td>サイズ</td><td>width</td><td>横幅</td></tr>
+<tr><td>サイズ</td><td>height</td><td>高さ</td></tr>
+<tr><td>サイズ</td><td>max-width</td><td>最大横幅</td></tr>
+<tr><td>サイズ</td><td>min-width</td><td>最小横幅</td></tr>
+<tr><td>サイズ</td><td>max-height</td><td>最大高さ</td></tr>
+<tr><td>サイズ</td><td>min-height</td><td>最小高さ</td></tr>
+<tr><td>サイズ</td><td>box-sizing</td><td>サイズ計算方法</td></tr>
+<tr><td>サイズ</td><td>aspect-ratio</td><td>アスペクト比</td></tr>
+<tr><td>表示・重なり</td><td>z-index</td><td>重なり順</td></tr>
+<tr><td>表示・重なり</td><td>visibility</td><td>表示・非表示</td></tr>
+<tr><td>表示・重なり</td><td>opacity</td><td>透明度</td></tr>
+<tr><td>余白</td><td>margin</td><td>外側の余白</td></tr>
+<tr><td>余白</td><td>padding</td><td>内側の余白</td></tr>
+<tr><td>スクロール</td><td>overflow</td><td>はみ出し処理</td></tr>
+<tr><td>スクロール</td><td>scrollbar-color</td><td>スクロールバーの色</td></tr>
+<tr><td>スクロール</td><td>scrollbar-width</td><td>スクロールバーの幅</td></tr>
+<tr><td>スクロール</td><td>scroll-snap-type</td><td>スクロールスナップの種別</td></tr>
+<tr><td>スクロール</td><td>scroll-snap-align</td><td>スクロールのスナップ位置</td></tr>
+<tr><td>flex / grid</td><td>flex-direction</td><td>並ぶ方向</td></tr>
+<tr><td>flex / grid</td><td>flex-wrap</td><td>折り返し</td></tr>
+<tr><td>flex / grid</td><td>flex-grow</td><td>伸びる割合</td></tr>
+<tr><td>flex / grid</td><td>flex-shrink</td><td>縮む割合</td></tr>
+<tr><td>flex / grid</td><td>flex-basis</td><td>要素の初期サイズ</td></tr>
+<tr><td>flex / grid</td><td>flex</td><td>要素の伸縮</td></tr>
+<tr><td>flex / grid</td><td>justify-content</td><td>コンテナ全体の横方向の配置</td></tr>
+<tr><td>flex / grid</td><td>justify-items</td><td>要素の横方向の配置</td></tr>
+<tr><td>flex / grid</td><td>justify-self</td><td>個別の横方向の配置</td></tr>
+<tr><td>flex / grid</td><td>align-content</td><td>コンテナ全体の縦方向の配置</td></tr>
+<tr><td>flex / grid</td><td>align-items</td><td>要素の縦方向の配置</td></tr>
+<tr><td>flex / grid</td><td>align-self</td><td>個別の縦方向の配置</td></tr>
+<tr><td>flex / grid</td><td>place-content</td><td>コンテナ全体の縦横方向の配置</td></tr>
+<tr><td>flex / grid</td><td>place-items</td><td>要素の縦横方向の配置</td></tr>
+<tr><td>flex / grid</td><td>place-self</td><td>個別の縦横方向の配置</td></tr>
+<tr><td>flex / grid</td><td>gap</td><td>要素間の隙間</td></tr>
+<tr><td>flex / grid</td><td>order</td><td>要素の並び順</td></tr>
+<tr><td>flex / grid</td><td>grid-template-columns</td><td>列の定義</td></tr>
+<tr><td>flex / grid</td><td>grid-template-rows</td><td>行の定義</td></tr>
+<tr><td>flex / grid</td><td>grid-template-areas</td><td>エリアの定義</td></tr>
+<tr><td>flex / grid</td><td>grid-column</td><td>列方向の配置</td></tr>
+<tr><td>flex / grid</td><td>grid-row</td><td>行方向の配置</td></tr>
+<tr><td>flex / grid</td><td>grid-area</td><td>配置するエリアの指定</td></tr>
+<tr><td>文字</td><td>color</td><td>文字色</td></tr>
+<tr><td>文字</td><td>font-size</td><td>文字サイズ</td></tr>
+<tr><td>文字</td><td>font-family</td><td>フォント</td></tr>
+<tr><td>文字</td><td>font-weight</td><td>文字の太さ</td></tr>
+<tr><td>文字</td><td>font-style</td><td>文字のスタイル</td></tr>
+<tr><td>文字</td><td>font-variant</td><td>文字の見た目</td></tr>
+<tr><td>文字</td><td>text-align</td><td>文字の配置</td></tr>
+<tr><td>文字</td><td>text-decoration</td><td>下線など</td></tr>
+<tr><td>文字</td><td>text-overflow</td><td>文字のはみ出し処理</td></tr>
+<tr><td>文字</td><td>text-wrap</td><td>改行方法</td></tr>
+<tr><td>文字</td><td>text-transform</td><td>文字の変形</td></tr>
+<tr><td>文字</td><td>line-height</td><td>行の高さ</td></tr>
+<tr><td>文字</td><td>letter-spacing</td><td>文字間隔</td></tr>
+<tr><td>文字</td><td>vertical-align</td><td>文字の縦配置</td></tr>
+<tr><td>文字</td><td>white-space</td><td>空白と改行のルール</td></tr>
+<tr><td>文字</td><td>writing-mode</td><td>文字の記述方向</td></tr>
+<tr><td>文字</td><td>text-orientation</td><td>文字の向き</td></tr>
+<tr><td>背景</td><td>background</td><td>背景の一括指定</td></tr>
+<tr><td>背景</td><td>background-color</td><td>背景色</td></tr>
+<tr><td>背景</td><td>background-image</td><td>背景画像</td></tr>
+<tr><td>背景</td><td>background-size</td><td>背景画像のサイズ</td></tr>
+<tr><td>背景</td><td>background-position</td><td>背景画像の位置</td></tr>
+<tr><td>背景</td><td>background-repeat</td><td>背景画像の繰り返し</td></tr>
+<tr><td>背景</td><td>background-origin</td><td>背景画像の配置基準</td></tr>
+<tr><td>背景</td><td>background-attachment</td><td>背景画像のスクロール時の動き</td></tr>
+<tr><td>背景</td><td>background-clip</td><td>背景のクリップ</td></tr>
+<tr><td>枠線</td><td>border</td><td>枠線</td></tr>
+<tr><td>枠線</td><td>border-radius</td><td>角丸</td></tr>
+<tr><td>枠線</td><td>outline</td><td>アウトライン</td></tr>
+<tr><td>枠線</td><td>outline-offset</td><td>アウトラインのオフセット</td></tr>
+<tr><td>影・エフェクト</td><td>box-shadow</td><td>影</td></tr>
+<tr><td>影・エフェクト</td><td>filter</td><td>フィルター処理</td></tr>
+<tr><td>影・エフェクト</td><td>backdrop-filter</td><td>後ろの要素のフィルタ</td></tr>
+<tr><td>クリップ</td><td>mask</td><td>マスク処理</td></tr>
+<tr><td>クリップ</td><td>clip-path</td><td>要素をクリップ</td></tr>
+<tr><td>クリップ</td><td>mix-blend-mode</td><td>背後の要素との合成方法</td></tr>
+<tr><td>クリップ</td><td>isolation</td><td>要素を別レイヤー化</td></tr>
+<tr><td>画像制御</td><td>object-fit</td><td>オブジェクトのサイズ</td></tr>
+<tr><td>画像制御</td><td>object-position</td><td>オブジェクトの位置</td></tr>
+<tr><td>フォーム関連</td><td>appearance</td><td>標準UIの外観</td></tr>
+<tr><td>フォーム関連</td><td>accent-color</td><td>フォーム部品のアクセント色</td></tr>
+<tr><td>フォーム関連</td><td>caret-color</td><td>テキストカーソルの色</td></tr>
+<tr><td>フォーム関連</td><td>resize</td><td>リサイズ</td></tr>
+<tr><td>フォーム関連</td><td>field-sizing</td><td>textareaの自動伸縮</td></tr>
+<tr><td>ユーザー操作</td><td>cursor</td><td>マウスカーソル</td></tr>
+<tr><td>ユーザー操作</td><td>user-select</td><td>文字選択</td></tr>
+<tr><td>ユーザー操作</td><td>pointer-events</td><td>マウスイベント</td></tr>
+<tr><td>ユーザー操作</td><td>touch-action</td><td>タッチ操作の制御</td></tr>
+<tr><td>疑似要素</td><td>content</td><td>::before/::afterの表示文字</td></tr>
+<tr><td>変形</td><td>transform</td><td>要素を変形</td></tr>
+<tr><td>変形</td><td>translate</td><td>移動</td></tr>
+<tr><td>変形</td><td>scale</td><td>拡大・縮小</td></tr>
+<tr><td>変形</td><td>rotate</td><td>回転</td></tr>
+<tr><td>変形</td><td>transform-origin</td><td>変形の基準</td></tr>
+<tr><td>変形</td><td>transform-style</td><td>変形の種類</td></tr>
+<tr><td>変形</td><td>perspective</td><td>奥行</td></tr>
+<tr><td>アニメーション</td><td>transition</td><td>変化を滑らかにする</td></tr>
+<tr><td>アニメーション</td><td>animation</td><td>アニメーション</td></tr>
+<tr><td>アニメーション</td><td>animation-play-state</td><td>アニメーション開始/停止</td></tr>
+<tr><td>アニメーション</td><td>will-change</td><td>アニメーション最適化</td></tr>
+<tr><td>SVG</td><td>fill</td><td>塗りつぶし色</td></tr>
+<tr><td>SVG</td><td>stroke</td><td>線の色</td></tr>
+<tr><td>SVG</td><td>stroke-width</td><td>線の太さ</td></tr>
+<tr><td>SVG</td><td>stroke-opacity</td><td>線の透明度</td></tr>
+<tr><td>SVG</td><td>fill-opacity</td><td>塗りの透明度</td></tr>
+<tr><td>SVG</td><td>stroke-linecap</td><td>線の端の形</td></tr>
+<tr><td>SVG</td><td>stroke-linejoin</td><td>線の角の形</td></tr>
+<tr><td>SVG</td><td>stroke-dasharray</td><td>破線</td></tr>
+<tr><td>SVG</td><td>stroke-dashoffset</td><td>破線の開始位置</td></tr>
+<tr><td>パス移動</td><td>offset-path</td><td>移動する軌道</td></tr>
+<tr><td>パス移動</td><td>offset-rotate</td><td>軌道での回転方向</td></tr>
+<tr><td>パス移動</td><td>offset-distance</td><td>軌道上の位置</td></tr>
+<tr><td>パス移動</td><td>offset-anchor</td><td>軌道上の起点</td></tr>
+<tr><td>アンカー</td><td>anchor-name</td><td>アンカー名</td></tr>
+<tr><td>アンカー</td><td>anchor-scope</td><td>アンカー名の参照範囲</td></tr>
+<tr><td>アンカー</td><td>position-anchor</td><td>基準となるアンカー名を指定</td></tr>
+<tr><td>アンカー</td><td>position-try</td><td>配置方法</td></tr>
+<tr><td>アンカー</td><td>position-area</td><td>配置エリア</td></tr>
+<tr><td>コンテナ</td><td>container-type</td><td>コンテナの種別を指定</td></tr>
+<tr><td>コンテナ</td><td>container-name</td><td>コンテナ名</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

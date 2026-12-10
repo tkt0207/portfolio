@@ -1,0 +1,90 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">@supports</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">@supports</span>はブラウザーがCSSの機能に対応しているかによって、CSSを切り替える仕組みです。
+                <br>
+                特定の@ルールに対応しているか、diaplay:flexは使えるかなどの条件に応じてスタイルを適用できます。
+                <br>
+                任意の<span class="key">サポート条件</span>を<span class="key">論理演算子</span>を使用して組み合わせることができます。
+            </div>
+
+
+            <div class="ex_pre pre_css">
+<pre>
+/* フォーマット */
+@supports 【サポート条件】 【論理演算子】 【サポート条件】... {
+    /* 適用したいスタイル */
+}
+
+/* 例：@keyframesは使えるか */
+@supports at-rule(@keyframes) {
+    @keyframes anime1 {
+        /* ・・・省略・・・ */
+    }
+}
+
+/* 例：text-strokeに対応しているか */
+@supports (text-stroke: 10px) or (-webkit-text-stroke: 10px) {
+    .text{
+        text-stroke: 2px black;
+    }
+}</pre>
+            </div>
+
+            <div class="inline-scroll">
+                <!-- サポート条件 -->
+                <div class="in_item">
+                    <div class="head">サポート条件</div>
+                    <div class="in_list">
+                        <div>(property: value)</div>
+                        <div>特定のプロパティに対応しているか</div>
+                        <div>at-rule()</div>
+                        <div>()内の@ルールに対応しているか</div>
+                        <div>selector()</div>
+                        <div>()内のセレクター構文に対応しているか</div>
+                        <div>font-tech()</div>
+                        <div>()内のフォント技術に対応しているか</div>
+                        <div>font-format()</div>
+                        <div>()内のフォント形式に対応しているか</div>
+                    </div>
+                </div>
+
+                <!-- 論理演算子 -->
+                <div class="in_item">
+                    <div class="head">論理演算子</div>
+                    <div class="in_list">
+                        <div>and</div>
+                        <div>結合したすべての条件が true の場合に true</div>
+                        <div>or</div>
+                        <div>結合した条件のうち、1つでも true の場合に true</div>
+                        <div>not</div>
+                        <div>直後の条件の結果を反転する</div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

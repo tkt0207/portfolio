@@ -1,0 +1,89 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">非同期処理</div>
+        <div class="view">
+            <div class="card">
+                処理の完了を待たずに次の処理を実行できる仕組みを<span class="key">非同期処理</span>と呼びます。
+                <br>
+                サーバーとの通信やファイルの読み込みなど、完了までに時間のかかる処理で利用されます。
+                <br>
+                非同期処理の結果はすぐには取得できないため、<span class="key">Promise</span>や <span class="key">async / await</span>を使用して完了後の処理を記述します。
+                <br>
+                asyncが付いた関数はPromiseを返します。awaitはPromiseの完了を待機し、その結果を取得します。awaitはasync関数内、もしくはトップレベルモジュールでのみ使用できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l Promise */
+/*e Promiseの作成 */
+const promise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        const success = true;
+
+        if (success) {
+            /*e resolve()は、Promiseを成功状態(fulfilled)にする関数です */
+            /*e resolve()に渡した値はthen()で受け取れます */
+            resolve("処理成功");
+        } else {
+            /*e reject()は、Promiseを失敗状態(rejected)にする関数です */
+            /*e reject()に渡した値はcatch()で受け取れます */
+            reject(new Error("処理失敗"));
+        }
+    }, 1000);
+});
+
+/*e Promiseの結果を受け取る */
+promise
+    .then((result) => {
+        console.log(result);
+    })
+    .catch((error) => {
+        console.error(error.message);
+    });
+
+
+/*l async / await */
+/* 非同期関数 */
+async function getData() {
+    try {
+        /*a awaitはasync関数内、またはトップレベルモジュールでのみ使用できます */
+        /*a awaitを付けるとPromiseの完了を待って結果を取得できます */
+        /*a awaitを付けない場合はPromiseオブジェクトが返されます */
+        const response = await fetch("/api/users");
+
+        if (!response.ok) {
+            throw new Error("通信に失敗しました");
+        }
+
+        const users = await response.json();
+        console.log(users);
+
+    } catch (error) {
+        console.error(error.message);
+    }
+}</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

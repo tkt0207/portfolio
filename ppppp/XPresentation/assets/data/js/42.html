@@ -1,0 +1,84 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Web Storage</div>
+        <div class="view">
+            <div class="card">
+                Web Storageは、ブラウザーにデータを保存するための仕組みです。
+                <br>
+                <span class="key">localStorage</span>はブラウザーを閉じてもデータが保持され、<span class="key">sessionStorage</span>はタブやウィンドウを閉じると削除されます。
+                <br>
+                データはキーと値の組み合わせで管理され、値は文字列として保存されます。
+                <br>
+                オブジェクトを保存する場合は JSON.stringify()、取得する場合は JSON.parse() を使用します。
+                <br>
+                保存したデータはオリジンごとに管理されているため、同じオリジンからのみアクセスできます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l localStorage */ /*a ブラウザーを閉じても保持 */
+/*e データを保存 */
+localStorage.setItem("name", "山田太郎");
+
+/*e データを取得 */
+const name = localStorage.getItem("name");
+
+/*e データを削除 */
+localStorage.removeItem("name");
+
+/*e 全データを削除 */
+localStorage.clear();
+
+
+/*l sessionStorage */ /*a タブやウィンドウを閉じるまで保持 */
+/*e データを保存 */
+sessionStorage.setItem("name", "山田太郎");
+
+/*e データを取得 */
+const name = sessionStorage.getItem("name");
+
+/*e データを削除 */
+sessionStorage.removeItem("name");
+
+/*e 全データを削除 */
+sessionStorage.clear();
+
+
+/*l オブジェクトを保存する場合 */
+const user = {
+    name: "山田太郎",
+    age: 20
+};
+
+/*a オブジェクトを文字列へ変換して保存 */
+localStorage.setItem("user", JSON.stringify(user));
+
+/*a 文字列をオブジェクトへ変換して取得 */
+const data = JSON.parse(
+    localStorage.getItem("user")
+);</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

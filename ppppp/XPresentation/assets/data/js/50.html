@@ -1,0 +1,80 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Set</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">Set</span>は、重複しない値を管理するための組み込みオブジェクトです。
+                <br>
+                同じ値を複数追加しても1つとして扱われます。
+                <br>
+                要素の追加・削除・存在確認を行うことができ、配列の重複を取り除きたい場合などによく利用されます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l Setを作成 */
+const set = new Set();
+
+/*l データを追加 */
+set.add("山田");
+set.add("田中");
+set.add("山田");
+
+/*a 重複は追加されない */
+console.log(set);
+/*o Set(2) {"山田", "田中"} */
+
+/*l データの存在確認 */
+console.log(set.has("山田")); /*o true */
+
+/*l 要素数を取得 */
+console.log(set.size); /*o 2 */
+
+/*l 値一覧を取得 */
+console.log([...set.values()]);
+/*o ["山田", "田中"] */
+
+/*l 繰り返し処理 */
+set.forEach((value) => {
+    console.log(value);
+}); /*o 山田 */ /*o 田中 */
+
+/*l データを削除 */
+set.delete("田中");
+
+/*l すべて削除 */
+set.clear();
+
+
+/*l 配列の重複を削除 */
+const array = [1, 2, 2, 3, 3, 3];
+
+/*e 重複を削除 */
+const uniqueArray = [...new Set(array)];
+console.log(uniqueArray);
+/*o [1, 2, 3] */</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

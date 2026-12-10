@@ -1,0 +1,59 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">関数の引数と戻り値</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">引数</span>は関数へ渡す値、<span class="key">戻り値</span>は関数から返される値です。
+                <br>
+                引数にはデフォルト値を設定でき、引数が省略された場合はその値が使用されます。
+                <br>
+                また、<span class="key">可変長引数</span>を使用すると、関数に渡された複数の引数を配列として受け取れます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 関数宣言 */
+function calc(a, b = 10) {
+    return a * b;
+}
+
+/*l 関数呼び出し */
+/*e 引数 a=2, b=4 */
+console.log(calc(2, 4)); /*o 8 */
+
+/*a b が省略されているため、デフォルト値の 10 が使用される */
+console.log(calc(2)); /*o 20 */
+
+
+/*l 可変長引数 (複数の引数を配列として受け取れます) */
+function sum(...nums) {
+    console.log(nums);
+}
+
+/*e 複数の引数を渡す */
+sum(1, 3, 5, 7); /*o [1, 3, 5, 7] */</pre>
+            </div>
+        </div>
+
+
+
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

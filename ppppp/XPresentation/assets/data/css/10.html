@@ -1,0 +1,89 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .list{
+            --head-width: 120px;
+            --body-width: 520px;
+            /* align-items: start; */
+        }
+        .list_item{
+            --in-color: var(--color-css);
+            --no: sibling-index();
+            --num: sibling-count();
+            filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+
+            .item_body{
+                color: #444444;   
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">positionの設定値</div>
+        <div class="view">
+            <div class="card">
+                要素の配置方法を設定するプロパティとして<span class="key">position</span>があります。
+                <br>
+                positionの主な値は5つあり、下記の通りとなっています。
+                <br>
+                特に、<span class="key">absolute</span>・<span class="key">fixed</span>は他の要素のレイアウトに影響を与えなくなるので重宝します。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        static
+                    </div>
+                    <div class="item_body">
+                        デフォルト値。通常の文書フローに従う。top leftなどは効かない。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        relative
+                    </div>
+                    <div class="item_body">
+                        本来配置される位置を基準として配置する。
+                        <br>
+                        ※親要素のcontent-box基準
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        absolute
+                    </div>
+                    <div class="item_body">
+                        直近の position:static 以外の祖先要素を基準として配置する。
+                        <br>
+                        ※祖先要素のpadding-box基準
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        fixed
+                    </div>
+                    <div class="item_body">
+                        ビューポートを基準として配置する。スクロールしても動かない。
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        sticky
+                    </div>
+                    <div class="item_body">
+                        通常は relative のように振る舞い、指定位置までスクロールすると、スクロールコンテンツを基準とした fixed のような配置となる。
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

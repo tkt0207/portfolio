@@ -1,0 +1,122 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+<style>
+.list{
+    --head-width: 480px;
+    --body-width: 500px;
+    /* align-items: start; */
+}
+.list_item{
+    --in-color: #1e1e1e;
+}
+
+</style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">メタ情報</div>
+        <div class="view">
+            <div class="card">
+                メタ情報はページの裏側でブラウザ・検索エンジン・SNSに向けて伝える<span class="key">設定情報</span>のこと。
+                <br>
+                &lt;head&gt;内に記述し、ユーザーには直接表示されない。
+                <br>
+                よく使用するメタ情報は下記の通り。
+            </div>
+
+            <div class="list">
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;title&gt;タイトル&lt;/title&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        ブラウザ上部のタグに表示されるタイトル
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;meta charset="UTF-8"&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        文書の文字エンコーディングの指定(基本UTF-8)
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;meta name="description" content="文書の説明"&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        文書の説明。検索結果のスニペットに使われる
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        モバイル端末での表示を最適化
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;meta name="theme-color" content="#ffffff"&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        モバイルブラウザのUIカラーの指定
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;meta http-equiv="refresh" content="3;url=https://example.com"&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        リダイレクト
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;link rel="stylesheet" href="style.css"/&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        スタイルシート(CSS)の読み込み
+                    </div>
+                </div>
+
+                <div class="list_item">
+                    <div class="item_head">
+                        <div class="ex_pre pre_html">
+                            <pre>&lt;style&gt;&lt;/style&gt;</pre>
+                        </div>
+                    </div>
+                    <div class="item_body">
+                        スタイル(CSS)の記述
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">イベント</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptでは、DOM要素にイベントリスナーを登録することで、ユーザー操作や状態の変化に応じて任意の処理を実行できます。
+                <br>
+                要素がクリックされたときや、input要素の値が変更されたときに処理を実行できます。
+                <br>
+                イベントの種類によって発生可能なイベントターゲットは異なり、イベント発生時に渡されるイベントオブジェクトのプロパティやメソッドも異なります。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l イベント登録 */
+/*e 第一引数に イベントの種類、第二引数に 実行する処理 を指定します */
+document.addEventListener("click", (e) => {
+    /*e 第一引数にはイベントオブジェクトが渡されます */
+    /*e 名前は自由ですが「e」を使うことが多いです */
+    console.log(e.target);
+})
+
+
+/*l イベント削除 */
+function clickEvent(e){
+    console.log(e.currentTarget);
+}
+document.addEventListener("click", clickEvent);
+
+/*e 第一引数に イベントの種類、第二引数に 削除する関数 を指定します */
+document.removeEventListener("click", clickEvent);
+
+
+/*l イベント発火 */
+/*e 発火させたいイベントオブジェクトを指定します */
+document.dispatchEvent(new Event("click"));</pre>
+            </div>
+                
+            
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 360px;
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 340px;
+                        text-align: right;
+                    }
+                }
+            }
+            .v{
+                overflow: hidden;
+            }
+        }
+        .parent{
+            width: 300px;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--color-shadow);
+            color: transparent;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 2rem;
+
+            .box{
+                width: 600px;
+                height: 600px;
+                padding: 10px;
+                display: grid;
+                gap: 10px;
+                grid-template-columns: repeat(8, 1fr);
+                grid-template-rows: repeat(8, 1fr);
+
+                > div{
+                    width: 100%;
+                    height: 100%;
+                    background-color: var(--color-js);
+                    border-radius: 10%;
+                }
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">スクロール</div>
+        <div class="view">
+            <div class="card">
+                内部の要素が親要素の領域より大きい場合の表示方法を制御するプロパティとして<span class="key">overflow</span>があります。
+                <br>
+                また、スクロールバーの幅や色、スクロール時のスナップ位置も CSS で変更できます。
+                <br>
+                内容量が可変な要素に対しては、最大幅や最大高さを設定し、そのサイズを超えた場合にスクロールバーを表示する使い方がよく用いられます。
+                <br>
+                <span class="key">resize</span>プロパティと併用すると挙動を確認しやすいため、あわせて紹介します。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="parent">
+                        <div class="box">
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="x軸方向のはみ出し制御">overflow-x:</div>
+                        <div class="i">
+                            <select data-p="overflow-x">
+                                <option value="visible">visible</option>
+                                <option value="hidden" selected>hidden</option>
+                                <option value="clip">clip</option>
+                                <option value="scroll">scroll</option>
+                                <option value="auto">auto</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="y軸方向のはみ出し制御">overflow-y:</div>
+                        <div class="i">
+                            <select data-p="overflow-y">
+                                <option value="visible">visible</option>
+                                <option value="hidden" selected>hidden</option>
+                                <option value="clip">clip</option>
+                                <option value="scroll">scroll</option>
+                                <option value="auto">auto</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="スクロールバーの幅">scrollbar-width:</div>
+                        <div class="i">
+                            <select data-p="scrollbar-width">
+                                <option value="auto" selected>auto</option>
+                                <option value="thin">thin</option>
+                                <option value="none">none</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="スクロールバーの色 【バーの色 背景色】">scrollbar-color:</div>
+                        <div class="i">
+                            <input type="text" data-p="scrollbar-color" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="スクロールバー時のスナップ">scroll-snap-type:</div>
+                        <div class="i">
+                            <select data-p="scroll-snap-type">
+                                <option value="none" selected>none</option>
+                                <option value="x mandatory">x mandatory</option>
+                                <option value="y mandatory">y mandatory</option>
+                                <option value="both mandatory">both mandatory</option>
+                                <option value="x proximity">x proximity</option>
+                                <option value="y proximity">y proximity</option>
+                                <option value="both proximity">both proximity</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="スナップ位置の基準 ※子要素に設定">scroll-snap-align:</div>
+                        <div class="i">
+                            <select data-p="scroll-snap-align">
+                                <option value="none" selected>none</option>
+                                <option value="start start">start start</option>
+                                <option value="start center">start center</option>
+                                <option value="start end">start end</option>
+                                <option value="center start">center start</option>
+                                <option value="center center">center center</option>
+                                <option value="center end">center end</option>
+                                <option value="end start">end start</option>
+                                <option value="end center">end center</option>
+                                <option value="end end">end end</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="最大の横幅">max-width:</div>
+                        <div class="i">
+                            <input type="number" data-p="max-width" value="500" min="100" max="1000" step="1" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="最大の高さ">max-height:</div>
+                        <div class="i">
+                            <input type="number" data-p="max-height" value="500" min="100" max="1000" step="1" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="最小の横幅">min-width:</div>
+                        <div class="i">
+                            <input type="number" data-p="min-width" value="100" min="100" max="1000" step="1" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="最小の高さ">min-height:</div>
+                        <div class="i">
+                            <input type="number" data-p="min-height" value="100" min="100" max="1000" step="1" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="ユーザが要素のサイズを変更できるか">resize:</div>
+                        <div class="i">
+                            <select data-p="resize">
+                                <option value="none" selected>none</option>
+                                <option value="both">both</option>
+                                <option value="horizontal">horizontal</option>
+                                <option value="vertical">vertical</option>
+                                <option value="block">block</option>
+                                <option value="inline">inline</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const parent = document.querySelector(".parent");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(!v){
+                parent.style[p] = `unset`;
+                return;
+            }
+            parent.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "scroll-snap-align"){
+                const divs = box.querySelectorAll("div");
+                divs.forEach(d => {
+                    if(!v){
+                        d.style[p] = "unset";
+                        return;
+                    }
+                    d.style[p] = v;
+                })
+                return;
+            }
+            parent.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+
+    
+</script>
+</body>
+</html>

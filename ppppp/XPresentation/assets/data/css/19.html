@@ -1,0 +1,295 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 340px;
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 300px;
+                        text-align: right;
+                    }
+                }
+            }
+        }
+        .box{
+            width: 300px;
+            height: 300px;
+            overflow: hidden;
+            overflow: auto;
+            resize: both;
+            /* border: 2px solid var(--color-js); */
+            border-radius: 10px;
+            padding: 10px;
+            outline: 2px solid var(--color-shadow);
+            border: 20px solid transparent;
+            padding: 20px;
+            color: transparent;
+            font-weight: bold;
+            font-size: 2rem;
+            text-align: center;
+            align-content: center;
+            scrollbar-color: white transparent;
+            div{
+                width: 220px;
+                height: 220px;
+                align-content: center;
+                text-align: center;
+            }
+        }
+        #pop_help_view{
+            .e_item{
+                display: inline-flex;
+                padding-right: 8px;
+                border-radius: 6px;
+                align-items: center;
+                justify-content: start;
+                outline: 1.5px solid var(--color-css);
+                outline-offset: -1px;
+                overflow: hidden;
+                gap: 4px;
+                margin: 2px;
+                margin-bottom: 8px;
+                div{
+                    padding-inline: 8px;
+                    color: white;
+                    background-color: var(--color-css);
+                    /* font-weight: bold; */
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="pop_help_view" popover>
+        <div class="t">
+            background-imageの設定値について
+            <button popovertarget="pop_help_view">×</button>
+        </div>
+        <div class="i">
+            <div class="it">画像</div>
+            <div class="ic">
+                <p><span class="key">url()</span>もしくは、<span class="key">image()</span>を利用することで、画像を背景に設定できます。</p>
+                <div class="ice">
+                    <div class="icev">url("./img/test.png")</div>
+                    <div class="icee">
+                        引数に<span class="key">画像のパス</span>を指定することで、その画像を背景に設定できます。
+                        <br>ダブルクォーテーション(")は必須ではありません。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">線形グラデーション</div>
+            <div class="ic">
+                <p><span class="key">linear-gradient()</span>を利用することで、線形グラデーションを背景に設定できます。</p>
+                <div class="ice">
+                    <div class="icev">linear-gradient(45deg, red 10%, blue 60%)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">グラデーションの方向</span>を、第2引数以降に<span class="key">色と色の位置のセット</span>(位置は省略可)を設定します。
+                        <br>
+                        色と色の位置のセットは複数設定できます。また、色の位置を2つ指定した場合は、その色が適用される範囲を指定できます。
+                        <br>
+                        上記の場合は、上方向を0°として時計回りに45°の方向へ向かい、10%の位置に赤、60%の位置に青色を配置したグラデーションが生成されます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">放射状グラデーション</div>
+            <div class="ic">
+                <p><span class="key">radial-gradient()</span>を利用することで、放射状グラデーションを背景に設定できます。</p>
+                <div class="ice">
+                    <div class="icev">radial-gradient(ellipse farthest-corner at 25% 75%, green 10%, yellow 60%)</div>
+                    <div class="icee">
+                        第1引数に<span class="key">形状</span> <span class="key">サイズ</span> at <span class="key">位置</span>(3つとも必須ではない)を、第2引数以降に<span class="key">色と色の位置のセット</span>(位置は省略可)を設定します。
+                        <br>
+                        形状は下記の2種類から選択できます。
+                        <br>
+                        <span class="e_item"><div>circle</div>円形</span>
+                        <span class="e_item"><div>ellipse</div>楕円形</span>
+                        <br>
+                        サイズは下記の4種類から選択できます。
+                        <br>
+                        <span class="e_item"><div>farthest-corner</div>最も遠い角まで広がる</span>
+                        <span class="e_item"><div>farthest-side</div>最も遠い辺まで広がる</span>
+                        <span class="e_item"><div>closest-corner</div>最も近い角まで広がる</span>
+                        <span class="e_item"><div>closest-side</div>最も近い辺まで広がる</span>
+                        <br>
+                        色と色の位置のセットは複数設定できます。また、色の位置を2つ指定した場合は、その色が適用される範囲を指定できます。
+                        <br>
+                        上記の場合は、x軸方向に25%、y軸方向に75%の位置を中心として、最も遠い角まで広がる楕円形のグラデーションが生成されます。中心から10%の位置に緑色、60%の位置に黄色が配置されます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="i">
+            <div class="it">扇状グラデーション</div>
+            <div class="ic">
+                <p><span class="key">conic-gradient()</span>を利用することで、扇状グラデーションを背景に設定できます。</p>
+                <div class="ice">
+                    <div class="icev">conic-gradient(from 90deg at 50% 50%, black 50%, white 75%)</div>
+                    <div class="icee">
+                        第1引数に from <span class="key">開始角度</span> at <span class="key">位置</span>(両方とも必須ではない)を、第2引数以降に<span class="key">色と色の位置のセット</span>(位置は省略可)を設定します。
+                        <br>
+                        色と色の位置のセットは複数設定できます。また、色の位置を2つ指定した場合は、その色が適用される範囲を指定できます。
+                        <br>
+                        上方向を0°として時計回りに90°の位置から始まるグラデーションが生成されます。90°を起点として50%の位置に黒、75%の位置に白色が配置されます。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="page_title_view">
+        <div class="title">背景</div>
+        <div class="view">
+            <div class="card">
+                CSSには、背景を設定するための<span class="key">background</span>プロパティがあります。
+                <br>
+                背景色を設定するだけであれば<span class="key">background-color</span>を指定するだけで十分です。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="box">
+                        <div>content</div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                        <button popovertarget="pop_help_view" class="ht" data-ht="background-imageの設定値について">?</button>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背景の色">background-color:</div>
+                        <div class="i">
+                            <label>
+                                <input type="color" data-p="background-color" value="#000000">
+                            </label>
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背景画像">background-image:</div>
+                        <div class="i">
+                            <input type="text" data-p="background-image" value="linear-gradient(45deg, yellow 10%, lightgreen 60%)" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背景画像のサイズ  【 横幅 高さ 】or【contain】or【cover】">background-size:</div>
+                        <div class="i">
+                            <input type="text" data-p="background-size" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背景画像の位置  【 x軸方向の位置 y軸方向の位置 】">background-position:</div>
+                        <div class="i">
+                            <input type="text" data-p="background-position" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背景画像の繰り返し方法">background-repeat:</div>
+                        <div class="i">
+                            <select data-p="background-repeat">
+                                <option value="repeat" selected>repeat</option>
+                                <option value="repeat-x">repeat-x</option>
+                                <option value="repeat-y">repeat-y</option>
+                                <option value="no-repeat">no-repeat</option>
+                                <option value="space">space</option>
+                                <option value="round">round</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背景画像の配置基準">background-origin:</div>
+                        <div class="i">
+                            <select data-p="background-origin">
+                                <option value="border-box" selected>border-box</option>
+                                <option value="padding-box">padding-box</option>
+                                <option value="content-box">content-box</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背景画像のスクロール時の動き">background-attachment:</div>
+                        <div class="i">
+                            <select data-p="background-attachment">
+                                <option value="scroll" selected>scroll</option>
+                                <option value="fixed">fixed</option>
+                                <option value="local">local</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="背景画像のクリップ">background-clip:</div>
+                        <div class="i">
+                            <select data-p="background-clip">
+                                <option value="border-box" selected>border-box</option>
+                                <option value="padding-box">padding-box</option>
+                                <option value="content-box">content-box</option>
+                                <option value="text">text</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+
+                    
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(p == "text"){
+                box.innerHTML = v;
+                return;
+            }
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            box.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+    
+</script>
+</body>
+</html>

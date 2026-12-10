@@ -1,0 +1,53 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">定数</div>
+        <div class="view">
+            <div class="card">
+                JavaScriptの定数の宣言には<span class="key">const</span>を使います。
+                <br>
+                宣言時に値を設定する必要があり、再代入や再宣言はできません。
+                <br>
+                また、ブロックスコープを持ち、宣言したブロックの外からはアクセスできません。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 定数の宣言 */
+const PI = 3.14;
+
+/*a 定数は再代入できません */
+PI = 3.14159; // エラー
+
+
+/* ブロック内で定数宣言 */
+if (true) {
+    const MAX_WIDTH = 200;
+}
+
+/*a constは宣言したブロックの外からはアクセスはできない */
+console.log(MAX_WIDTH); // エラー</pre>
+            </div>
+        </div>
+
+
+
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

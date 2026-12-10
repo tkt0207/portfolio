@@ -1,0 +1,91 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+                resize: vertical;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">fetch</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">fetch()</span>は、サーバーへHTTPリクエストを送信し、レスポンスを取得するためのメソッドです。
+                <br>
+                通信処理は完了までに時間がかかるため、fetch() は非同期処理として実行され、戻り値として Promise を返します。
+                <br>
+                そのため、レスポンスを取得する際はthen()またはawaitを使用します。
+                <br>
+                データはjson形式かFormData形式で送信することが多いです。他にも形式はあります。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 送信データの例 */
+/*e 送信データ(json形式) */
+const send_data = JSON.stringify({
+    name: "山田 太郎",
+    id: "2395",
+    bmn: "80"
+})
+
+/*e 送信データ(FormData形式) */
+const send_data = new FormData();
+send_data.append("name", "山田太郎");
+send_data.append("file", file_input.files[0]);
+
+
+/*l fetch(URL, オプション) */
+/*a 通信エラーや例外を考慮し、try/catch内で行うのが無難 */
+try{
+    const res = await fetch(url, {
+        /*e HTTPメソッドを指定 */
+        /*a 指定しない場合はGETになる */
+        method: 'POST',
+
+        /*e ヘッダを指定 */
+        /*a FormData形式で送信する場合は不要 */
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        /*e 送信データを指定 */
+        body: send_data
+    });
+	
+    if(!res.ok){
+        /*a HTTPエラー(404/500)時の処理 */
+        throw new Error(`HTTPエラー: ${res.status}`);
+    }
+
+    /*e サーバーからレスポンスデータを取得 */
+    /*a 説明用に二つ書いてるが、レスポンスボディは1回しか読み取れないので注意 */
+    /*e レスポンスがjson形式の場合 */
+    const data = await res.json();
+
+    /*e レスポンスがBlob形式の場合 */
+    const data = await res.blob();
+
+    /*e データ取得後の処理(UI更新など) */
+
+} catch(e){
+    /*a 通信エラーや例外発生時の処理 */
+}</pre>
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

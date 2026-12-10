@@ -1,0 +1,266 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .o{
+            .ht{
+                &::after{
+                    left: 0;
+                    translate: unset;
+                    max-width: 300px;
+                    text-align: right;
+                }
+            }
+        }
+
+        .parent{
+            width: fit-content;
+            height: fit-content;
+            background-color: var(--color-js);
+            position: relative;
+            display: inline-block;
+            color: white;
+            font-weight: bold;
+
+            &::after{
+                content: "margin";
+                position: absolute;
+                top: 0;
+                left: 0;
+                padding: 2px;
+            }
+
+            .box{
+                --b-width: 30;
+                --p-size: 30;
+                border: 30px solid var(--color-css);
+                padding: 30px;
+                margin: 30px;
+                background: linear-gradient(0deg, var(--color-main)) content-box,
+                            linear-gradient(0deg, var(--color-html));
+                width: 200px;
+                height: 150px;
+                align-content: center;
+                text-align: center;
+                position: relative;
+
+                &::before{
+                    content: "padding";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    padding: 2px;
+                }
+
+                &::after{
+                    content: "border";
+                    position: absolute;
+                    box-sizing: border-box;
+                    top: calc(var(--b-width) * -1px);
+                    left: calc(var(--b-width) * -1px);
+                    padding: 2px;
+                }
+
+                .w_bar{
+                    position: absolute;
+                    left: calc(var(--p-size) * 1px);
+                    top: calc(100%  - var(--p-size) * 1px );
+                    width: calc(100% - ( var(--p-size) * 2px ) );
+                    height: 12px;
+                    border-left: 3px solid white;
+                    border-right: 3px solid white;
+                    opacity: 0.75;
+                    filter: drop-shadow(0px 0px 1px #888888);
+                    &::before{
+                        content: "";
+                        width: 100%;
+                        height: 3px;
+                        background-color: white;
+                        margin: auto;
+                        inset: 0;
+                        position: absolute;
+                    }
+                    &::after{
+                        content: "width";
+                        position: absolute;
+                        top: calc(100% - 4px);
+                        left: 0;
+                        width: 100%;
+                        text-align: center;
+                    }
+                }
+
+                .h_bar{
+                    position: absolute;
+                    top: calc(var(--p-size) * 1px);
+                    left: calc(100%  - var(--p-size) * 1px );
+                    width: 12px;
+                    height: calc(100% - ( var(--p-size) * 2px ) );
+                    border-top: 3px solid white;
+                    border-bottom: 3px solid white;
+                    opacity: 0.75;
+                    filter: drop-shadow(0px 0px 1px #888888);
+                    &::before{
+                        content: "";
+                        width: 3px;
+                        height: 100%;
+                        background-color: white;
+                        margin: auto;
+                        inset: 0;
+                        position: absolute;
+                    }
+                    &::after{
+                        content: "height";
+                        position: absolute;
+                        top: 0;
+                        left: calc(100% - 4px);
+                        height: 100%;
+                        align-content: center;
+                        width: fit-content;
+                    }
+                }
+
+                .wb{
+                    left: calc(var(--b-width) * -1px);
+                    top: calc(100%  + var(--b-width) * 1px );
+                    width: calc(100% + ( var(--b-width) * 2px ) );
+                }
+                .hb{
+                    top: calc(var(--b-width) * -1px);
+                    left: calc(100%  + var(--b-width) * 1px );
+                    height: calc(100% + ( var(--b-width) * 2px ) );
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">Box Model</div>
+        <div class="view">
+            <div class="card">
+                CSSには<span class="key">Box Model</span>という要素がどんな大きさになるかを表す概念があります。
+                <br>
+                Box Modelの構造は内側から<span class="key">content</span>・<span class="key">padding</span>・<span class="key">border</span>・<span class="key">margin</span>になっています。
+                <br>
+                <span class="key">box-sizing</span>プロパティを設定することで、widthとheightをどこまでのサイズとして扱うかを決定できます。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="parent">
+                        <div class="box">
+                            content
+                            <div class="w_bar"></div>
+                            <div class="h_bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                    </div>
+                    <div class="o_item">
+                        <div class="t">box-sizing:</div>
+                        <div class="i">
+                            <select data-p="box-sizing">
+                                <option value="content-box" selected>content-box</option>
+                                <option value="border-box">border-box</option>
+                            </select>
+                        </div>
+                        
+                    </div>
+                    <div class="o_item">
+                        <div class="t">width:</div>
+                        <div class="i">
+                            <input type="number" data-p="width" value="200" min="200" max="600" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t">height:</div>
+                        <div class="i">
+                            <input type="number" data-p="height" value="150" min="150" max="600" placeholder="unset">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アスペクト比 【横の割合 / 縦の割合】">aspect-ratio:</div>
+                        <div class="i">
+                            <input type="text" data-p="aspect-ratio" value="" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t">padding:</div>
+                        <div class="i">
+                            <input type="number" data-p="padding" value="30" min="30" max="100">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t">border:</div>
+                        <div class="i">
+                            <input type="number" data-p="border-width" value="30" min="30" max="100">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t">margin:</div>
+                        <div class="i">
+                            <input type="number" data-p="margin" value="30" min="30" max="100">
+                        </div>
+                        <div class="u">px</div>
+                    </div>
+                </div>                
+            </div>
+            
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const inputs = document.querySelectorAll("input");
+    const select = document.querySelector("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(!v){
+                box.style[p] = `unset`;
+            }
+
+            box.style[p] = `${v}${unit}`;
+
+            if(p == "border-width"){
+                box.style.setProperty("--b-width", `${v}`);
+            } else if(p == "padding"){
+                box.style.setProperty("--p-width", `${v}`);
+            }
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    select.addEventListener("change", (e) => {
+        const target = e.currentTarget;
+        const v = target.value;
+        const p = target.dataset.p;
+        if(v == "border-box"){
+            box.querySelector(".w_bar").classList.add("wb");
+            box.querySelector(".h_bar").classList.add("hb");
+        } else {
+            box.querySelector(".w_bar").classList.remove("wb");
+            box.querySelector(".h_bar").classList.remove("hb");
+        }
+        box.style[p] = v;
+    })
+    select.dispatchEvent(new Event("change"));
+</script>
+</body>
+</html>

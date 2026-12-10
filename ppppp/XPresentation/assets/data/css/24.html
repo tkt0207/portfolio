@@ -1,0 +1,330 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .view .explan_block{
+            grid-template-columns: 1fr 360px;
+            .o{
+                .ht{
+                    &::after{
+                        left: 0;
+                        translate: unset;
+                        max-width: 300px;
+                        text-align: right;
+                    }
+                }
+            }
+            .v{
+                overflow: hidden;
+            }
+        }
+        .parent{
+            width: 300px;
+            height: 300px;
+            overflow: hidden;
+            resize: both;
+            /* border: 2px solid var(--color-main); */
+            box-shadow: 0px 0px 8px var(--color-shadow) inset;
+            color: transparent;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 2rem;
+            justify-items: center;
+            align-content: center;
+
+            .box{
+                width: 150px;
+                height: 150px;
+                background-color: var(--color-js);
+                border-radius: 20px;
+                position: relative;
+                mask-image: linear-gradient(to right, black 0% var(--mask-size), transparent var(--mask-size) var(--mask-size2), black var(--mask-size2) 100%);
+                mask-repeat: no-repeat;
+                mask-size: contain;
+                mask-position: center;
+            }
+        }
+
+        @property --mask-size{
+            syntax: "<percentage>";
+            initial-value: 100%;
+            inherits: false;
+        }
+
+        @property --mask-size2{
+            syntax: "<percentage>";
+            initial-value: 100%;
+            inherits: false;
+        }
+
+        @keyframes fade-in{
+            from{
+                opacity: 0;
+            }
+            to{
+                opacity: 1;
+            }
+        }
+
+        @keyframes fade-out{
+            from{
+                opacity: 1;
+            }
+            to{
+                opacity: 0;
+            }
+        }
+
+        @keyframes side-in{
+            from{
+                left: -200px;
+            }
+            to{
+                left: 0px;
+            }
+        }
+
+        @keyframes side-out{
+            from{
+                left: 0px;
+            }
+            to{
+                left: 200px;
+            }
+        }
+
+        @keyframes zoom-in{
+            from{
+                scale: 0;
+            }
+            to{
+                scale: 1;
+            }
+        }
+
+        @keyframes zoom-out{
+            from{
+                scale: 1;
+            }
+            to{
+                scale: 0;
+            }
+        }
+
+        @keyframes wipe-in{
+            from{
+                --mask-size: 0%;
+                --mask-size2: 100%;
+            }
+            to{
+                --mask-size: 100%;
+                --mask-size2: 100%;
+            }
+        }
+
+        @keyframes wipe-out{
+            from{
+                --mask-size: 0%;
+                --mask-size2: 0%;
+            }
+            to{
+                --mask-size: 0%;
+                --mask-size2: 100%;
+            }
+        }
+
+        @keyframes rotate360{
+            from{
+                rotate: 0deg;
+            }
+            to{
+                rotate: 360deg;
+            }
+        }
+
+        @keyframes hue-rotate360{
+            from{
+                filter: hue-rotate(0deg);
+            }
+            to{
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        @keyframes emphasis{
+            0%{
+                mask: unset;
+                outline: 4px solid transparent;
+                outline-offset: -4px;
+            }
+            30%{
+                mask: unset;
+                outline: 4px solid #8381c6;
+                outline-offset: -4px;
+            }
+            80%, 100%{
+                mask: unset;
+                outline: 4px solid transparent;
+                outline-offset: 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">アニメーション</div>
+        <div class="view">
+            <div class="card">
+                要素がどのタイミングでどの状態になるを時間軸で定義できる<span class="key">@keyframes</span>というCSSの@ルールがあります。
+                <br>
+                定義したアニメーションを適用するには<span class="key">animation</span>を使用します。
+                <br>
+                @keyframesに関しては、@ルールの章で解説します。
+            </div>
+
+            <div class="explan_block">
+                <div class="v">
+                    <div class="parent">
+                        <div class="box"></div>
+                    </div>
+                </div>
+                <div class="o">
+                    <div class="o_label">
+                        プロパティ
+                    </div>
+
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アニメーション名(@keyframes名)">animation-name:</div>
+                        <div class="i">
+                            <select data-p="animation-name">
+                                <option value="fade-in" selected>fade-in</option>
+                                <option value="fade-out">fade-out</option>
+                                <option value="zoom-in">zoom-in</option>
+                                <option value="zoom-out">zoom-out</option>
+                                <option value="side-in">side-in</option>
+                                <option value="side-out">side-out</option>
+                                <option value="wipe-in">wipe-in</option>
+                                <option value="wipe-out">wipe-out</option>
+                                <option value="rotate360">rotate</option>
+                                <option value="hue-rotate360">hue-rotate</option>
+                                <option value="emphasis">emphasis</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アニメーション時間">animation-duration:</div>
+                        <div class="i">
+                            <input type="number" data-p="animation-duration" value="2" min="0" max="20" step="0.05" placeholder="unset">
+                        </div>
+                        <div class="u">s</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アニメーションのタイミング ※cubic-bezier()、steps()も利用可能">transition-timing-function:</div>
+                        <div class="i">
+                            <select data-p="animation-timing-function">
+                                <option value="linear" selected>linear</option>
+                                <option value="ease">ease</option>
+                                <option value="ease-in">ease-in</option>
+                                <option value="ease-out">ease-out</option>
+                                <option value="ease-in-out">ease-in-out</option>
+                                <option value="step-start">step-start</option>
+                                <option value="step-end">step-end</option>
+                            </select>
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="アニメーションまでの待機時間">animation-delay:</div>
+                        <div class="i">
+                            <input type="number" data-p="animation-delay" value="1" min="0" max="20" step="0.05" placeholder="unset">
+                        </div>
+                        <div class="u">s</div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="繰り返し回数 ※infiniteで無限">animation-iteration-count:</div>
+                        <div class="i">
+                            <input type="number" data-p="animation-iteration-count" value="100" min="0" max="100" step="1" placeholder="unset">
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="再生方向">animation-direction:</div>
+                        <div class="i">
+                            <select data-p="animation-direction">
+                                <option value="normal" selected>normal</option>
+                                <option value="reverse">reverse</option>
+                                <option value="alternate">alternate</option>
+                                <option value="alternate-reverse">alternate-reverse</option>
+                            </select>
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="実行前後の状態">animation-fill-mode:</div>
+                        <div class="i">
+                            <select data-p="animation-fill-mode">
+                                <option value="none" selected>none</option>
+                                <option value="forwards">forwards</option>
+                                <option value="backwards">backwards</option>
+                                <option value="both">both</option>
+                            </select>
+                        </div>
+                        <div class="u"></div>
+                    </div>
+                    <div class="o_item">
+                        <div class="t ht" data-ht="再生状態">animation-play-state:</div>
+                        <div class="i">
+                            <select data-p="animation-play-state">
+                                <option value="running">running</option>
+                                <option value="paused" selected>paused</option>
+                            </select>
+                        </div>
+                        <div class="u"></div>
+                    </div>
+
+                </div>                
+            </div>
+
+        </div>
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+    const box = document.querySelector(".box");
+    const parent = document.querySelector(".parent");
+    const inputs = document.querySelectorAll("input");
+    const selects = document.querySelectorAll("select");
+    inputs.forEach(input => {
+        input.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const item = target.closest(".o_item");
+            const unit_block = item.querySelector(".u");
+            const unit = unit_block ? unit_block.textContent : "";
+
+            const v = target.value;
+            const p = target.dataset.p;
+
+            if(!v){
+                box.style[p] = `unset`;
+                return;
+            }
+            box.style[p] = `${v}${unit}`;
+            
+        })
+        input.dispatchEvent(new Event("change"));
+    })
+
+    selects.forEach(select => {
+        select.addEventListener("change", (e) => {
+            const target = e.currentTarget;
+            const v = target.value;
+            const p = target.dataset.p;
+            box.style[p] = v;
+        })
+        select.dispatchEvent(new Event("change"));
+    })
+
+    
+</script>
+</body>
+</html>

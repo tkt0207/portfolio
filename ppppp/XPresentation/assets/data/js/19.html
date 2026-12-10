@@ -1,0 +1,209 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 10px;
+                resize: vertical;
+            }
+        }
+
+        .grid_list{
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+            .list_label{
+                width: 100%;
+                font-weight: bold;
+                grid-column: 1 / -1;
+                color: var(--color-css);
+                border-bottom: 2px solid var(--color-css);
+                position: relative;
+                filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+
+                &::before{
+                    content: "●";
+                    margin-right: 2px;
+                }
+            }
+
+            .list_item{
+                color: #444444;
+                height: fit-content;
+
+                &::after{
+                    filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+                }
+
+                .item_head{
+                    filter: hue-rotate(calc(var(--no) / var(--num) * 360deg));
+                    text-align: left;
+                }
+
+                .item_body{
+                    text-align: left;
+
+                    .text{
+                        flex-grow: 0;
+                    }
+                    .content{
+                        flex-grow: 1;
+                        align-content: start;
+                        text-align: left;
+                        width: 100%;
+                        height: fit-content;
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">オブジェクトメソッド</div>
+        <div class="view">
+            <div class="card">
+                オブジェクトには、キーや値の取得、プロパティの存在確認などを行うためのメソッドが用意されています。
+                <br>
+                代表的なものは下記のとおりです。
+            </div>
+
+            <div class="grid_list">
+
+                <div class="list_item" style="--no:1; --num:5;">
+                    <div class="item_head">
+                        Object.keys()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">キーの配列を取得</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let obj = {
+    name: "山田",
+    age: 20,
+    greet() {
+        console.log("こんにちは");
+    }
+};
+let res = Object.keys(obj);
+
+console.log(res); /*o ["name", "age", "greet"] */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:2; --num:5;">
+                    <div class="item_head">
+                        Object.values()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">値の配列を取得</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let obj = {
+    name: "山田",
+    age: 20,
+    greet() {
+        console.log("こんにちは");
+    }
+};
+let res = Object.values(obj);
+
+console.log(res); /*o ["山田", 20, greet()] */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:3; --num:5;">
+                    <div class="item_head">
+                        Object.entries()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">キーと値の配列を取得</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let obj = {
+    name: "山田",
+    age: 20,
+    greet() {
+        console.log("こんにちは");
+    }
+};
+let res = Object.entries(obj);
+
+console.log(res);
+/*o [["name", "山田"], ["age", 20], ["greet", greet()]] */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="list_item" style="--no:4; --num:5;">
+                    <div class="item_head">
+                        Object.assign()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">オブジェクトをコピー・結合<br>【構文】Object.assign(対象, コピー元)</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let obj = {
+    name: "山田",
+    age: 20
+};
+let res = Object.assign({}, obj);
+
+console.log(res); /*o {name: "山田", age: 20} */
+
+/*a assign()は第一引数のオブジェクトを書き換え(破壊)します */
+Object.assign(obj, {job: "Neet"});
+console.log(obj); /*o {name: "山田", age: 20, job: "Neet"} */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+                
+                <div class="list_item" style="--no:5; --num:5;">
+                    <div class="item_head">
+                        Object.hasOwn()
+                    </div>
+                    <div class="item_body">
+                        <div class="text">自身のプロパティか判定</div>
+                        <div class="content">
+                            <div class="ex_pre pre_js">
+<pre>
+let obj = {
+    name: "山田",
+    age: 20,
+    greet(){ console.log("こんにちは"); }
+};
+let res1 = Object.hasOwn(obj, "name");
+let res2 = Object.hasOwn(obj, "greet");
+let res3 = Object.hasOwn(obj, "job");
+
+console.log(res1); /*o true */
+console.log(res2); /*o true */
+console.log(res3); /*o false */</pre>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+                
+            </div>
+
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>

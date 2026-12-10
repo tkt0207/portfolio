@@ -1,0 +1,88 @@
+<html>
+<head>
+    <link rel="stylesheet" href="../common/style.css">
+    <style>
+        .ex_pre{
+            margin-inline: auto;
+
+            pre{
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page_title_view">
+        <div class="title">配列(Array)</div>
+        <div class="view">
+            <div class="card">
+                <span class="key">配列(Array)</span>は複数の値をまとめて管理するためのオブジェクトです。
+                <br>
+                各値は要素として格納され、0から始まるインデックスを指定してアクセスできます。
+                <br>
+                また、文字列や数値だけでなく、異なるデータ型の値を混在して格納できます。
+            </div>
+
+            <div class="ex_pre pre_js">
+<pre>
+/*l 配列の宣言 */
+const fruits = ["apple", "orange", "banana"];
+
+
+/*e 複数の型を混在させることも可能 */
+const values = [
+  "文字列",
+  100,
+  true,
+  { name: "taro" },
+  [1, 2, 3]
+];
+
+
+/*l 値の参照 ([]内に参照するインデックスを指定) */
+console.log(fruits[0]); /*o apple */
+console.log(fruits[1]); /*o orange */
+
+
+/*l 要素数の取得 */
+console.log(fruits.length); /*o 3 */
+
+
+/*l 値の代入 */
+fruits[1] = "grape";
+console.log(fruits); /*o ["apple", "grape", "banana"] */
+
+
+/*l スプレッド構文 (元の配列とは別の配列としてコピーする際に使用) */
+const copiedFruits = [...fruits];
+console.log(copiedFruits); /*o ["apple", "orange", "banana"] */
+
+
+/*l push（末尾に追加） */
+fruits.push("melon");
+console.log(fruits); /*o ["apple", "grape", "banana", "melon"] */
+
+
+/*l pop（末尾を削除） */
+fruits.pop();
+console.log(fruits); /*o ["apple", "grape", "banana"] */
+
+
+/*l unshift (先頭に追加) */
+fruits.unshift("strawberry");
+console.log(fruits); /*o ["strawberry", "apple", "grape", "banana"] */
+
+
+/*l shift (先頭を削除) */
+fruits.shift();
+console.log(fruits); /*o ["apple", "grape", "banana"] */</pre>
+            </div>
+        </div>
+        
+    </div>
+<script src="../common/common.js" type="module"></script>
+<script>
+
+</script>
+</body>
+</html>
